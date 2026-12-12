@@ -442,4 +442,4 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .faq details p { opacity: 0; transform: translateY(-6px); transition: opacity .36s cubic-bezier(0.65, 0, 0.35, 1), transform .44s cubic-bezier(0.65, 0, 0.35, 1); }
 .faq details.is-open p { opacity: 1; transform: none; }
 
-.site-footer .copyright { flex-basis: 100%; margin: 0; font-size: .85rem; }
+.site-footer .copyright { flex-basis: 100%; margin: 0; font-size: .85rem; text-align: center; }
