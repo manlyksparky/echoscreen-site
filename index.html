@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>EchoScreen: Bible verses and song lyrics on screen, as they are spoken</title>
+  <meta name="description" content="EchoScreen listens to the preacher and the choir, so every verse and every line of the song is ready before anyone reaches for it. You decide what goes up. Free for Mac." />
+  <meta property="og:title" content="EchoScreen. It listens. You lead." />
+  <meta property="og:description" content="Bible verses and song lyrics ready on screen as they are spoken. Free for Mac." />
+  <meta property="og:image" content="https://manlyksparky.github.io/echoscreen-site/assets/share.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0e0b2b" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=21" />
+</head>
+<body>
+  <header class="site-header dark">
+    <div class="wrap">
+      <a href="#top" aria-label="EchoScreen home"><img src="assets/mark.svg" alt="" /></a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#questions">Questions</a>
+        <a class="btn btn-coral" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero-track" id="hero-track">
+    <section class="hero dark">
+      <div class="wrap">
+        <div class="hero-copy">
+          <img class="hero-wordmark" src="assets/wordmark.svg" alt="EchoScreen" />
+          <span class="eyebrow">For the person running the screen</span>
+          <h1>It listens. <em>You lead.</em></h1>
+          <p class="lead">EchoScreen listens to the preacher and the choir, so every verse and every line of the song is ready before anyone reaches for it. And you decide what goes up.</p>
+          <div class="cta">
+            <a class="btn btn-coral" href="download/EchoScreen-macos-arm64.dmg" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+              Download for Mac
+            </a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <p class="fineprint">Free. Version 0.3.2 for Macs with Apple Silicon (M1 or newer), macOS 11 or later.</p>
+        </div>
+        <div class="shot" id="shot">
+          <img src="assets/app.png" width="2200" height="1381" alt="The EchoScreen window: a Bible reader on the left, a preview of what is next and what is on screen now in the middle, and the verses it has heard on the right." />
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <section id="features" class="dark tour">
+      <div class="wrap">
+        <div class="tour__stage">
+          <div class="tour__side">
+        <div class="section-head tour__head">
+          <span class="eyebrow">What you get</span>
+          <h2>Built for volunteers, not technicians.</h2>
+        </div>
+            <ol class="features tour__list">
+            <li class="feature tour__item" data-step="0">
+              <span class="tour__progress" aria-hidden="true"></span>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div>
+              <div class="tour__text">
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-bible">Bible verses, heard or searched</button></h3>
+                <div id="tp-bible" class="tour__panel"><div><p>Verses are picked up from spoken references and from quoted passages. You can also type a reference, or just the words you remember.</p>
+                  <img class="tour__shot" src="assets/tour/bible-crop.webp" width="981" height="911" alt="The Bible reader: John chapter 3 with verse 16 selected." loading="lazy" /></div></div>
+              </div>
+            </li>
+            <li class="feature tour__item" data-step="1">
+              <span class="tour__progress" aria-hidden="true"></span>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="18" r="4"/><path d="M12 18V2l7 4"/></svg></div>
+              <div class="tour__text">
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-songs">Song lyrics that keep up</button></h3>
+                <div id="tp-songs" class="tour__panel"><div><p>Keep your songs in one library, or bring in many song files at once. EchoScreen matches what is being sung to the right song.</p>
+                  <img class="tour__shot" src="assets/tour/songs-crop.webp" width="981" height="775" alt="The song library, with the lyrics of the chosen song beside the list." loading="lazy" /></div></div>
+              </div>
+            </li>
+            <li class="feature tour__item" data-step="2">
+              <span class="tour__progress" aria-hidden="true"></span>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div>
+              <div class="tour__text">
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-media">Pictures and video</button></h3>
+                <div id="tp-media" class="tour__panel"><div><p>Announcements, backgrounds and video clips go to the same screen, from the same window.</p>
+                  <img class="tour__shot" src="assets/tour/media-crop.webp" width="981" height="536" alt="The media library with one picture and an Add media button." loading="lazy" /></div></div>
+              </div>
+            </li>
+            <li class="feature tour__item" data-step="3">
+              <span class="tour__progress" aria-hidden="true"></span>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg></div>
+              <div class="tour__text">
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-listening">Listening that works offline</button></h3>
+                <div id="tp-listening" class="tour__panel"><div><p>Download the listening engine once and EchoScreen works without internet, with no account. Or connect a Deepgram key for the best accuracy.</p>
+                  <img class="tour__shot" src="assets/tour/listening-crop.webp" width="678" height="457" alt="The live transcript panel, listening, with the words just heard." loading="lazy" /></div></div>
+              </div>
+            </li>
+            <li class="feature tour__item" data-step="4">
+              <span class="tour__progress" aria-hidden="true"></span>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+              <div class="tour__text">
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-screens">Projectors, TVs and live streams</button></h3>
+                <div id="tp-screens" class="tour__panel"><div><p>Send to any screen plugged into your Mac. For streaming, EchoScreen can feed OBS, vMix and similar software over NDI.</p>
+                  <img class="tour__shot" src="assets/tour/broadcast-crop.webp" width="1255" height="601" alt="Two screen cards in the Broadcast window, each with its own on and off switch." loading="lazy" /></div></div>
+              </div>
+            </li>
+            <li class="feature tour__item" data-step="5">
+              <span class="tour__progress" aria-hidden="true"></span>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.6-1.7H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.4-10-8.4z"/></svg></div>
+              <div class="tour__text">
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-looks">Your church's own look</button></h3>
+                <div id="tp-looks" class="tour__panel"><div><p>Choose a built-in look or design your own, with your colours and logo. Back everything up to one file and move it to another computer.</p>
+                  <img class="tour__shot" src="assets/tour/looks-crop.webp" width="683" height="512" alt="The list of looks in the Theme Designer, with Classic Dark selected." loading="lazy" /></div></div>
+              </div>
+            </li>
+            </ol>
+            <a class="tour__skip" href="#how" aria-label="Skip the feature tour">Skip <span aria-hidden="true">⌄</span></a>
+          </div>
+          <div class="aw aw-real" role="group" aria-label="EchoScreen preview"><span class="aw-hint" aria-hidden="true">Click the tabs</span>
+            <div class="aw-main">
+              <section class="aw-page is-active" data-page="0">
+                <img src="assets/tour/bible.webp" width="2000" height="1250" alt="The EchoScreen window on the Bible tab: John 3 open in the reader, verse 16 in the preview, and two detected verses listed on the right." />
+                <span class="aw-spot aw-in" style="--i:2;left:1.1%;top:11.3%;width:38.3%;height:86.9%" aria-hidden="true"></span>
+                <span class="aw-spot aw-in" style="--i:5;left:72.4%;top:11.3%;width:26.5%;height:56.4%" aria-hidden="true"></span>
+                <button type="button" class="aw-tab" data-tab="0" aria-label="Show the Bible tab" style="left:40.5%;top:4.9%;width:6.0%;height:3.6%"></button>
+                <button type="button" class="aw-tab" data-tab="1" aria-label="Show the Songs tab" style="left:46.7%;top:4.9%;width:6.3%;height:3.6%"></button>
+                <button type="button" class="aw-tab" data-tab="2" aria-label="Show the Media tab" style="left:53.3%;top:4.9%;width:6.3%;height:3.6%"></button>
+              </section>
+              <section class="aw-page" data-page="1">
+                <img src="assets/tour/songs.webp" width="2000" height="1250" alt="The Songs tab: a song library on the left with the lyrics of the chosen song beside it, and the matched songs list on the right." loading="lazy" />
+                <span class="aw-spot aw-in" style="--i:2;left:1.1%;top:11.3%;width:38.3%;height:86.9%" aria-hidden="true"></span>
+                <span class="aw-spot aw-in" style="--i:5;left:72.4%;top:11.3%;width:26.5%;height:56.4%" aria-hidden="true"></span>
+                <button type="button" class="aw-tab" data-tab="0" aria-label="Show the Bible tab" style="left:40.5%;top:4.9%;width:6.0%;height:3.6%"></button>
+                <button type="button" class="aw-tab" data-tab="1" aria-label="Show the Songs tab" style="left:46.7%;top:4.9%;width:6.3%;height:3.6%"></button>
+                <button type="button" class="aw-tab" data-tab="2" aria-label="Show the Media tab" style="left:53.3%;top:4.9%;width:6.3%;height:3.6%"></button>
+              </section>
+              <section class="aw-page" data-page="2">
+                <img src="assets/tour/media.webp" width="2000" height="1250" alt="The Media tab: a library of pictures and video on the left, with the preview and the live screen beside it." loading="lazy" />
+                <span class="aw-spot aw-in" style="--i:2;left:1.1%;top:11.3%;width:38.3%;height:86.9%" aria-hidden="true"></span>
+                <button type="button" class="aw-tab" data-tab="0" aria-label="Show the Bible tab" style="left:40.5%;top:4.9%;width:6.0%;height:3.6%"></button>
+                <button type="button" class="aw-tab" data-tab="1" aria-label="Show the Songs tab" style="left:46.7%;top:4.9%;width:6.3%;height:3.6%"></button>
+                <button type="button" class="aw-tab" data-tab="2" aria-label="Show the Media tab" style="left:53.3%;top:4.9%;width:6.3%;height:3.6%"></button>
+              </section>
+              <section class="aw-page" data-page="3">
+                <img src="assets/tour/listening.webp" width="2000" height="1250" alt="The live transcript panel showing Listening, with the words just heard and a Pause listening button." loading="lazy" />
+                <span class="aw-spot aw-in" style="--i:2;left:72.4%;top:69.6%;width:26.5%;height:28.6%" aria-hidden="true"></span>
+                <button type="button" class="aw-tab" data-tab="0" aria-label="Show the Bible tab" style="left:40.5%;top:4.9%;width:6.0%;height:3.6%"></button>
+                <button type="button" class="aw-tab" data-tab="1" aria-label="Show the Songs tab" style="left:46.7%;top:4.9%;width:6.3%;height:3.6%"></button>
+                <button type="button" class="aw-tab" data-tab="2" aria-label="Show the Media tab" style="left:53.3%;top:4.9%;width:6.3%;height:3.6%"></button>
+              </section>
+              <section class="aw-page" data-page="4">
+                <img src="assets/tour/broadcast.webp" width="2000" height="1250" alt="The Broadcast window: a card for each screen, each with its own on and off switch, and a card for adding another." loading="lazy" />
+                <span class="aw-spot aw-in" style="--i:2;left:17.3%;top:29.5%;width:65.3%;height:45.3%" aria-hidden="true"></span>
+              </section>
+              <section class="aw-page" data-page="5">
+                <img src="assets/tour/looks.webp" width="2000" height="1250" alt="The Theme Designer: a list of looks on the left and a large preview of the selected look." loading="lazy" />
+                <span class="aw-spot aw-in" style="--i:2;left:0.3%;top:11.3%;width:20.0%;height:88.4%" aria-hidden="true"></span>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">How it works</span>
+          <h2>Three steps, every Sunday.</h2>
+          <p>No typing references in a hurry. No hunting for the right slide while the room waits.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <h3>It listens</h3>
+            <p>Press Start listening when the service begins. EchoScreen follows the sermon and the singing through your microphone or sound desk.</p>
+          </div>
+          <div class="step">
+            <h3>It finds the verse</h3>
+            <p>When the preacher says "turn to Romans 8" or quotes a passage, the verse appears in your list, ready. Sung lines are matched to the songs in your library.</p>
+          </div>
+          <div class="step">
+            <h3>You put it up</h3>
+            <p>See it in the preview first, then press Space. Nothing reaches the congregation's screen until you send it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote" id="after-tour">
+      <div class="wrap">
+        <blockquote>The screen should follow the service. <em>Not the other way round.</em></blockquote>
+        <p>EchoScreen suggests. A person always decides.</p>
+      </div>
+    </section>
+
+    <section id="download" class="download dark">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow" style="color: var(--coral)">Download</span>
+          <h2 style="margin-top: 12px">Ready for this Sunday.</h2>
+          <p class="lead">Setup takes about two minutes: check your microphone, turn on listening, connect your screen.</p>
+          <div class="cta">
+            <a class="btn btn-coral" href="download/EchoScreen-macos-arm64.dmg" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+              Download for Mac
+            </a>
+          </div>
+          <p class="fineprint">Free. Version 0.3.2. Windows is not available yet.</p>
+        </div>
+        <div>
+          <div class="panel">
+            <h3>What you need</h3>
+            <ul>
+              <li>A Mac with Apple Silicon (M1 or newer)</li>
+              <li>macOS 11 Big Sur or later</li>
+              <li>A microphone, or a feed from your sound desk</li>
+              <li>A projector or TV plugged into the Mac</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Installing</h3>
+            <ol>
+              <li>Open the downloaded file.</li>
+              <li>Drag EchoScreen into your Applications folder.</li>
+              <li>Open EchoScreen from Applications and follow the setup.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Questions</span>
+          <h2>Before you download.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Does anything go on screen by itself?</summary>
+            <p>Not unless you ask it to. By default every verse and lyric waits in your preview until you press Space. There is an Auto switch for operators who want confident matches to go straight up; it is off until you turn it on.</p>
+          </details>
+          <details>
+            <summary>Does it need the internet?</summary>
+            <p>No. You can download the listening engine once (about 870 MB) and then run a whole service offline. If you prefer, you can use Deepgram, an online speech service, which needs internet and your own Deepgram key.</p>
+          </details>
+          <details>
+            <summary>Is the sermon recorded or stored?</summary>
+            <p>EchoScreen does not keep recordings. With offline listening, the audio never leaves your computer. With Deepgram, audio is sent to Deepgram to be turned into text. See the <a href="privacy.html">privacy page</a> for details.</p>
+          </details>
+          <details>
+            <summary>Will it work with my projector?</summary>
+            <p>If your Mac can use the projector or TV as a second display, EchoScreen can send to it. Set the Mac to extend the display, not mirror it, and choose the screen during setup.</p>
+          </details>
+          <details>
+            <summary>Does it work on Windows or older Intel Macs?</summary>
+            <p>Not yet. This version is for Macs with Apple Silicon.</p>
+          </details>
+          <details>
+            <summary>How much does it cost?</summary>
+            <p>EchoScreen is free to download and use.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer dark">
+    <div class="wrap">
+      <img src="assets/logo.svg" alt="EchoScreen" />
+      <span>It listens. You lead.</span>
+      <span><a href="privacy.html">Privacy</a></span>
+      <p class="copyright">© 2026 EchoScreen. A VictorVerse product.</p>
+    </div>
+  </footer>
+  <script>
+    // Header: clear over the top of the page, frosted once you scroll.
+    (function () {
+      var header = document.querySelector(".site-header");
+      if (!header || header.classList.contains("doc-header")) return;
+      function set() { header.classList.toggle("is-scrolled", window.scrollY > 8); }
+      window.addEventListener("scroll", set, { passive: true });
+      set();
+    })();
+  </script>
+  <script>
+    // Hero hand-off and feature tour. On wide screens the mock app window sits
+    // centred under the hero. As you scroll it slides into the right column and
+    // the feature list fades in on the left; then the section pins and the
+    // scroll steps through the six features. See styles.css (.tour, .intro-on).
+    (function () {
+      var section = document.querySelector(".tour");
+      if (!section) return;
+      var root = document.documentElement;
+      var wrap = section.querySelector(".wrap");
+      var win = section.querySelector(".aw");
+      var hint = section.querySelector(".aw-hint");
+      var items = [].slice.call(section.querySelectorAll(".tour__item"));
+      var pages = [].slice.call(section.querySelectorAll(".aw-page"));
+      var tabs = [].slice.call(section.querySelectorAll(".aw-tab"));
+      var STEP = 750; // pixels of scroll per feature
+      var wide = window.matchMedia("(min-width: 1000px) and (min-height: 600px)");
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var on = false, active = -1, manual = -1, pinTop = 0, start = 0, shift = 0, ticking = false;
+      var opened = { 0: true };
+
+      if (hint && window.matchMedia("(hover: none)").matches) hint.textContent = "Tap the tabs";
+
+      function showPage(index) {
+        pages.forEach(function (page, i) { page.classList.toggle("is-active", i === index); });
+        if (index < 3) opened[index] = true;
+        // A dot marks each tab that has not been opened yet.
+        tabs.forEach(function (tab) { tab.classList.toggle("has-dot", !opened[tab.getAttribute("data-tab")]); });
+      }
+      function setActive(index) {
+        if (index === active) return;
+        active = index;
+        items.forEach(function (item, i) {
+          var open = !on || i === index;
+          item.classList.toggle("is-active", on && i === index);
+          item.querySelector(".tour__btn").setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        manual = -1;
+        if (index > 0) section.classList.add("tabs-tried");
+        showPage(index);
+      }
+      function measure() {
+        on = wide.matches && !still.matches;
+        section.classList.toggle("tour-on", on);
+        root.classList.toggle("intro-on", on);
+        if (!on) {
+          section.style.height = ""; wrap.style.top = "";
+          ["--win-x", "--side-x", "--side-o"].forEach(function (v) { section.style.removeProperty(v); });
+          active = -1; setActive(0);
+          items.forEach(function (item) { item.querySelector(".tour__progress").style.transform = ""; });
+          return;
+        }
+        var stageHeight = wrap.offsetHeight;
+        // The pinned stage has to fit under the fixed header; if the window is
+        // too short for that, fall back to the plain page.
+        if (stageHeight + 100 > window.innerHeight) {
+          on = false;
+          section.classList.remove("tour-on"); root.classList.remove("intro-on");
+          section.style.height = ""; wrap.style.top = "";
+          ["--win-x", "--side-x", "--side-o"].forEach(function (v) { section.style.removeProperty(v); });
+          active = -1; setActive(0);
+          return;
+        }
+        pinTop = Math.max(88, (window.innerHeight - stageHeight) / 2);
+        wrap.style.top = pinTop + "px";
+        section.style.height = items.length * STEP + stageHeight + pinTop * 2 + "px";
+        start = section.getBoundingClientRect().top + window.scrollY;
+        // How far left the window must move to sit in the middle of the page.
+        section.style.setProperty("--win-x", "0px");
+        var w = win.getBoundingClientRect(), c = wrap.getBoundingClientRect();
+        shift = (w.left + w.width / 2) - (c.left + c.width / 2);
+        active = -1;
+        update();
+      }
+      function update() {
+        ticking = false;
+        if (!on) return;
+        var y = window.scrollY;
+
+        // Hand-off: follows the scroll from the top of the page until the section pins.
+        var h = Math.min(1, Math.max(0, y / Math.max(1, start - pinTop)));
+        var eased = h < 0.5 ? 2 * h * h : 1 - Math.pow(-2 * h + 2, 2) / 2;
+        // The list waits for the window to clear its space, then fades in.
+        var l = Math.min(1, Math.max(0, (h - 0.5) / 0.5));
+        var shown = 1 - Math.pow(1 - l, 3);
+        section.style.setProperty("--win-x", (-shift * (1 - eased)).toFixed(1) + "px");
+        section.style.setProperty("--side-o", shown.toFixed(3));
+        section.style.setProperty("--side-x", (-40 * (1 - shown)).toFixed(1) + "px");
+        section.classList.toggle("is-arriving", shown < 0.5);
+        // The highlight rings wait until the window has settled into the tour.
+        section.classList.toggle("spots-on", h >= 0.98);
+
+        // Once pinned, a tab chosen by hand gives way to the step the scroll is on.
+        if (h >= 1 && manual !== -1) { manual = -1; showPage(active); }
+
+        var p = Math.min(items.length - 0.0001, Math.max(0, (y - start) / STEP));
+        var index = Math.floor(p);
+        setActive(index);
+        // Only the active item's line fills; it follows the scroll with no easing.
+        items.forEach(function (item, i) {
+          item.querySelector(".tour__progress").style.transform = "scaleX(" + (i === index ? (p - index).toFixed(4) : 0) + ")";
+        });
+      }
+      items.forEach(function (item, i) {
+        item.querySelector(".tour__btn").addEventListener("click", function () {
+          if (on) window.scrollTo({ top: start + i * STEP + 1 });
+        });
+      });
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          if (!on) return;
+          var i = Number(tab.getAttribute("data-tab"));
+          section.classList.add("tabs-tried");
+          if (window.scrollY >= start - pinTop) { window.scrollTo({ top: start + i * STEP + 1 }); return; }
+          // Still in the hero: switch the screen in place, without scrolling.
+          manual = i;
+          showPage(i);
+        });
+      });
+      window.addEventListener("scroll", function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      window.addEventListener("resize", measure);
+      window.addEventListener("load", measure);
+      if (wide.addEventListener) { wide.addEventListener("change", measure); still.addEventListener("change", measure); }
+      measure();
+    })();
+  </script>
+  <script>
+    // Questions: each answer opens and closes with a smooth height change.
+    (function () {
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var EASE = "cubic-bezier(0.65, 0, 0.35, 1)", TIME = 440;
+      [].forEach.call(document.querySelectorAll(".faq details"), function (d) {
+        var summary = d.querySelector("summary"), anim = null, closing = false;
+        d.classList.toggle("is-open", d.open);
+        function closedHeight() {
+          var cs = getComputedStyle(d);
+          return summary.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+        }
+        function run(from, to, done) {
+          if (anim) anim.cancel();
+          d.style.overflow = "hidden";
+          anim = d.animate({ height: [from + "px", to + "px"] }, { duration: TIME, easing: EASE });
+          anim.onfinish = function () { anim = null; d.style.overflow = ""; done && done(); };
+        }
+        summary.addEventListener("click", function (e) {
+          if (still.matches || !d.animate) return; // the browser's own instant toggle
+          e.preventDefault();
+          var from = d.offsetHeight;
+          if (!d.open || closing) {
+            closing = false;
+            d.open = true;
+            d.classList.add("is-open");
+            if (anim) { anim.cancel(); anim = null; }
+            run(from, d.offsetHeight);
+          } else {
+            closing = true;
+            d.classList.remove("is-open");
+            run(from, closedHeight(), function () { closing = false; d.open = false; });
+          }
+        });
+        // Opened some other way (instant toggle, find-in-page): keep the icon in step.
+        d.addEventListener("toggle", function () { if (!anim) d.classList.toggle("is-open", d.open); });
+      });
+    })();
+  </script>
+</body>
+</html>

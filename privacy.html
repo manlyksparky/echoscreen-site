@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy · EchoScreen</title>
+  <meta name="description" content="What EchoScreen does and does not do with your audio and your data." />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header doc-header dark">
+    <div class="wrap">
+      <a href="index.html" aria-label="EchoScreen home"><img src="assets/logo.svg" alt="EchoScreen" /></a>
+      <nav aria-label="Main"><a class="btn btn-coral" href="index.html#download">Download</a></nav>
+    </div>
+  </header>
+  <main class="doc" style="padding-top: 72px">
+    <div class="wrap">
+      <h1>Privacy</h1>
+      <p class="updated">Last updated 12 December 2026</p>
+
+      <h2>The short version</h2>
+      <p>EchoScreen runs on your computer. It has no accounts, no adverts and no tracking. Your songs, pictures, videos and settings stay on your Mac.</p>
+
+      <h2>Audio from your service</h2>
+      <p>EchoScreen listens through your microphone so it can find verses and songs. It does not save recordings.</p>
+      <p>You choose how speech is turned into text:</p>
+      <ul>
+        <li><strong>Offline listening.</strong> The audio is processed on your Mac and never leaves it.</li>
+        <li><strong>Deepgram.</strong> The audio is sent over an encrypted connection to Deepgram, a speech service, using your own Deepgram key. Deepgram's own privacy policy covers what they do with it.</li>
+      </ul>
+
+      <h2>What goes over the internet</h2>
+      <ul>
+        <li>The one-time download of the offline listening engine, from Hugging Face, a public file host.</li>
+        <li>Audio sent to Deepgram, only if you choose Deepgram.</li>
+        <li>The song title and artist you type when you search for lyrics online, sent to LRCLIB, a public lyrics database.</li>
+      </ul>
+      <p>Nothing else is sent. EchoScreen does not collect usage statistics.</p>
+
+      <h2>Keys and passwords</h2>
+      <p>If you enter a Deepgram key, it is stored in your Mac's Keychain, the same place macOS keeps your other passwords.</p>
+
+      <h2>Logs</h2>
+      <p>EchoScreen keeps a log file on your Mac to help with problems. The log can include short pieces of what was said during a service. It stays on your computer unless you choose to export it and send it to someone.</p>
+
+      <h2>Backups</h2>
+      <p>A backup file contains your songs, media, looks and settings. It never contains your keys. You decide where it is saved.</p>
+    </div>
+  </main>
+  <footer class="site-footer dark">
+    <div class="wrap">
+      <img src="assets/logo.svg" alt="EchoScreen" />
+      <span>It listens. You lead.</span>
+      <span><a href="index.html">Home</a></span>
+      <p class="copyright">© 2026 EchoScreen. A VictorVerse product.</p>
+    </div>
+  </footer>
+</body>
+</html>
