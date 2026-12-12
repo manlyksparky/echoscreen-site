@@ -462,3 +462,11 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .tour-acc .tour__panel p { padding-bottom: 2px; }
 .tour-acc .tour__shot { margin-bottom: 10px; }
 .tour.tour-acc:not(.tour-on) .features { gap: 0; }
+
+/* Footer: logo left, copyright centred, link right, on one line. */
+.site-footer .wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px 24px; align-items: center; }
+.site-footer .wrap > :last-child { justify-self: end; }
+@media (max-width: 640px) {
+  .site-footer .wrap { grid-template-columns: 1fr auto; }
+  .site-footer .copyright { grid-column: 1 / -1; grid-row: 2; }
+}
