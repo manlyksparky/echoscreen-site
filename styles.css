@@ -443,3 +443,22 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .faq details.is-open p { opacity: 1; transform: none; }
 
 .site-footer .copyright { flex-basis: 100%; margin: 0; font-size: .85rem; text-align: center; }
+
+/* Phones: "What you get" as an accordion. One feature is open at a time; the
+   rest show only their title. */
+.tour-acc .features { gap: 0; }
+.tour-acc .tour__item { padding: 14px 0; border-top: 1px solid var(--border-dark); align-items: start; }
+.tour-acc .tour__item:last-child { border-bottom: 1px solid var(--border-dark); }
+.tour-acc .tour__item h3 { margin: 0; }
+.tour-acc .tour__btn { position: relative; display: flex; align-items: center; min-height: 44px; width: 100%; padding-right: 36px; box-sizing: border-box; cursor: pointer; }
+.tour-acc .tour__btn:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 4px; }
+.tour-acc .tour__btn::before, .tour-acc .tour__btn::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--indigo-on-dark); transition: transform .44s cubic-bezier(0.65, 0, 0.35, 1); }
+.tour-acc .tour__btn::after { transform: rotate(90deg); }
+.tour-acc .tour__item.is-open .tour__btn::after { transform: rotate(0deg); }
+.tour-acc .tour__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .44s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s .44s; }
+/* The inner box reaches back under the icon so the close-up can use the full width. */
+.tour-acc .tour__panel > div { overflow: hidden; min-height: 0; margin-left: -54px; padding-left: 54px; }
+.tour-acc .tour__item.is-open .tour__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .44s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s; }
+.tour-acc .tour__panel p { padding-bottom: 2px; }
+.tour-acc .tour__shot { margin-bottom: 10px; }
+.tour.tour-acc:not(.tour-on) .features { gap: 0; }

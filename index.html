@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=24" />
 </head>
 <body>
   <header class="site-header dark">
@@ -309,6 +309,17 @@
       var wide = window.matchMedia("(min-width: 1000px) and (min-height: 600px)");
       var still = window.matchMedia("(prefers-reduced-motion: reduce)");
       var on = false, active = -1, manual = -1, pinTop = 0, start = 0, shift = 0, ticking = false;
+      // Phones: the feature list becomes an accordion, one feature open at a time.
+      var small = window.matchMedia("(max-width: 640px)");
+      var acc = false, accOpen = 0;
+      function setAccordion() {
+        acc = !on && small.matches;
+        section.classList.toggle("tour-acc", acc);
+        items.forEach(function (item, i) {
+          item.classList.toggle("is-open", acc && i === accOpen);
+          if (!on) item.querySelector(".tour__btn").setAttribute("aria-expanded", !acc || i === accOpen ? "true" : "false");
+        });
+      }
       var opened = { 0: true };
 
       if (hint && window.matchMedia("(hover: none)").matches) hint.textContent = "Tap the tabs";
@@ -331,7 +342,8 @@
         if (index > 0) section.classList.add("tabs-tried");
         showPage(index);
       }
-      function measure() {
+      function measure() { layout(); setAccordion(); }
+      function layout() {
         on = wide.matches && !still.matches;
         section.classList.toggle("tour-on", on);
         root.classList.toggle("intro-on", on);
@@ -396,6 +408,7 @@
       items.forEach(function (item, i) {
         item.querySelector(".tour__btn").addEventListener("click", function () {
           if (on) window.scrollTo({ top: start + i * STEP + 1 });
+          else if (acc) { accOpen = accOpen === i ? -1 : i; setAccordion(); }
         });
       });
       tabs.forEach(function (tab) {
@@ -414,7 +427,7 @@
       }, { passive: true });
       window.addEventListener("resize", measure);
       window.addEventListener("load", measure);
-      if (wide.addEventListener) { wide.addEventListener("change", measure); still.addEventListener("change", measure); }
+      if (wide.addEventListener) { wide.addEventListener("change", measure); still.addEventListener("change", measure); small.addEventListener("change", measure); }
       measure();
     })();
   </script>
