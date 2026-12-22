@@ -519,7 +519,7 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .os-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
 .os-card { border-radius: 22px; padding: 36px 34px 30px; color: var(--ink-900); }
 .os-card--mac { background: var(--lavender); }
-.os-card--win { background: #6fd9a3; }
+.os-card--win { background: var(--coral); }
 .os-card__logo svg { width: 72px; height: 72px; display: block; }
 .os-card h3 { margin: 44px 0 20px; font-family: var(--sans); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 500; letter-spacing: -.02em; line-height: 1; }
 .os-card dl { margin: 0; }
@@ -529,7 +529,7 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .os-card__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 22px; padding: 0 22px; border-radius: 99px; background: var(--ink-900); color: #fff; font-weight: 700; text-decoration: none; transition: transform .25s var(--ease), background-color .25s var(--ease); }
 .os-card__btn svg { width: 18px; height: 18px; }
 .os-card--mac .os-card__btn { color: var(--lavender); }
-.os-card--win .os-card__btn { color: #8fe6ba; }
+.os-card--win .os-card__btn { color: #ffb8a3; }
 @media (hover: hover) { .os-card__btn:hover { transform: translateY(-1px); background: var(--ink); } }
 .os-card :focus-visible { outline-color: var(--ink-900); }
 .os-card details { margin-top: 22px; font-size: .95rem; }
