@@ -479,10 +479,11 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .beam h2 { color: #fff; }
 .beam h2 em { color: var(--lavender); font-style: italic; }
 .beam__lead { margin: 16px auto 0; max-width: 32em; color: var(--muted-on-dark); font-size: 1.1rem; }
-.beam__stage { display: grid; grid-template-columns: auto minmax(120px, 1fr) minmax(0, 2.2fr); align-items: center; gap: 22px; margin-top: 64px; min-height: 300px; text-align: left; }
-.beam__said { display: grid; gap: 6px; }
-.beam__tag, .beam__ref { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); }
-.beam__spoken { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 500; color: var(--coral); white-space: nowrap; }
+.beam__stage { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr); align-items: center; gap: 28px; margin-top: 64px; min-height: 300px; text-align: left; }
+/* The spoken words hang below the wave, so the wave stays level with the beam. */
+.beam__voice { position: relative; }
+.beam__ref { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); }
+.beam__spoken { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 500; color: var(--coral); white-space: nowrap; position: absolute; top: 100%; left: 0; right: 0; margin-top: 16px; text-align: center; }
 .beam__wave { display: flex; align-items: center; justify-content: space-between; height: 120px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 85%, rgba(0,0,0,.5)); mask-image: linear-gradient(90deg, transparent, #000 25%, #000 85%, rgba(0,0,0,.5)); }
 .beam__wave i { display: block; width: 2px; height: var(--h); border-radius: 2px; background: linear-gradient(90deg, var(--coral), var(--lavender)); background: var(--coral); transform-origin: center; }
 .beam__wave i:nth-child(n+24) { background: #e6a0c4; }
@@ -502,7 +503,8 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 /* Narrow screens: the same story top to bottom, with the beam shining down. */
 @media (max-width: 820px) {
   .beam__stage { grid-template-columns: 1fr; justify-items: center; gap: 18px; margin-top: 44px; text-align: center; }
-  .beam__said { justify-items: center; }
+  .beam__voice { display: grid; justify-items: center; gap: 12px; width: 100%; }
+  .beam__spoken { position: static; margin-top: 0; }
   .beam__wave { width: min(100%, 320px); height: 84px; -webkit-mask-image: none; mask-image: none; }
   .beam__out { width: 100%; min-height: 0; padding: 40px 20px 72px; border-left: 0; border-top: 3px solid var(--lavender); border-image: linear-gradient(90deg, transparent 30%, var(--lavender) 38%, var(--lavender) 62%, transparent 70%) 1; }
   .beam__cone { inset: 0 0 -8% 0; }
