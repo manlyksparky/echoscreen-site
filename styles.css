@@ -557,8 +557,9 @@ ol.features { list-style: none; margin: 0; padding: 0; }
  * other narrows. On narrower screens they open downwards instead.
  * Without the script the steps simply show under each card's button.
  * ---------------------------------------------------------------------- */
+.os-cards { --ease-io: cubic-bezier(.45, 0, .55, 1); }
 .os-card { display: flex; flex-direction: column; }
-.os-card__main { flex: 1 1 0; min-width: 0; transition: padding .28s var(--ease); }
+.os-card__main { flex: 1 1 0; min-width: 0; transition: padding .28s var(--ease-io); }
 .os-card__more { display: none; }
 .os-card__steps { margin-top: 24px; font-size: .95rem; }
 .os-card__steps h4 { margin: 0 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(14,11,43,.72); }
@@ -568,14 +569,14 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 
 .os-card__btn { display: flex; width: fit-content; }
 .os-cards.js .os-card__more { appearance: none; display: flex; width: fit-content; align-items: center; gap: 8px; margin-top: 18px; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer; }
-.os-cards.js .os-card__more::after { content: "→"; transition: transform .28s var(--ease); }
+.os-cards.js .os-card__more::after { content: "→"; transition: transform .28s var(--ease-io); }
 .os-cards.js .os-card.is-open .os-card__more::after { transform: rotate(180deg); }
-.os-cards.js { transition: grid-template-columns .28s var(--ease); }
+.os-cards.js { transition: grid-template-columns .28s var(--ease-io); }
 .os-cards.js[data-open="mac"] { grid-template-columns: minmax(0, 1.5fr) minmax(0, .82fr); }
 .os-cards.js[data-open="win"] { grid-template-columns: minmax(0, .82fr) minmax(0, 1.5fr); }
 .os-cards.js .os-card { flex-direction: row; }
-.os-cards.js .os-card__steps { flex: 0 0 auto; width: 0; margin-top: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: width .28s var(--ease), opacity .28s var(--ease), visibility 0s .28s; }
-.os-cards.js .os-card.is-open .os-card__steps { width: 292px; opacity: 1; visibility: visible; transition: width .28s var(--ease), opacity .28s var(--ease), visibility 0s; }
+.os-cards.js .os-card__steps { flex: 0 0 auto; width: 0; margin-top: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: width .28s var(--ease-io), opacity .28s var(--ease-io), visibility 0s .28s; }
+.os-cards.js .os-card.is-open .os-card__steps { width: 292px; opacity: 1; visibility: visible; transition: width .28s var(--ease-io), opacity .28s var(--ease-io), visibility 0s; }
 .os-cards.js .os-card__steps-in { width: 292px; height: 100%; padding-left: 28px; border-left: 1px solid rgba(14,11,43,.18); box-sizing: border-box; }
 .os-cards.js .os-card.is-open .os-card__main { padding-right: 28px; }
 /* Narrower screens: no room to grow sideways, so the steps open downwards. */
@@ -586,9 +587,9 @@ ol.features { list-style: none; margin: 0; padding: 0; }
   .os-cards.js .os-card__more::after { transform: rotate(90deg); }
   .os-cards.js .os-card.is-open .os-card__more::after { transform: rotate(-90deg); }
   .os-cards.js .os-card.is-open .os-card__main { padding-right: 0; }
-  .os-cards.js .os-card__steps, .os-cards.js .os-card.is-open .os-card__steps { width: auto; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s var(--ease), opacity .28s var(--ease), visibility 0s .28s; }
-  .os-cards.js .os-card.is-open .os-card__steps { grid-template-rows: 1fr; transition: grid-template-rows .28s var(--ease), opacity .28s var(--ease), visibility 0s; }
-  .os-cards.js .os-card__steps-in { width: auto; min-height: 0; overflow: hidden; padding-left: 0; border-left: 0; transition: padding .28s var(--ease); }
+  .os-cards.js .os-card__steps, .os-cards.js .os-card.is-open .os-card__steps { width: auto; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s var(--ease-io), opacity .28s var(--ease-io), visibility 0s .28s; }
+  .os-cards.js .os-card.is-open .os-card__steps { grid-template-rows: 1fr; transition: grid-template-rows .28s var(--ease-io), opacity .28s var(--ease-io), visibility 0s; }
+  .os-cards.js .os-card__steps-in { width: auto; min-height: 0; overflow: hidden; padding-left: 0; border-left: 0; transition: padding .28s var(--ease-io); }
   .os-cards.js .os-card.is-open .os-card__steps-in { padding-top: 20px; }
 }
 @media (max-width: 760px) { .os-cards.js[data-open="mac"], .os-cards.js[data-open="win"] { grid-template-columns: 1fr; } }
