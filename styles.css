@@ -571,10 +571,13 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .os-cards.js .os-card__more { appearance: none; display: flex; width: fit-content; align-items: center; gap: 8px; margin-top: 18px; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer; }
 .os-cards.js .os-card__more::after { content: "→"; transition: transform .28s var(--ease-io); }
 .os-cards.js .os-card.is-open .os-card__more::after { transform: rotate(180deg); }
-.os-cards.js { transition: grid-template-columns .28s var(--ease-io); }
-.os-cards.js[data-open="mac"] { grid-template-columns: minmax(0, 1.5fr) minmax(0, .82fr); }
-.os-cards.js[data-open="win"] { grid-template-columns: minmax(0, .82fr) minmax(0, 1.5fr); }
 .os-cards.js .os-card { flex-direction: row; }
+@media (min-width: 1180px) {
+  .os-cards > .os-card { flex: 1 1 0; min-width: 0; }
+  .os-cards.js { display: flex; }
+  .os-cards.js > .os-card { transition: flex-grow .28s var(--ease-io); }
+  .os-cards.js > .os-card.is-open { flex-grow: 2; }
+}
 .os-cards.js .os-card__steps { flex: 0 0 auto; width: 0; margin-top: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: width .28s var(--ease-io), opacity .28s var(--ease-io), visibility 0s .28s; }
 .os-cards.js .os-card.is-open .os-card__steps { width: 292px; opacity: 1; visibility: visible; transition: width .28s var(--ease-io), opacity .28s var(--ease-io), visibility 0s; }
 .os-cards.js .os-card__steps-in { width: 292px; height: 100%; padding-left: 28px; border-left: 1px solid rgba(14,11,43,.18); box-sizing: border-box; }
