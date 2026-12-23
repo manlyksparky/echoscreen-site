@@ -491,13 +491,13 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .beam__wave i:nth-child(n+36) { background: var(--lavender); }
 @keyframes beamBar { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
 @keyframes beamGlow { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
-.beam__out { position: relative; align-self: stretch; display: flex; align-items: center; min-height: 300px; padding: 0 12% 0 44px; border-left: 3px solid var(--lavender); border-image: linear-gradient(180deg, transparent 30%, var(--lavender) 38%, var(--lavender) 62%, transparent 70%) 1; }
+.beam__out { position: relative; align-self: stretch; display: flex; align-items: center; min-height: 300px; padding: 0 12% 0 76px; border-left: 3px solid var(--lavender); border-image: linear-gradient(180deg, transparent 30%, var(--lavender) 38%, var(--lavender) 62%, transparent 70%) 1; }
 .beam__cone { position: absolute; inset: 0 -12% 0 0; filter: blur(14px); pointer-events: none; }
 .beam__cone span { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(120,104,255,.95) 0%, rgba(91,75,232,.78) 38%, rgba(91,75,232,.28) 72%, rgba(91,75,232,0) 100%); -webkit-clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%); clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%); }
 .beam__dust { position: absolute; inset: 0 -12% 0 0; width: 112%; height: 100%; pointer-events: none; }
 .beam__text { position: relative; display: grid; gap: 10px; }
 .beam__ref { color: #ffd2c4; }
-.beam__text p { font-family: "Source Serif 4", var(--serif); font-size: clamp(1.15rem, 2.1vw, 1.6rem); line-height: 1.4; color: #fff; -webkit-mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.55)); mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.55)); }
+.beam__text p { font-family: "Source Serif 4", var(--serif); font-size: clamp(1.02rem, 1.6vw, 1.25rem); line-height: 1.45; color: #fff; -webkit-mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.55)); mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.55)); }
 @media (prefers-reduced-motion: no-preference) {
   .beam__wave i { animation: beamBar 1.2s ease-in-out infinite; animation-delay: var(--d); }
   .beam__cone { animation: beamGlow 3.6s ease-in-out infinite; }

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=36" />
+  <link rel="stylesheet" href="styles.css?v=37" />
 </head>
 <body>
   <header class="site-header dark">
@@ -543,7 +543,7 @@
         motes.push({
           t: Math.pow(Math.random(), 0.8), s: rnd(-1, 1),
           vt: rnd(-0.006, 0.014), vs: rnd(-0.02, 0.02),
-          r: Math.random() < 0.16 ? rnd(2.6, 5) : rnd(0.9, 2.1),
+          r: Math.random() < 0.16 ? rnd(1.5, 2.6) : rnd(0.55, 1.25),
           phase: rnd(0, 6.28), speed: rnd(0.4, 1.6)
         });
       }
@@ -581,7 +581,7 @@
           var twinkle = 0.72 + 0.28 * Math.sin(time * m.speed + m.phase);
           var alpha = Math.pow(1 - m.t, 0.55) * (1 - m.s * m.s * 0.5) * twinkle;
           if (alpha <= 0.01) return;
-          if (m.r > 2.4) {
+          if (m.r > 1.5) {
             var glow = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], m.r * 2.4);
             glow.addColorStop(0, "rgba(240,237,255,.9)"); glow.addColorStop(1, "rgba(232,228,255,0)");
             ctx.globalAlpha = alpha * 0.9; ctx.fillStyle = glow;
