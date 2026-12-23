@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=31" />
+  <link rel="stylesheet" href="styles.css?v=32" />
 </head>
 <body>
   <header class="site-header dark">
@@ -527,11 +527,11 @@
 
       // t runs along the beam (0 at the lamp, 1 at the far end); s runs across it (-1 to 1).
       var motes = [];
-      for (var i = 0; i < 110; i++) {
+      for (var i = 0; i < 180; i++) {
         motes.push({
           t: Math.pow(Math.random(), 0.8), s: rnd(-1, 1),
           vt: rnd(-0.006, 0.014), vs: rnd(-0.02, 0.02),
-          r: Math.random() < 0.12 ? rnd(2.2, 4.2) : rnd(0.5, 1.5),
+          r: Math.random() < 0.16 ? rnd(2.6, 5) : rnd(0.9, 2.1),
           phase: rnd(0, 6.28), speed: rnd(0.4, 1.6)
         });
       }
@@ -566,16 +566,16 @@
         });
         motes.forEach(function (m) {
           var p = place(m.t, m.s);
-          var twinkle = 0.55 + 0.45 * Math.sin(time * m.speed + m.phase);
-          var alpha = Math.pow(1 - m.t, 1.1) * (1 - m.s * m.s * 0.7) * twinkle;
+          var twinkle = 0.72 + 0.28 * Math.sin(time * m.speed + m.phase);
+          var alpha = Math.pow(1 - m.t, 0.55) * (1 - m.s * m.s * 0.5) * twinkle;
           if (alpha <= 0.01) return;
-          if (m.r > 2) {
+          if (m.r > 2.4) {
             var glow = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], m.r * 2.4);
-            glow.addColorStop(0, "rgba(232,228,255,.55)"); glow.addColorStop(1, "rgba(232,228,255,0)");
-            ctx.globalAlpha = alpha * 0.6; ctx.fillStyle = glow;
+            glow.addColorStop(0, "rgba(240,237,255,.9)"); glow.addColorStop(1, "rgba(232,228,255,0)");
+            ctx.globalAlpha = alpha * 0.9; ctx.fillStyle = glow;
             ctx.beginPath(); ctx.arc(p[0], p[1], m.r * 2.4, 0, 6.2832); ctx.fill();
           } else {
-            ctx.globalAlpha = alpha; ctx.fillStyle = "#f1eeff";
+            ctx.globalAlpha = Math.min(1, alpha * 1.25); ctx.fillStyle = "#ffffff";
             ctx.beginPath(); ctx.arc(p[0], p[1], m.r, 0, 6.2832); ctx.fill();
           }
         });
