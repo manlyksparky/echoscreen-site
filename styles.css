@@ -484,8 +484,8 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 /* The spoken words hang below the wave, so the wave stays level with the beam. */
 .beam__voice { position: relative; }
 .beam__ref { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); }
-.beam__spoken { font-size: 1rem; font-weight: 500; color: var(--coral); white-space: nowrap; position: absolute; top: 100%; left: 0; right: 0; margin-top: 16px; text-align: center; }
-.beam__wave { display: flex; align-items: center; justify-content: space-between; height: 120px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 85%, rgba(0,0,0,.5)); mask-image: linear-gradient(90deg, transparent, #000 25%, #000 85%, rgba(0,0,0,.5)); }
+.beam__spoken { font-size: 1rem; font-weight: 500; color: var(--coral); white-space: nowrap; position: absolute; top: 100%; left: 0; right: 0; margin-top: 10px; text-align: center; }
+.beam__wave { display: flex; align-items: center; justify-content: space-between; height: 64px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 85%, rgba(0,0,0,.5)); mask-image: linear-gradient(90deg, transparent, #000 25%, #000 85%, rgba(0,0,0,.5)); }
 .beam__wave i { display: block; width: 2px; height: var(--h); border-radius: 2px; background: linear-gradient(90deg, var(--coral), var(--lavender)); background: var(--coral); transform-origin: center; }
 .beam__wave i:nth-child(n+24) { background: #e6a0c4; }
 .beam__wave i:nth-child(n+36) { background: var(--lavender); }
@@ -494,6 +494,7 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .beam__out { position: relative; align-self: stretch; display: flex; align-items: center; min-height: 300px; padding: 0 12% 0 44px; border-left: 3px solid var(--lavender); border-image: linear-gradient(180deg, transparent 30%, var(--lavender) 38%, var(--lavender) 62%, transparent 70%) 1; }
 .beam__cone { position: absolute; inset: 0 -12% 0 0; filter: blur(14px); pointer-events: none; }
 .beam__cone span { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(120,104,255,.95) 0%, rgba(91,75,232,.78) 38%, rgba(91,75,232,.28) 72%, rgba(91,75,232,0) 100%); -webkit-clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%); clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%); }
+.beam__dust { position: absolute; inset: 0 -12% 0 0; width: 112%; height: 100%; pointer-events: none; }
 .beam__text { position: relative; display: grid; gap: 10px; }
 .beam__ref { color: #ffd2c4; }
 .beam__text p { font-family: "Source Serif 4", var(--serif); font-size: clamp(1.15rem, 2.1vw, 1.6rem); line-height: 1.4; color: #fff; -webkit-mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.55)); mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.55)); }
@@ -506,9 +507,10 @@ ol.features { list-style: none; margin: 0; padding: 0; }
   .beam__stage { grid-template-columns: 1fr; justify-items: center; gap: 18px; margin-top: 44px; text-align: center; }
   .beam__voice { display: grid; justify-items: center; gap: 12px; width: 100%; }
   .beam__spoken { position: static; margin-top: 0; }
-  .beam__wave { width: min(100%, 320px); height: 84px; -webkit-mask-image: none; mask-image: none; }
+  .beam__wave { width: min(100%, 320px); height: 56px; -webkit-mask-image: none; mask-image: none; }
   .beam__out { width: 100%; min-height: 0; padding: 40px 20px 72px; border-left: 0; border-top: 3px solid var(--lavender); border-image: linear-gradient(90deg, transparent 30%, var(--lavender) 38%, var(--lavender) 62%, transparent 70%) 1; }
   .beam__cone { inset: 0 0 -8% 0; }
+  .beam__dust { inset: 0; width: 100%; }
   .beam__cone span { background: linear-gradient(180deg, rgba(120,104,255,.95) 0%, rgba(91,75,232,.7) 45%, rgba(91,75,232,0) 100%); -webkit-clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%); clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%); }
   .beam__text { justify-items: center; }
   .beam__text p { -webkit-mask-image: none; mask-image: none; }
