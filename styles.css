@@ -550,3 +550,11 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .download::before { height: 240px; }
 @media (max-width: 640px) { .download { padding-bottom: 170px; } .download::before { height: 170px; } }
 @media (max-width: 760px) { .os-cards { grid-template-columns: 1fr; margin-top: 36px; } .os-card { padding: 28px 24px 24px; } .os-card h3 { margin-top: 32px; } }
+
+/* ------------------------------------------------------------------------
+ * Section headings are centred, like the hero and the beam section.
+ * The pinned feature tour keeps its heading on the left, above its list.
+ * ---------------------------------------------------------------------- */
+.section-head, .download__head { margin-inline: auto; text-align: center; }
+.faq { margin-inline: auto; }
+.tour-on .tour__head { margin-inline: 0; text-align: left; }
