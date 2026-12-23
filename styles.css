@@ -12,7 +12,8 @@
   --radius: 10px; --wrap: 1120px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-font-smoothing: antialiased; }
+/* The page ground is Ink, so pulling past the top or bottom of the page shows the same dark as the header and footer, not white. */
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-font-smoothing: antialiased; background: var(--ink-900); }
 body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--ink); background: #fff; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--indigo); text-underline-offset: 3px; }
