@@ -537,13 +537,6 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .os-card--win .os-card__btn { color: #ffb8a3; }
 @media (hover: hover) { .os-card__btn:hover { transform: translateY(-1px); background: var(--ink); } }
 .os-card :focus-visible { outline-color: var(--ink-900); }
-.os-card details { margin-top: 22px; font-size: .95rem; }
-.os-card summary { cursor: pointer; font-weight: 500; list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; }
-.os-card summary::-webkit-details-marker { display: none; }
-.os-card summary::after { content: "→"; transition: transform .2s var(--ease); }
-.os-card details[open] summary::after { transform: rotate(90deg); }
-.os-card details ul, .os-card details ol { margin: 10px 0 0; padding-left: 1.2em; }
-.os-card details li + li { margin-top: 6px; }
 .download .fineprint { margin-top: 14px; }
 /* The wave artwork stays below the cards, not behind them. */
 .download { padding-bottom: 250px; }
@@ -559,6 +552,42 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .faq { margin-inline: auto; }
 .tour-on .tour__head { margin-inline: 0; text-align: left; }
 
-/* The install steps in a download card open and close like the questions do. */
-.os-card summary { display: flex; width: fit-content; }
-.os-card details.anim:not(.is-open) summary::after { transform: none; }
+/* ------------------------------------------------------------------------
+ * Download cards: the install steps open sideways. The open card grows, the
+ * other narrows. On narrower screens they open downwards instead.
+ * Without the script the steps simply show under each card's button.
+ * ---------------------------------------------------------------------- */
+.os-card { display: flex; flex-direction: column; }
+.os-card__main { flex: 1 1 0; min-width: 0; transition: padding .28s var(--ease); }
+.os-card__more { display: none; }
+.os-card__steps { margin-top: 24px; font-size: .95rem; }
+.os-card__steps h4 { margin: 0 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(14,11,43,.72); }
+.os-card__steps ul, .os-card__steps ol { margin: 0; padding-left: 1.2em; }
+.os-card__steps ul + h4 { margin-top: 20px; }
+.os-card__steps li + li { margin-top: 6px; }
+
+.os-cards.js .os-card__more { appearance: none; display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer; }
+.os-cards.js .os-card__more::after { content: "→"; transition: transform .25s var(--ease); }
+.os-cards.js .os-card.is-open .os-card__more::after { transform: rotate(180deg); }
+.os-cards.js { transition: grid-template-columns .28s var(--ease); }
+.os-cards.js[data-open="mac"] { grid-template-columns: minmax(0, 1.5fr) minmax(0, .82fr); }
+.os-cards.js[data-open="win"] { grid-template-columns: minmax(0, .82fr) minmax(0, 1.5fr); }
+.os-cards.js .os-card { flex-direction: row; }
+.os-cards.js .os-card__steps { flex: 0 0 auto; width: 0; margin-top: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: width .28s var(--ease), opacity .2s var(--ease), visibility 0s .28s; }
+.os-cards.js .os-card.is-open .os-card__steps { width: 292px; opacity: 1; visibility: visible; transition: width .28s var(--ease), opacity .25s var(--ease) .04s, visibility 0s; }
+.os-cards.js .os-card__steps-in { width: 292px; height: 100%; padding-left: 28px; border-left: 1px solid rgba(14,11,43,.18); box-sizing: border-box; }
+.os-cards.js .os-card.is-open .os-card__main { padding-right: 28px; }
+/* Narrower screens: no room to grow sideways, so the steps open downwards. */
+@media (max-width: 900px) {
+  .os-cards.js[data-open="mac"], .os-cards.js[data-open="win"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .os-cards.js .os-card { flex-direction: column; }
+  .os-cards.js .os-card__main { flex: none; }
+  .os-cards.js .os-card__more::after { transform: rotate(90deg); }
+  .os-cards.js .os-card.is-open .os-card__more::after { transform: rotate(-90deg); }
+  .os-cards.js .os-card.is-open .os-card__main { padding-right: 0; }
+  .os-cards.js .os-card__steps, .os-cards.js .os-card.is-open .os-card__steps { width: auto; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s var(--ease), opacity .2s var(--ease), visibility 0s .28s; }
+  .os-cards.js .os-card.is-open .os-card__steps { grid-template-rows: 1fr; transition: grid-template-rows .28s var(--ease), opacity .25s var(--ease), visibility 0s; }
+  .os-cards.js .os-card__steps-in { width: auto; min-height: 0; overflow: hidden; padding-left: 0; border-left: 0; transition: padding .28s var(--ease); }
+  .os-cards.js .os-card.is-open .os-card__steps-in { padding-top: 20px; }
+}
+@media (max-width: 760px) { .os-cards.js[data-open="mac"], .os-cards.js[data-open="win"] { grid-template-columns: 1fr; } }
