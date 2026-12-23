@@ -472,7 +472,7 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 }
 
 /* ------------------------------------------------------------------------
- * "From the pulpit to the screen": spoken words on the left, a sound wave,
+ * "From the pew to the screen": spoken words on the left, a sound wave,
  * then a beam that carries the verse as text.
  * ---------------------------------------------------------------------- */
 .beam { text-align: center; overflow: hidden; }
@@ -483,7 +483,7 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 /* The spoken words hang below the wave, so the wave stays level with the beam. */
 .beam__voice { position: relative; }
 .beam__ref { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); }
-.beam__spoken { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 500; color: var(--coral); white-space: nowrap; position: absolute; top: 100%; left: 0; right: 0; margin-top: 16px; text-align: center; }
+.beam__spoken { font-size: 1rem; font-weight: 500; color: var(--coral); white-space: nowrap; position: absolute; top: 100%; left: 0; right: 0; margin-top: 16px; text-align: center; }
 .beam__wave { display: flex; align-items: center; justify-content: space-between; height: 120px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 85%, rgba(0,0,0,.5)); mask-image: linear-gradient(90deg, transparent, #000 25%, #000 85%, rgba(0,0,0,.5)); }
 .beam__wave i { display: block; width: 2px; height: var(--h); border-radius: 2px; background: linear-gradient(90deg, var(--coral), var(--lavender)); background: var(--coral); transform-origin: center; }
 .beam__wave i:nth-child(n+24) { background: #e6a0c4; }
