@@ -558,3 +558,7 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .section-head, .download__head { margin-inline: auto; text-align: center; }
 .faq { margin-inline: auto; }
 .tour-on .tour__head { margin-inline: 0; text-align: left; }
+
+/* The install steps in a download card open and close like the questions do. */
+.os-card summary { display: flex; width: fit-content; }
+.os-card details.anim:not(.is-open) summary::after { transform: none; }

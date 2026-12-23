@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=33" />
+  <link rel="stylesheet" href="styles.css?v=34" />
 </head>
 <body>
   <header class="site-header dark">
@@ -480,8 +480,11 @@
     (function () {
       var still = window.matchMedia("(prefers-reduced-motion: reduce)");
       var EASE = "cubic-bezier(0.65, 0, 0.35, 1)", TIME = 440;
-      [].forEach.call(document.querySelectorAll(".faq details"), function (d) {
+      [].forEach.call(document.querySelectorAll(".faq details, .os-card details"), function (d) {
         var summary = d.querySelector("summary"), anim = null, closing = false;
+        // The install steps in a download card are short, so they move faster than the questions.
+        var time = d.closest(".os-card") ? 260 : TIME;
+        d.classList.add("anim");
         d.classList.toggle("is-open", d.open);
         function closedHeight() {
           var cs = getComputedStyle(d);
@@ -490,7 +493,7 @@
         function run(from, to, done) {
           if (anim) anim.cancel();
           d.style.overflow = "hidden";
-          anim = d.animate({ height: [from + "px", to + "px"] }, { duration: TIME, easing: EASE });
+          anim = d.animate({ height: [from + "px", to + "px"] }, { duration: time, easing: EASE });
           anim.onfinish = function () { anim = null; d.style.overflow = ""; done && done(); };
         }
         summary.addEventListener("click", function (e) {
