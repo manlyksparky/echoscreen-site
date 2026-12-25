@@ -1,0 +1,16 @@
+{
+  "name": "EchoScreen",
+  "short_name": "EchoScreen",
+  "description": "Free church software for Mac and Windows. It listens to the preacher and the choir and has every Bible verse and song lyric ready.",
+  "lang": "en-GB",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#0e0b2b",
+  "theme_color": "#0e0b2b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

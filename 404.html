@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Page not found · EchoScreen</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0e0b2b" />
+  <!-- GitHub Pages shows this page for ANY missing address, however deep (for example /echoscreen-site/old/page/).
+       The base tag makes every relative link below start from the site's own folder, so this is the one file that
+       names the folder. If the site moves to its own domain, change this line to: <base href="/" /> -->
+  <base href="/echoscreen-site/" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=43" />
+  <!-- Satoshi comes from Fontshare (its licence keeps the file out of this repository). Loaded this way the page does not wait for it. -->
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" /></noscript>
+</head>
+<body class="lost-page">
+  <header class="site-header doc-header dark">
+    <a class="skip-link" href="404.html#content">Skip to content</a>
+    <div class="wrap">
+      <a href="./" aria-label="EchoScreen home"><img src="assets/mark.svg" width="55" height="26" alt="" /></a>
+      <nav aria-label="Main"><a class="btn btn-coral" href="./#download">Download</a></nav>
+    </div>
+  </header>
+  <main class="lost dark" id="content" tabindex="-1">
+    <div class="wrap">
+      <span class="eyebrow">Page not found</span>
+      <h1>Nothing on <em>this screen.</em></h1>
+      <p>The link you followed may be old, or the address may have been mistyped. Everything about EchoScreen is on the home page.</p>
+      <div class="cta">
+        <a class="btn btn-coral" href="./">Go to the home page</a>
+        <a class="btn btn-ghost" href="./#questions">Read the questions</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer dark">
+    <div class="wrap">
+      <img src="assets/logo.svg" width="190" height="20" loading="lazy" alt="EchoScreen" />
+      <p class="copyright">© 2026 EchoScreen. A VictorVerse product.</p>
+      <span><a href="privacy.html">Privacy</a></span>
+    </div>
+  </footer>
+  <script>
+    // Because of the base tag above, a plain "#content" link would lead to the home page. Move focus by hand instead.
+    (function () {
+      var link = document.querySelector(".skip-link"), main = document.getElementById("content");
+      if (!link || !main) return;
+      link.addEventListener("click", function (e) { e.preventDefault(); main.focus(); });
+    })();
+  </script>
+</body>
+</html>

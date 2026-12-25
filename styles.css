@@ -2,19 +2,29 @@
 /* Satoshi is loaded from Fontshare's hosted service (see the <link> in each page); its licence does not allow the font file in a public repository. */
 @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+/* perf: stand-in faces for the moment before the web fonts arrive. They are the system's Georgia and Arial, scaled to the width of
+   Instrument Serif, Satoshi and Source Serif 4, so lines break in the same places and nothing moves when the real fonts swap in. */
+@font-face { font-family: "Instrument Serif Fallback"; src: local("Georgia"); size-adjust: 76%; }
+@font-face { font-family: "Instrument Serif Fallback"; font-style: italic; src: local("Georgia Italic"), local("Georgia-Italic"); size-adjust: 77.7%; }
+@font-face { font-family: "Satoshi Fallback"; src: local("Arial"); size-adjust: 97.5%; }
+@font-face { font-family: "Satoshi Fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 97.3%; }
+/* frame: medium (500) Satoshi is wider than regular. Without its own stand-in, the hero's "Nothing goes on the screen until you send it."
+   fitted one line at 390px wide until the font arrived, then took two and pushed the page down 27px. */
+@font-face { font-family: "Satoshi Fallback"; font-weight: 500; src: local("Arial"); size-adjust: 101.3%; }
+@font-face { font-family: "Source Serif Fallback"; src: local("Georgia"); size-adjust: 107.7%; }
 
 :root {
   --ink: #1c1650; --ink-900: #0e0b2b; --indigo: #5b4be8; --indigo-on-dark: #ada5f4;
   --coral: #ff7f5c; --coral-text: #b7573c; --lavender: #c9c1ff; --mist: #f6f4ff;
   --muted-ink: #4f4a6e; --border: #dcd8ee; --border-dark: #2e2770; --muted-on-dark: #c9c3e6;
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --sans: "Satoshi", "Satoshi Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius: 10px; --wrap: 1120px;
 }
 * { box-sizing: border-box; }
 /* The page ground is Ink, so pulling past the top or bottom of the page shows the same dark as the header and footer, not white. */
-html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-font-smoothing: antialiased; background: var(--ink-900); }
-body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--ink); background: #fff; }
+html { scroll-padding-top: 76px; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ink-900); }
+body { margin: 0; font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: #fff; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--indigo); text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; border-radius: 4px; }
@@ -30,35 +40,34 @@ p { margin: 0; text-wrap: pretty; }
 /* Buttons: one corner size everywhere, as in the app */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: var(--radius); font: inherit; font-weight: 700; text-decoration: none; border: 2px solid transparent; transition: background-color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease); }
 @media (hover: hover) { .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -8px rgba(14, 11, 43, .45); } }
-.btn:active { transform: none; box-shadow: none; }
+.btn:active { transform: scale(.98); box-shadow: none; transition-duration: .08s; }
 .btn-coral { background: var(--coral); color: var(--ink-900); }
-.btn-coral:hover { background: #ff9274; }
 .btn-ghost { color: #fff; border-color: #7f78b8; }
-.btn-ghost:hover { border-color: #fff; }
+/* Hover colours only where a pointer can hover, so they do not stick after a tap on a touch screen. */
+@media (hover: hover) { .btn-coral:hover { background: #ff9274; } .btn-ghost:hover { border-color: #fff; } }
 .btn svg { width: 20px; height: 20px; flex: none; }
 
 /* Header and hero sit on the Ink side of the brand */
 .dark { background: var(--ink-900); color: var(--mist); }
-.site-header { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background-color .45s var(--ease), box-shadow .45s var(--ease), backdrop-filter .45s var(--ease), -webkit-backdrop-filter .45s var(--ease); }
-.site-header.is-scrolled { background: rgba(14, 11, 43, .93); -webkit-backdrop-filter: saturate(1.5) blur(20px); backdrop-filter: saturate(1.5) blur(20px); box-shadow: 0 1px 0 rgba(246, 244, 255, .09); }
+.site-header { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background-color .2s var(--ease), box-shadow .2s var(--ease); }
+.site-header.is-scrolled { background: var(--ink-900); box-shadow: 0 1px 0 rgba(246, 244, 255, .09); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
 .site-header img { height: 26px; width: auto; }
 .site-header nav { display: flex; align-items: center; gap: 28px; }
 .site-header nav a { color: var(--mist); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
-.site-header nav a:not(.btn) { transition: opacity .2s; }
-.site-header nav a:not(.btn):hover { opacity: .7; }
+.site-header nav a:not(.btn), .site-header .wrap > a { transition: opacity .2s; }
+@media (hover: hover) { .site-header nav a:not(.btn):hover, .site-header .wrap > a:hover { opacity: .7; } }
+.site-header nav a:not(.btn):active, .site-header .wrap > a:active { opacity: .55; }
 .site-header nav .btn { min-height: 40px; padding: 0 16px; font-size: 0.95rem; color: var(--ink-900); }
-@media (max-width: 720px) { .site-header nav a:not(.btn) { display: none; } }
+/* The three text links stay down to 560px wide (a laptop zoomed to 200% still has them); closer together up to 720px. */
+@media (max-width: 720px) { .site-header nav { gap: 20px; } }
+@media (max-width: 559.98px) { .site-header nav a:not(.btn) { display: none; } }
 
-.hero { position: relative; overflow: clip; padding: 148px 0 0; }
-/* Brand rule: no text on the picture. The terrain sits behind a flat Ink panel and shows only at the edge. */
-/* --par is set by the scroll script: the terrain drifts down at a quarter of the scroll speed. */
-.hero::before { content: ""; position: absolute; inset: -12% 0 0 0; background: url("assets/terrain.jpg") right top / cover no-repeat; opacity: .9; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink-900) 0%, var(--ink-900) 52%, rgba(14,11,43,.55) 78%, rgba(14,11,43,.15) 100%), linear-gradient(0deg, var(--ink-900) 0%, rgba(14,11,43,0) 38%); }
-@media (max-width: 900px) { .hero::after { background: linear-gradient(0deg, var(--ink-900), rgba(14,11,43,.9)); } }
+/* --shot-gap: the space between the small print and the app window below it (see .shot, and the artwork in the frame block). */
+.hero { position: relative; overflow: clip; padding: 148px 0 0; --shot-gap: 72px; }
+/* Brand rule: no text on the picture. The words sit on flat Ink; the artwork is behind the app window only (frame block, end of file). */
 .hero .wrap { position: relative; z-index: 1; }
-.hero-copy { max-width: 640px; }
-.hero-wordmark { height: 30px; width: auto; margin: 0 0 28px -3px; }
+.hero-wordmark { height: 30px; width: auto; }
 .hero .eyebrow { color: var(--coral); }
 .hero h1 { margin: 14px 0 22px; color: #fff; }
 .hero h1 em { color: var(--lavender); font-style: italic; }
@@ -73,65 +82,56 @@ p { margin: 0; text-wrap: pretty; }
  * Without the script (or with Reduce Motion, or on small screens) the window
  * simply sits below the words in the normal flow of the page.
  */
-.shot { margin-top: 72px; border: 1px solid var(--border-dark); border-bottom: 0; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 -20px 80px rgba(91,75,232,.28); background: var(--ink-900); }
+.shot { margin-top: var(--shot-gap); border: 1px solid var(--border-dark); border-bottom: 0; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 -20px 80px rgba(91,75,232,.28); background: var(--ink-900); }
 
 
 section { padding: 104px 0; }
 .section-head { max-width: 640px; margin-bottom: 56px; }
 .section-head .eyebrow { color: var(--coral-text); display: block; margin-bottom: 12px; }
-.section-head p { margin-top: 16px; color: var(--muted-ink); font-size: 1.1rem; }
+.section-head p { margin-top: 16px; color: var(--muted-ink); font-size: 1.2rem; line-height: 1.55; }
 
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--border); counter-reset: step; }
-.step { padding: 32px 32px 8px 0; counter-increment: step; }
-.step + .step { padding-left: 32px; border-left: 1px solid var(--border); }
-.step::before { content: "0" counter(step); display: block; font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--indigo); margin-bottom: 18px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.step { min-width: 0; counter-increment: step; }
+/* The second content line gives the numeral an empty spoken name where that is supported: the list already counts the steps aloud. */
+.step::before { content: "0" counter(step); content: "0" counter(step) / ""; display: block; font-family: var(--serif); font-size: 2.2rem; line-height: 1; color: var(--indigo); margin-bottom: 12px; }
 .step p { color: var(--muted-ink); }
-@media (max-width: 800px) { .steps { grid-template-columns: 1fr; } .step, .step + .step { padding: 28px 0; border-left: 0; border-bottom: 1px solid var(--border); } }
+@media (max-width: 800.98px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 
-.mist { background: var(--mist); }
 .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 72px; }
 .feature { display: grid; grid-template-columns: 44px 1fr; gap: 18px; }
-.feature .icon { width: 44px; height: 44px; border-radius: var(--radius); background: #e5e2fb; color: var(--indigo); display: grid; place-items: center; }
+.feature .icon { width: 44px; height: 44px; border-radius: var(--radius); display: grid; place-items: center; }
 .feature .icon svg { width: 22px; height: 22px; }
-.feature p { color: var(--muted-ink); }
-@media (max-width: 800px) { .features { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 800.98px) { .features { grid-template-columns: 1fr; } }
 
 .quote { text-align: center; }
-.quote blockquote { margin: 0 auto; max-width: 20em; font-family: var(--serif); font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.12; }
+.quote blockquote { margin: 0 auto; max-width: 20em; font-family: var(--serif); font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.12; letter-spacing: -0.01em; }
 .quote blockquote em { color: var(--indigo); }
 .quote p { margin-top: 20px; color: var(--muted-ink); }
 
 .download { position: relative; overflow: hidden; }
 /* The echo lines stay below the words, never behind them. */
-.download { padding-bottom: 240px; }
-.download::before { content: ""; position: absolute; inset: auto 0 0 0; height: 220px; background: url("assets/lines.svg") center top / 100% auto no-repeat; opacity: .4; }
-.download .wrap { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
+.download::before { content: ""; position: absolute; inset: auto 0 0 0; }
+.download .wrap { position: relative; }
 .download h2 { color: #fff; }
-.download .lead { margin-top: 16px; color: var(--muted-on-dark); font-size: 1.1rem; }
-.panel { background: var(--ink); border: 1px solid var(--border-dark); border-radius: 14px; padding: 28px; }
-.panel h3 { color: #fff; }
-.panel ol, .panel ul { margin: 12px 0 0; padding-left: 1.2em; color: var(--muted-on-dark); }
-.panel li + li { margin-top: 8px; }
-.panel + .panel { margin-top: 16px; }
-@media (max-width: 900px) { .download .wrap { grid-template-columns: 1fr; gap: 40px; } }
+.download .lead { margin-top: 16px; color: var(--muted-on-dark); font-size: 1.2rem; line-height: 1.55; }
 
-.faq { max-width: 760px; }
+.faq { max-width: 840px; }
 .faq details { border-top: 1px solid var(--border); padding: 4px 0; }
 .faq details:last-child { border-bottom: 1px solid var(--border); }
 .faq summary { cursor: pointer; padding: 18px 32px 18px 0; font-weight: 700; font-size: 1.08rem; list-style: none; position: relative; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 1.6rem; font-weight: 400; color: var(--indigo); }
-.faq details[open] summary::after { content: "–"; }
 .faq details p { padding: 0 0 22px; color: var(--muted-ink); max-width: 40em; }
 
-.site-footer { padding: 40px 0; border-top: 1px solid var(--border-dark); font-size: 0.92rem; color: var(--muted-on-dark); }
-.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+.site-footer { padding: 40px 0; font-size: 0.92rem; color: var(--muted-on-dark); }
 .site-footer img { height: 20px; width: auto; }
 .site-footer a { color: var(--indigo-on-dark); }
 
 /* Plain text pages (privacy) */
-.doc { padding: 150px 0 96px; }
-.doc .wrap { max-width: 720px; }
+.doc { padding: 72px 0 96px; }
+/* The column itself is the reading measure, the same as the answers in Questions, and it sits in the middle of the page: the
+   heading, the date, the paragraphs and the lists share its left edge. A list fills the column, indent included, so list text
+   ends where paragraphs do. */
+.doc .wrap { max-width: 36em; }
 .doc h1 { font-size: clamp(2.6rem, 6vw, 4rem); color: var(--ink); margin-bottom: 12px; }
 .doc h2 { font-family: var(--sans); font-size: 1.25rem; font-weight: 700; letter-spacing: 0; line-height: 1.3; margin: 40px 0 8px; }
 .doc p, .doc li { color: var(--muted-ink); }
@@ -139,7 +139,7 @@ section { padding: 104px 0; }
 .doc .updated { color: var(--muted-ink); font-size: 0.95rem; }
 .doc-header { position: static; }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 
 /* ------------------------------------------------------------------------
  * Feature tour ("What you get").
@@ -148,178 +148,102 @@ section { padding: 104px 0; }
  * With .tour-on the section pins and the scroll steps through one feature at
  * a time: its text opens on the left, its screen shows on the right.
  * ---------------------------------------------------------------------- */
-@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
-:root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+:root { --ease: cubic-bezier(0.22, 1, 0.36, 1); --ease-io: cubic-bezier(.45, 0, .55, 1); }
 
 ol.features { list-style: none; margin: 0; padding: 0; }
-.tour__btn { all: unset; font: inherit; cursor: default; }
+.tour__btn { all: unset; font: inherit; cursor: default; display: none; }
 .tour__progress, .tour__skip, .aw { display: none; }
 
-.tour-on { padding: 0; }
-.tour-on > .wrap { position: sticky; }
-.tour-on .tour__head { margin-bottom: 36px; }
-.tour-on .tour__stage { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 56px; align-items: start; }
+/* .tour-on and .intro-on are classes on <html>: a script in the <head> sets them before the first paint, the tour script keeps them right. */
+.tour-on .tour { padding: 0; }
+.tour-on .tour > .wrap { position: sticky; }
+.tour-on .tour__stage { display: grid; grid-template-columns: var(--tour-list) minmax(0, 1fr); gap: var(--tour-gap); align-items: start; }
 .tour-on .tour__list { display: block; }
 .tour-on .tour__item { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding: 15px 0; border-top: 1px solid var(--border); }
 .tour-on .tour__item:last-child { border-bottom: 1px solid var(--border); }
-.tour-on .tour__item .icon { width: 28px; height: 28px; border-radius: 8px; background: transparent; color: var(--muted-ink); transition: color .2s, background-color .2s; }
+.tour-on .tour__item .icon { width: 28px; height: 28px; border-radius: 8px; transition: color .2s, background-color .2s; }
 .tour-on .tour__item .icon svg { width: 18px; height: 18px; }
-.tour-on .tour__item.is-active .icon { background: #e5e2fb; color: var(--indigo); }
-.tour-on .tour__item h3 { margin: 0; line-height: 28px; }
+.tour-on .tour__item h3 { margin: 0; line-height: 28px; text-wrap: balance; }
 .tour-on .tour__btn { cursor: pointer; display: block; width: 100%; opacity: .62; transition: opacity .2s; }
-.tour-on .tour__btn:hover, .tour-on .tour__item.is-active .tour__btn { opacity: 1; }
-.tour-on .tour__btn:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; border-radius: 4px; }
-/* Height animates with the grid-rows trick; a closing panel stays visible until it has shut. */
-.tour-on .tour__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .55s var(--ease), visibility 0s .55s; }
+.tour-on .tour__item.is-active .tour__btn, .tour-on .tour__btn:focus-visible { opacity: 1; }
+@media (hover: hover) { .tour-on .tour__btn:hover { opacity: 1; } }
+.tour-on .tour__btn:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 4px; }
+/* Height animates with the grid-rows trick; a closing panel stays visible until it has shut. With the frame it takes to
+   start, .24s has a step change settled about 210 to 245ms after the scroll or the click, inside the 300ms rule. */
+.tour-on .tour__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .24s var(--ease), visibility 0s .24s; }
 .tour-on .tour__panel > div { overflow: hidden; }
 .tour-on .tour__panel p { padding-top: 6px; font-size: .98rem; }
-.tour-on .tour__item.is-active .tour__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .55s var(--ease), visibility 0s; }
+.tour-on .tour__item.is-active .tour__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .24s var(--ease), visibility 0s; }
 /* Scroll-scrubbed progress: sits on the item's top divider and fills left to right. */
-.tour-on .tour__progress { display: block; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left center; }
-.tour-on .tour__skip { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; min-height: 32px; font-size: .95rem; font-weight: 500; color: var(--muted-ink); text-decoration: none; transition: color .2s; }
-.tour-on .tour__skip:hover { color: var(--indigo); }
+.tour-on .tour__progress { display: block; position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; height: 2px; transform: scaleX(0); transform-origin: left center; }
+.tour-on .tour__skip { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; min-height: 32px; font-size: .95rem; font-weight: 500; text-decoration: none; transition: color .2s; }
 
 /* Mock app window. Values are the app's dark theme tokens (src/index.css). */
 .tour-on .aw {
   --bg: #0e0b2b; --card: #1c1650; --line: #2e2770; --fg: #f6f4ff; --muted: #c9c3e6; --faint: #a59fd0;
   --primary: #ada5f4; --on-primary: #0e0b2b; --soft: #2a2366; --live: #ff7f5c; --live-text: #ff9f85; --success: #5fd49a; --input: #7f78b8;
-  display: block; height: 468px; border-radius: 14px; background: var(--bg); color: var(--fg); border: 1px solid var(--line);
-  box-shadow: 0 30px 70px -20px rgba(28,22,80,.45), 0 8px 24px rgba(28,22,80,.18); overflow: hidden; font-size: 12px; line-height: 1.45;
+  display: block; background: var(--bg); color: var(--fg); border: 1px solid var(--line);
+  overflow: hidden; font-size: 12px; line-height: 1.45;
 }
 .aw-main { position: relative; height: 100%; }
-.aw-page { position: absolute; inset: 0; padding: 0; margin: 0; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(11px); transition: opacity .3s var(--ease), transform .45s var(--ease), visibility 0s .3s; }
-.aw-page.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .3s var(--ease), transform .45s var(--ease), visibility 0s; }
-/* Each piece of a screen rises in turn, 40ms apart, so the screen builds from the top down. */
-.aw-in { opacity: 0; transform: translateY(8px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
-.aw-page.is-active .aw-in { opacity: 1; transform: none; transition-delay: calc(.12s + var(--i, 0) * .04s); }
+.aw-page { position: absolute; inset: 0; padding: 0; margin: 0; opacity: 0; visibility: hidden; transform: translateY(11px); transition: opacity .2s var(--ease), transform .24s var(--ease), visibility 0s .2s; }
+.aw-page.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .2s var(--ease), transform .24s var(--ease), visibility 0s; }
+/* Each piece of a screen rises in turn, 12ms apart, so the screen builds from the top down. The last piece (--i: 5) starts 80ms after
+ * the change and takes 200ms, so the whole change is over within 280ms. */
+.aw-in { opacity: 0; transform: translateY(8px); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+.aw-page.is-active .aw-in { opacity: 1; transform: none; transition-delay: calc(.02s + var(--i, 0) * .012s); }
 
-.aw-bar { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--line); flex: none; }
-.aw-bar img { height: 11px; width: auto; }
-.aw-free { border: 1px solid var(--line); border-radius: 99px; padding: 0 7px; font-size: 9px; font-weight: 500; color: var(--muted); }
-.aw-tabs { margin: 0 auto; display: flex; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
-.aw-tab { padding: 3px 12px; border-radius: 6px; color: var(--muted); font-weight: 500; }
-.aw-tab.on { background: var(--soft); color: var(--fg); box-shadow: 0 0 0 1px var(--line); }
-.aw-air { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--live); color: var(--live-text); border-radius: 99px; padding: 1px 9px; font-size: 9.5px; font-weight: 600; letter-spacing: .06em; }
-.aw-air i { width: 5px; height: 5px; border-radius: 50%; background: var(--live); }
-.aw-body { flex: 1; min-height: 0; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-.aw-cols { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: minmax(0, 1fr); }
-.aw-cols-3 { grid-template-columns: .8fr 1.15fr .85fr; }
-.aw-stack { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-.aw-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
-.aw-head { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-.aw-row { display: flex; align-items: center; gap: 6px; }
-.aw-lab { border-radius: 4px; padding: 1px 6px; font-size: 9px; font-weight: 700; letter-spacing: .08em; background: var(--primary); color: var(--on-primary); }
-.aw-lab.live { background: var(--live); }
-.aw-count { border-radius: 99px; background: var(--soft); padding: 0 7px; color: var(--fg); letter-spacing: 0; }
-.aw-btn { border: 1px solid var(--line); border-radius: 10px; padding: 5px 11px; font-weight: 500; color: var(--muted); white-space: nowrap; }
-.aw-btn.on { border-color: var(--primary); background: var(--soft); color: var(--fg); }
-.aw-btn.primary { background: var(--primary); border-color: transparent; color: var(--on-primary); font-weight: 600; }
-.aw-btn.outline { border-color: var(--primary); color: var(--primary); font-weight: 600; text-align: center; }
-.aw-btn.wide, .aw-field.wide { display: block; }
-.aw-field { flex: 1; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 5px 11px; color: var(--faint); }
-.aw-verse { margin: 0; padding: 6px 8px; border-radius: 9px; border: 1px solid transparent; font-family: "Source Serif 4", Georgia, serif; font-size: 12.5px; line-height: 1.5; color: var(--fg); }
-.aw-verse b { font-family: var(--sans); font-size: 10px; color: var(--primary); margin-right: 7px; }
-.aw-verse.sel { border-color: var(--primary); background: var(--soft); }
-.aw-screen { flex: 1; min-height: 78px; border-radius: 8px; background: #000; color: #fff; display: grid; place-content: center; text-align: center; padding: 10px 14px; font-family: "Source Serif 4", Georgia, serif; font-size: 12px; line-height: 1.35; }
-.aw-screen small { display: block; font-family: var(--sans); font-size: 8px; letter-spacing: .08em; color: #f2c14e; margin-bottom: 3px; }
-.aw-screen.sm { flex: none; height: 96px; place-content: start; padding: 8px; }
-.aw-live-btn { background: var(--live); color: var(--on-primary); border-radius: 10px; padding: 7px; text-align: center; font-weight: 600; font-size: 12.5px; }
-.aw-live-btn kbd { font: inherit; font-size: 9px; font-weight: 400; border: 1px solid rgba(14,11,43,.3); border-radius: 4px; padding: 0 5px; margin-left: 5px; }
-.aw-item { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
-.aw-item.sel { border-color: var(--primary); background: var(--soft); }
-.aw-item em { margin-left: auto; font-style: normal; font-size: 10px; color: var(--faint); }
-.aw-chip { border-radius: 99px; background: var(--soft); color: var(--primary); padding: 0 7px; font-size: 10px; font-weight: 500; }
-.aw-item.sel .aw-chip { background: rgba(173,165,244,.18); }
-.aw-song { padding: 6px 9px; border-radius: 9px; }
-.aw-song.sel { background: var(--soft); box-shadow: inset 2px 0 0 var(--primary); }
-.aw-song b, .aw-out b, .aw-choice b { display: block; font-weight: 600; }
-.aw-song small, .aw-out small, .aw-choice small, .aw-note { display: block; font-size: 10px; color: var(--faint); }
-.aw-part { border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; font-family: "Source Serif 4", Georgia, serif; color: var(--muted); }
-.aw-part small { display: block; font-family: var(--sans); font-size: 9px; letter-spacing: .08em; color: var(--faint); margin-bottom: 2px; }
-.aw-part.live { border-color: var(--live); color: var(--fg); }
-.aw-heard { font-family: "Source Serif 4", Georgia, serif; font-style: italic; color: var(--muted); }
-.aw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.aw-tile { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid var(--line); display: flex; align-items: flex-end; padding: 7px 9px; color: #fff; font-size: 11px; overflow: hidden; }
-.aw-tile.live { border-color: var(--live); }
-.aw-tile .aw-lab { position: absolute; top: 7px; left: 7px; }
-.aw-tile i { position: absolute; right: 7px; bottom: 7px; font-style: normal; font-size: 9.5px; background: rgba(0,0,0,.6); border-radius: 4px; padding: 0 5px; }
-.aw-tile.t1 { background: linear-gradient(135deg, #5b4be8, #1c1650); }
-.aw-tile.t2 { background: linear-gradient(135deg, #ff7f5c, #6e2e1c); }
-.aw-tile.t3 { background: linear-gradient(135deg, #2a2366, #0e0b2b); }
-.aw-tile.t4 { background: linear-gradient(135deg, #8478ee, #29216e); }
-.aw-tile.t5 { background: linear-gradient(135deg, #c9c1ff, #4236ab); }
-.aw-tile.t6 { background: linear-gradient(135deg, #1c1650, #db6b4c); }
-.aw-listening { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--primary); text-transform: none; letter-spacing: 0; font-size: 11px; }
-.aw-wave { width: 26px; height: 13px; color: #a99cff; }
-.aw-line { margin: 0; color: var(--muted); font-size: 12.5px; }
-.aw-line.now { color: var(--fg); }
-.aw-line mark { background: var(--soft); color: var(--primary); border-radius: 4px; padding: 0 3px; }
-.aw-choice { display: flex; gap: 9px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
-.aw-choice > i { flex: none; width: 13px; height: 13px; margin-top: 2px; border-radius: 50%; border: 1px solid var(--input); }
-.aw-choice.sel { border-color: var(--primary); background: var(--soft); }
-.aw-choice.sel > i { border-color: var(--primary); box-shadow: inset 0 0 0 3px var(--soft), inset 0 0 0 7px var(--primary); }
-.aw-choice.sel small { color: var(--success); }
-.aw-out { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 3px; }
-.aw-out .aw-screen { margin-bottom: 4px; }
-.aw-out.add { border-style: dashed; border-color: var(--input); align-items: center; justify-content: center; color: var(--muted); gap: 6px; }
-.aw-out.add span { width: 26px; height: 26px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; font-size: 15px; }
-.aw-switch { position: absolute; right: 9px; bottom: 10px; width: 30px; height: 17px; border-radius: 99px; border: 2px solid var(--input); }
-.aw-switch.on { background: var(--primary); border-color: var(--primary); }
-.aw-switch.on::after { content: ""; position: absolute; right: 1px; top: 1px; width: 11px; height: 11px; border-radius: 50%; background: var(--on-primary); }
-.aw-look { border: 1px solid var(--line); border-radius: 10px; padding: 7px; display: flex; flex-direction: column; gap: 6px; }
-.aw-look.sel { border-color: var(--primary); background: var(--soft); }
-.aw-look div { aspect-ratio: 16 / 9; border-radius: 6px; display: grid; place-items: center; font-family: "Source Serif 4", Georgia, serif; font-size: 12px; }
-.aw-look.l1 div { background: #000; color: #fff; }
-.aw-look.l2 div { background: linear-gradient(160deg, #ff7f5c, #5b4be8); color: #fff; }
-.aw-look.l3 div { background: #f6f4ff; color: #1c1650; }
-.aw-card > .aw-field, .aw-stack > .aw-field { flex: none; }
 
 /* ------------------------------------------------------------------------
  * Hero entrance and hand-off into the tour.
  * ---------------------------------------------------------------------- */
-@keyframes rise { 0% { opacity: 0; transform: translateY(18px); } 100% { opacity: 1; transform: none; } }
+@keyframes rise { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > * { animation: rise 1.1s var(--ease) both; }
-  .hero-copy > h1 { animation-delay: .07s; }
-  .hero-copy > .lead { animation-delay: .14s; }
-  .hero-copy > .cta { animation-delay: .2s; }
-  .hero-copy > .fineprint { animation-delay: .3s; }
+  .hero-copy > * { animation: rise .2s var(--ease) both; }
+  .hero-copy > h1 { animation-delay: .015s; }
+  .hero-copy > .lead { animation-delay: .03s; }
+  .hero-copy > .cta { animation-delay: .045s; }
+  .hero-copy > .fineprint { animation-delay: .06s; }
 }
 /* With the tour running, the mock window under the hero replaces the screenshot. */
 .intro-on .shot { display: none; }
-.intro-on .hero { min-height: calc(100vh - 150px); padding-bottom: 64px; }
-.tour-on > .wrap { padding-top: 32px; padding-bottom: 8px; }
+.tour-on .tour > .wrap { padding-top: 32px; padding-bottom: 8px; }
 .tour-on .tour__head { margin-bottom: 20px; }
 .tour-on .tour__head h2 { font-size: 2rem; line-height: 1.1; }
 .tour-on .tour__head .eyebrow { margin-bottom: 8px; }
 .tour-on .tour__side { opacity: var(--side-o, 1); transform: translate3d(var(--side-x, 0px), 0, 0); }
-.tour-on.is-arriving .tour__side { pointer-events: none; }
+.tour-on .tour.is-arriving .tour__side { pointer-events: none; }
 .tour-on .aw { position: relative; transform: translate3d(var(--win-x, 0px), 0, 0); }
 
 /* Tabs in the mock window can be clicked. */
-.aw-tab { appearance: none; border: 0; background: transparent; font: inherit; font-weight: 500; cursor: pointer; position: relative; transition: color .15s, background-color .2s, box-shadow .2s, transform .12s; }
-.aw-tab:hover { color: var(--fg); }
+.aw-tab { appearance: none; border: 0; font: inherit; font-weight: 500; cursor: pointer; transition: color .15s, background-color .2s, box-shadow .2s, transform .12s; }
+@media (hover: hover) { .aw-tab:hover { color: var(--fg); } }
 .aw-tab:active { transform: scale(.96); }
-.aw-tab:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
-.aw-tab.has-dot::after { content: ""; position: absolute; top: 2px; right: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
-@keyframes awHintBob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 4px); } }
+.aw-tab:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.aw-tab.has-dot::after { content: ""; position: absolute; border-radius: 50%; }
+@keyframes awHintNudge { 0%, 100% { transform: translate(0, -50%); } 50% { transform: translate(4px, -50%); } }
 .aw-hint { display: none; }
-.tour-on .aw-hint { display: block; position: absolute; z-index: 2; left: 50%; top: 42px; padding: 4px 10px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: 11px; font-weight: 600; white-space: nowrap; pointer-events: none; animation: awHintBob 1.8s ease-in-out infinite; transition: opacity .3s; }
-.tour-on .aw-hint::before { content: ""; position: absolute; left: 50%; top: -4px; width: 8px; height: 8px; margin-left: -4px; background: inherit; transform: rotate(45deg); }
-.tour-on.tabs-tried .aw-hint { opacity: 0; }
-.site-header:not(.is-scrolled):not(.doc-header) { background: transparent; }
-/* Shorter browser windows: a tighter stage so the tour still fits. */
-@media (max-height: 800px) {
-  .tour-on > .wrap { padding-top: 12px; padding-bottom: 0; }
+.tour-on .aw-hint { display: block; position: absolute; z-index: 2; padding: 4px 10px; border-radius: 8px; background: var(--fg); color: var(--bg); font-weight: 600; white-space: nowrap; pointer-events: none; transform: translate(0, -50%); animation: awHintNudge 1.8s ease-in-out 2; transition: opacity .2s; }
+.tour-on .aw-hint::before { content: ""; position: absolute; left: -4px; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: inherit; transform: rotate(45deg); }
+.tour-on .tour.tabs-tried .aw-hint { opacity: 0; animation-play-state: paused; }
+/* See-through at the top of the page, but only once the header script has marked it: without the script it stays solid. */
+.site-header.is-scripted:not(.is-scrolled) { background: transparent; }
+/* Shorter browser windows: a tighter stage so the tour still fits. With seven features the roomy stage needs a window
+   900px tall; below that the rows close up, and below 700px they close up once more. The tour script measures the result
+   and shows the plain list where even this does not fit. If these numbers change, check the test in the <head> of index.html.
+   The heading keeps its 2rem (two lines) down to a window 720px tall, where there is still room under the Skip link; only
+   shorter windows get the smaller, one-line heading. */
+@media (max-height: 899.98px) {
+  .tour-on .tour > .wrap { padding-top: 12px; padding-bottom: 0; }
   .tour-on .tour__head { margin-bottom: 12px; }
-  .tour-on .tour__head h2 { font-size: 1.6rem; }
-  .tour-on .tour__item { padding: 10px 0; }
+  .tour-on .tour__item { padding: 8px 0; }
   .tour-on .tour__panel p { font-size: .92rem; line-height: 1.5; }
   .tour-on .tour__skip { margin-top: 8px; }
-  .tour-on .aw { height: 430px; }
 }
+@media (max-height: 700px) { .tour-on .tour__item { padding: 6px 0; } }
+@media (max-height: 719px) { .tour-on .tour__head h2 { font-size: 1.6rem; } }
 @media (max-height: 800px) {
-  .intro-on .hero { padding-top: 104px; padding-bottom: 36px; min-height: calc(100vh - 130px); }
   .intro-on .hero-wordmark { margin-bottom: 18px; }
   .intro-on .hero h1 { margin: 10px 0 16px; }
 }
@@ -329,7 +253,6 @@ ol.features { list-style: none; margin: 0; padding: 0; }
  * and the tour on the same dark ground, so there is no seam between them.
  * ---------------------------------------------------------------------- */
 .hero { padding-top: 132px; }
-.hero::after { background: linear-gradient(0deg, var(--ink-900) 0%, rgba(14,11,43,.82) 40%, rgba(14,11,43,.62) 100%); }
 .hero-copy { max-width: 800px; margin-inline: auto; text-align: center; }
 .hero-wordmark { display: block; margin: 0 auto 26px; }
 .hero .lead { margin-inline: auto; }
@@ -340,14 +263,13 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .tour.dark .eyebrow { color: var(--coral); }
 .tour.dark .feature p { color: var(--muted-on-dark); }
 .tour.dark .feature .icon { background: rgba(173,165,244,.14); color: var(--indigo-on-dark); }
-.tour-on > .wrap { width: min(100% - 64px, 1320px); }
+.tour-on .tour > .wrap { width: min(100% - 64px, var(--wrap-wide, 1320px)); }
 .tour-on .tour__item, .tour-on .tour__item:last-child { border-color: var(--border-dark); }
-.tour-on .tour__item .icon { background: transparent; color: var(--muted-on-dark); }
 .tour-on .tour__item.is-active .icon { background: rgba(173,165,244,.16); color: var(--indigo-on-dark); }
 .tour-on .tour__progress { background: var(--lavender); }
 .tour-on .tour__skip { color: var(--muted-on-dark); }
-.tour-on .tour__skip:hover { color: #fff; }
-.tour-on .aw { height: clamp(400px, calc(100vh - 250px), 560px); border-color: #3a3285; box-shadow: 0 -24px 90px rgba(91,75,232,.30), 0 30px 70px -20px rgba(0,0,0,.6); }
+@media (hover: hover) { .tour-on .tour__skip:hover { color: #fff; } }
+.tour-on .aw { border-color: #3a3285; box-shadow: 0 -24px 90px rgba(91,75,232,.30), 0 30px 70px -20px rgba(0,0,0,.6); }
 @media (max-height: 800px) {
   .intro-on .hero { padding-top: 100px; padding-bottom: 32px; min-height: 0; }
 }
@@ -360,11 +282,11 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .aw-real .aw-page { display: block; }
 .aw-real .aw-page img { display: block; width: 100%; height: 100%; }
 .aw-real .aw-spot { position: absolute; border: 2px solid var(--lavender); border-radius: 10px; box-shadow: 0 0 0 4px rgba(201,193,255,.18), 0 0 28px rgba(173,165,244,.45); pointer-events: none; }
-.aw-real .aw-page.is-active .aw-spot { transition-duration: .5s; }
+.aw-real .aw-page.is-active .aw-spot { transition-duration: .2s; }
 .aw-real .aw-tab { position: absolute; padding: 0; border-radius: 8px; background: transparent; }
-.aw-real .aw-tab:hover { background: rgba(201,193,255,.12); }
+@media (hover: hover) { .aw-real .aw-tab:hover { background: rgba(201,193,255,.12); } }
 .aw-real .aw-tab.has-dot::after { top: -1px; right: -1px; width: 7px; height: 7px; background: var(--lavender); box-shadow: 0 0 0 2px var(--ink-900); }
-.tour-on .aw-real .aw-hint { top: 10.2%; font-size: 12px; }
+.tour-on .aw-real .aw-hint { left: 61.2%; top: 6.7%; font-size: 12px; }
 /* No highlight while the window is still part of the hero. */
 .tour:not(.spots-on) .aw-real .aw-page.is-active .aw-spot { opacity: 0; transform: translateY(8px); transition-delay: 0s; }
 
@@ -375,7 +297,7 @@ ol.features { list-style: none; margin: 0; padding: 0; }
  * ---------------------------------------------------------------------- */
 .tour__shot { display: block; width: 100%; height: auto; margin-top: 18px; border: 1px solid var(--border-dark); border-radius: var(--radius); }
 .tour-on .tour__shot { display: none; }
-.tour:not(.tour-on) .features { align-items: start; }
+html:not(.tour-on) .tour .features { align-items: start; }
 .site-header { padding-top: env(safe-area-inset-top, 0px); }
 
 @media (pointer: coarse) {
@@ -383,22 +305,30 @@ ol.features { list-style: none; margin: 0; padding: 0; }
   .site-header nav a:not(.btn) { padding: 12px 0; }
   /* The tabs in the screenshot are small; give fingers a larger target. */
   .aw-real .aw-tab::before { content: ""; position: absolute; inset: -14px -4px; }
+  /* So are the pinned tour's titles (28px tall) and its Skip link (32px): each answers to a finger over 44px. Nothing is
+     drawn and nothing moves; the stage keeps its height. (.tour-on only: the phone accordion's titles are 44px already
+     and use ::after for their plus sign.) */
+  .tour-on .tour__btn, .tour-on .tour__skip { position: relative; }
+  .tour-on .tour__btn::after, .tour-on .tour__skip::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
 }
 
-@media (max-width: 800px) {
-  .tour:not(.tour-on) .features { gap: 44px; }
+@media (max-width: 800.98px) {
+  html:not(.tour-on) .tour .features { gap: 44px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640.98px) {
   section { padding: 72px 0; }
-  .hero { padding-top: 112px; padding-bottom: 0; }
+  .hero { padding-top: 96px; padding-bottom: 0; }
+  .hero-wordmark { height: 26px; margin-bottom: 18px; }
+  .hero h1 { margin: 10px 0 16px; }
   .hero .lead { font-size: 1.1rem; }
-  .hero .cta { flex-direction: column; align-items: stretch; }
+  .hero .cta { flex-direction: column; align-items: stretch; margin-top: 24px; }
   .hero .cta .btn { width: 100%; }
   /* The whole window is unreadable this small: show the left of it at a
      legible size and let the rest run off the edge. */
-  .shot { margin-top: 48px; margin-right: -24px; border-right: 0; border-radius: 12px 0 0 0; }
-  .shot img { width: 215%; max-width: none; -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent); mask-image: linear-gradient(90deg, #000 72%, transparent); }
+  .hero { --shot-gap: 32px; }
+  .shot { margin-right: -24px; border-right: 0; border-radius: 12px 0 0 0; }
+  .shot img { width: clamp(640px, 215%, 800px); max-width: none; -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent); mask-image: linear-gradient(90deg, #000 72%, transparent); }
   .section-head { margin-bottom: 40px; }
   .feature { grid-template-columns: 40px 1fr; gap: 14px; }
   .feature .icon { width: 40px; height: 40px; }
@@ -407,67 +337,54 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 }
 
 /* Small tablets: two columns of features, each with its close-up. */
-@media (min-width: 700px) and (max-width: 800px) {
-  .tour:not(.tour-on) .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 36px; }
+@media (min-width: 700px) and (max-width: 800.98px) {
+  html:not(.tour-on) .tour .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 36px; }
+  html:not(.tour-on) .tour .features h3 { text-wrap: balance; }   /* a title on two lines does not leave one word alone */
 }
 
 /* Tablet landscape and small laptops: a narrower list leaves the window more room. */
-@media (max-width: 1199px) {
-  .tour-on > .wrap { width: min(100% - 48px, 1320px); }
-  .tour-on .tour__stage { grid-template-columns: 290px minmax(0, 1fr); gap: 32px; }
+@media (max-width: 1199.98px) {
+  .tour-on .tour > .wrap { width: min(100% - 48px, 1320px); }
 }
-@media (max-width: 1199px) { .tour-on .tour__item h3 { font-size: 1.02rem; } }
+@media (max-width: 1199.98px) { .tour-on .tour__item h3 { font-size: 1.02rem; } }
 
 /* Brand imagery: the wave artwork closes the Download section, below the words. */
-.download { padding-bottom: 340px; }
-.download::before { height: 320px; background: url("assets/brand/echo-waves.jpg") center 58% / cover no-repeat; opacity: .9; -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent); mask-image: linear-gradient(0deg, #000 30%, transparent); }
-@media (max-width: 640px) { .download { padding-bottom: 240px; } .download::before { height: 220px; } }
+.download::before { background: url("assets/brand/echo-waves-1600.webp") center 58% / cover no-repeat; background-image: image-set(url("assets/brand/echo-waves-1600.avif") type("image/avif"), url("assets/brand/echo-waves-1600.webp") type("image/webp")); opacity: .9; }
 
-/* Hero backdrop: the stepped islands artwork from the brand imagery. */
-.hero::before { background: url("assets/brand/echo-terrain-peaks.jpg") center 40% / cover no-repeat; opacity: .95; }
-/* A slightly heavier veil over the hero artwork. */
-.hero::after { background: linear-gradient(0deg, var(--ink-900) 0%, rgba(14,11,43,.95) 40%, rgba(14,11,43,.86) 100%); }
-
-/* The wave artwork sits behind the bottom of the Download section; the Installing card lies over it, so the section is no taller than its content. */
-.download { padding-bottom: 104px; }
-.download::before { height: 300px; -webkit-mask-image: linear-gradient(0deg, #000 25%, transparent); mask-image: linear-gradient(0deg, #000 25%, transparent); }
-@media (max-width: 640px) { .download { padding-bottom: 72px; } .download::before { height: 200px; } }
+/* The wave artwork closes the page under the cards. It fades in from the top and out again at the foot, so it meets the footer in the same Ink with no cut. */
+.download::before { -webkit-mask-image: linear-gradient(0deg, transparent, #000 34%, #000 48%, transparent); mask-image: linear-gradient(0deg, transparent, #000 34%, #000 48%, transparent); }
 
 /* Questions: centred, with answers that ease open and shut. */
-#questions .section-head { margin-inline: auto; text-align: center; }
-.faq { margin-inline: auto; }
-.faq summary::before, .faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--indigo); transition: transform .44s cubic-bezier(0.65, 0, 0.35, 1); }
+.faq summary::before, .faq summary::after { content: ""; position: absolute; right: 21px; top: 50%; width: 14px; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--indigo); transition: transform .24s cubic-bezier(.45, 0, .55, 1); }
 .faq summary::after { transform: rotate(90deg); font-size: 0; }
-.faq details.is-open summary::after { content: ""; transform: rotate(0deg); }
-.faq details[open] summary::after { content: ""; }
-.faq details p { opacity: 0; transform: translateY(-6px); transition: opacity .36s cubic-bezier(0.65, 0, 0.35, 1), transform .44s cubic-bezier(0.65, 0, 0.35, 1); }
-.faq details.is-open p { opacity: 1; transform: none; }
+.faq details.is-open summary::after, .faq details[open]:not(.is-scripted) summary::after { transform: rotate(0deg); }
+.faq details.is-scripted p { opacity: 0; transform: translateY(-6px); transition: opacity .2s cubic-bezier(.45, 0, .55, 1), transform .24s cubic-bezier(.45, 0, .55, 1); }
+.faq details.is-scripted.is-open p { opacity: 1; transform: none; }
 
-.site-footer .copyright { flex-basis: 100%; margin: 0; font-size: .85rem; text-align: center; }
+.site-footer .copyright { flex-basis: 100%; margin: 0; text-align: center; }
 
 /* Phones: "What you get" as an accordion. One feature is open at a time; the
    rest show only their title. */
-.tour-acc .features { gap: 0; }
 .tour-acc .tour__item { padding: 14px 0; border-top: 1px solid var(--border-dark); align-items: start; }
 .tour-acc .tour__item:last-child { border-bottom: 1px solid var(--border-dark); }
-.tour-acc .tour__item h3 { margin: 0; }
+.tour-acc .tour__item h3 { margin: 0; text-wrap: balance; }
 .tour-acc .tour__btn { position: relative; display: flex; align-items: center; min-height: 44px; width: 100%; padding-right: 36px; box-sizing: border-box; cursor: pointer; }
 .tour-acc .tour__btn:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 4px; }
-.tour-acc .tour__btn::before, .tour-acc .tour__btn::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--indigo-on-dark); transition: transform .44s cubic-bezier(0.65, 0, 0.35, 1); }
+.tour-acc .tour__btn::before, .tour-acc .tour__btn::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--indigo-on-dark); transition: transform .26s var(--ease-io); }
 .tour-acc .tour__btn::after { transform: rotate(90deg); }
 .tour-acc .tour__item.is-open .tour__btn::after { transform: rotate(0deg); }
-.tour-acc .tour__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .44s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s .44s; }
+.tour-acc .tour__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .26s var(--ease-io), visibility 0s .26s; }
 /* The inner box reaches back under the icon so the close-up can use the full width. */
 .tour-acc .tour__panel > div { overflow: hidden; min-height: 0; margin-left: -54px; padding-left: 54px; }
-.tour-acc .tour__item.is-open .tour__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .44s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s; }
+.tour-acc .tour__item.is-open .tour__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .26s var(--ease-io), visibility 0s; }
 .tour-acc .tour__panel p { padding-bottom: 2px; }
 .tour-acc .tour__shot { margin-bottom: 10px; }
-.tour.tour-acc:not(.tour-on) .features { gap: 0; }
+html:not(.tour-on) .tour.tour-acc .features { gap: 0; }
 
 /* Footer: logo left, copyright centred, link right, on one line. */
 .site-footer .wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px 24px; align-items: center; }
 .site-footer .wrap > :last-child { justify-self: end; }
-@media (max-width: 640px) {
+@media (max-width: 640.98px) {
   .site-footer .wrap { grid-template-columns: 1fr auto; }
   .site-footer .copyright { grid-column: 1 / -1; grid-row: 2; }
 }
@@ -479,25 +396,28 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .beam { text-align: center; overflow: hidden; }
 .beam h2 { color: #fff; }
 .beam h2 em { color: var(--lavender); font-style: italic; }
-.beam__lead { margin: 16px auto 0; max-width: 32em; color: var(--muted-on-dark); font-size: 1.1rem; }
+.beam__lead { margin: 16px auto 0; max-width: 32em; color: var(--muted-on-dark); font-size: 1.2rem; line-height: 1.55; }
 .beam__stage { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr); align-items: center; gap: 28px; margin-top: 64px; min-height: 300px; text-align: left; }
 /* The spoken words hang below the wave, so the wave stays level with the beam. */
 .beam__voice { position: relative; }
-.beam__ref { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); }
+.beam__ref { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .beam__spoken { font-size: 1rem; font-weight: 500; color: var(--coral); white-space: nowrap; position: absolute; top: 100%; left: 0; right: 0; margin-top: 10px; text-align: center; }
 .beam__wave { display: flex; align-items: center; justify-content: space-between; height: 64px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 85%, rgba(0,0,0,.5)); mask-image: linear-gradient(90deg, transparent, #000 25%, #000 85%, rgba(0,0,0,.5)); }
-.beam__wave i { display: block; width: 2px; height: var(--h); border-radius: 2px; background: linear-gradient(90deg, var(--coral), var(--lavender)); background: var(--coral); transform-origin: center; }
+.beam__wave i { display: block; width: 2px; height: var(--h); border-radius: 2px; background: var(--coral); transform-origin: center; }
 .beam__wave i:nth-child(n+24) { background: #e6a0c4; }
 .beam__wave i:nth-child(n+36) { background: var(--lavender); }
 @keyframes beamBar { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
 @keyframes beamGlow { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
 .beam__out { position: relative; align-self: stretch; display: flex; align-items: center; min-height: 300px; padding: 0 12% 0 76px; border-left: 3px solid var(--lavender); border-image: linear-gradient(180deg, transparent 30%, var(--lavender) 38%, var(--lavender) 62%, transparent 70%) 1; }
-.beam__cone { position: absolute; inset: 0 -12% 0 0; filter: blur(14px); pointer-events: none; }
+/* middle: on windows wider than the content the light and its dust run on to the right edge of the window (the beam section clips them
+   there), up to 340px past the content. No further: a longer beam is brighter under the faded end of the verse, and past 340px the
+   verse's last words fall under 4.5:1 (measured 4.9:1 at the limit, 3.9:1 at 2560px wide without it). */
+.beam__cone { position: absolute; inset: 0 max(-340px, min(-12%, calc((var(--wrap) - 100vw) / 2))) 0 0; filter: blur(14px); pointer-events: none; }
 .beam__cone span { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(120,104,255,.95) 0%, rgba(91,75,232,.78) 38%, rgba(91,75,232,.28) 72%, rgba(91,75,232,0) 100%); -webkit-clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%); clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%); }
-.beam__dust { position: absolute; inset: 0 -12% 0 0; width: 112%; height: 100%; pointer-events: none; }
+.beam__dust { position: absolute; inset: 0 max(-340px, min(-12%, calc((var(--wrap) - 100vw) / 2))) 0 0; width: calc(100% + min(340px, max(12%, (100vw - var(--wrap)) / 2))); height: 100%; pointer-events: none; }
 .beam__text { position: relative; display: grid; gap: 10px; }
 .beam__ref { color: #ffd2c4; }
-.beam__text p { font-family: "Source Serif 4", var(--serif); font-size: clamp(1.02rem, 1.6vw, 1.25rem); line-height: 1.45; color: #fff; -webkit-mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.55)); mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.55)); }
+.beam__text p { font-family: "Source Serif 4", "Source Serif Fallback", var(--serif); font-size: clamp(1.02rem, 1.6vw, 1.25rem); line-height: 1.45; color: #fff; -webkit-mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.55)); mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.55)); }
 @media (prefers-reduced-motion: no-preference) {
   .beam__wave i { animation: beamBar 1.2s ease-in-out infinite; animation-delay: var(--d); }
   .beam__cone { animation: beamGlow 3.6s ease-in-out infinite; }
@@ -512,15 +432,16 @@ ol.features { list-style: none; margin: 0; padding: 0; }
   .beam__cone { inset: 0 0 -8% 0; }
   .beam__dust { inset: 0; width: 100%; }
   .beam__cone span { background: linear-gradient(180deg, rgba(120,104,255,.95) 0%, rgba(91,75,232,.7) 45%, rgba(91,75,232,0) 100%); -webkit-clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%); clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%); }
-  .beam__text { justify-items: center; }
+  .beam__text { justify-items: center; max-width: 27em; margin-inline: auto; }   /* middle: the verse stays inside the cone of light on tablets */
   .beam__text p { -webkit-mask-image: none; mask-image: none; }
+  .beam__ref { color: #fff; }   /* middle: the peach label was 3.6:1 in the brightest part of the downward beam; white is 4.9:1 or better */
 }
 
 /* ------------------------------------------------------------------------
  * Download: one coloured card for each system.
  * ---------------------------------------------------------------------- */
 .download .wrap { display: block; }
-.download__head { max-width: 640px; }
+.download__head { max-width: 680px; }
 .os-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
 .os-card { border-radius: 22px; padding: 36px 34px 30px; color: var(--ink-900); }
 .os-card--mac { background: var(--lavender); }
@@ -531,7 +452,7 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .os-card dl > div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid rgba(14,11,43,.18); font-size: .95rem; }
 .os-card dt { color: rgba(14,11,43,.72); }
 .os-card dd { margin: 0; font-weight: 500; }
-.os-card__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 22px; padding: 0 22px; border-radius: 99px; background: var(--ink-900); color: #fff; font-weight: 700; text-decoration: none; transition: transform .25s var(--ease), background-color .25s var(--ease); }
+.os-card__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 22px; padding: 0 22px; border-radius: 99px; background: var(--ink-900); font-weight: 700; text-decoration: none; transition: transform .25s var(--ease), background-color .25s var(--ease); }
 .os-card__btn svg { width: 18px; height: 18px; }
 .os-card--mac .os-card__btn { color: var(--lavender); }
 .os-card--win .os-card__btn { color: #ffb8a3; }
@@ -539,10 +460,10 @@ ol.features { list-style: none; margin: 0; padding: 0; }
 .os-card :focus-visible { outline-color: var(--ink-900); }
 .download .fineprint { margin-top: 14px; }
 /* The wave artwork stays below the cards, not behind them. */
-.download { padding-bottom: 250px; }
-.download::before { height: 240px; }
-@media (max-width: 640px) { .download { padding-bottom: 170px; } .download::before { height: 170px; } }
-@media (max-width: 760px) { .os-cards { grid-template-columns: 1fr; margin-top: 36px; } .os-card { padding: 28px 24px 24px; } .os-card h3 { margin-top: 32px; } }
+.download { padding-bottom: 300px; }
+.download::before { height: 280px; }
+@media (max-width: 640.98px) { .download { padding-bottom: 170px; } .download::before { height: 170px; } }
+@media (max-width: 760.98px) { .os-cards { grid-template-columns: 1fr; margin-top: 36px; } .os-card { padding: 28px 24px 24px; } .os-card h3 { margin-top: 32px; } }
 
 /* ------------------------------------------------------------------------
  * Section headings are centred, like the hero and the beam section.
@@ -559,40 +480,625 @@ ol.features { list-style: none; margin: 0; padding: 0; }
  * ---------------------------------------------------------------------- */
 .os-cards { --ease-io: cubic-bezier(.45, 0, .55, 1); }
 .os-card { display: flex; flex-direction: column; }
-.os-card__main { flex: 1 1 0; min-width: 0; transition: padding .28s var(--ease-io); }
+.os-card__main { flex: 1 1 0; min-width: 0; transition: padding .24s var(--ease-io); }
 .os-card__more { display: none; }
 .os-card__steps { margin-top: 24px; font-size: .95rem; }
 .os-card__steps h4 { margin: 0 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(14,11,43,.72); }
 .os-card__steps ul, .os-card__steps ol { margin: 0; padding-left: 1.2em; }
 .os-card__steps ul + h4 { margin-top: 20px; }
+/* No step ends with one word alone on its last line. (In Safari at a few phone widths, 320 to 324px and 364 to 370px, a step takes one more line for it; the cards open downward there, so nothing else depends on their height.) */
+.os-card__steps li { text-wrap: pretty; }
 .os-card__steps li + li { margin-top: 6px; }
 
 .os-card__btn { display: flex; width: fit-content; }
-.os-cards.js .os-card__more { appearance: none; display: flex; width: fit-content; align-items: center; gap: 8px; margin-top: 18px; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer; }
-.os-cards.js .os-card__more::after { content: "→"; transition: transform .28s var(--ease-io); }
+.os-cards.js .os-card__more { -webkit-appearance: none; appearance: none; display: flex; width: fit-content; min-height: 44px; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer; }
+.os-cards.js .os-card__more::after { content: "→"; content: "→" / ""; transition: transform .24s var(--ease-io); }
 .os-cards.js .os-card.is-open .os-card__more::after { transform: rotate(180deg); }
 .os-cards.js .os-card { flex-direction: row; }
+.os-cards > .os-card { flex: 1 1 0; min-width: 0; }
+.os-cards.js > .os-card.is-open { flex-grow: 2; }
 @media (min-width: 1180px) {
-  .os-cards > .os-card { flex: 1 1 0; min-width: 0; }
   .os-cards.js { display: flex; }
-  .os-cards.js > .os-card { transition: flex-grow .28s var(--ease-io); }
-  .os-cards.js > .os-card.is-open { flex-grow: 2; }
+  .os-cards.js > .os-card { transition: flex-grow .24s var(--ease-io); }
 }
-.os-cards.js .os-card__steps { flex: 0 0 auto; width: 0; margin-top: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: width .28s var(--ease-io), opacity .28s var(--ease-io), visibility 0s .28s; }
-.os-cards.js .os-card.is-open .os-card__steps { width: 292px; opacity: 1; visibility: visible; transition: width .28s var(--ease-io), opacity .28s var(--ease-io), visibility 0s; }
+.os-cards.js .os-card__steps { flex: 0 0 auto; width: 0; margin-top: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: width .24s var(--ease-io), opacity .24s var(--ease-io), visibility 0s .24s; }
+.os-cards.js .os-card.is-open .os-card__steps { width: 292px; opacity: 1; visibility: visible; transition: width .24s var(--ease-io), opacity .24s var(--ease-io), visibility 0s; }
 .os-cards.js .os-card__steps-in { width: 292px; height: 100%; padding-left: 28px; border-left: 1px solid rgba(14,11,43,.18); box-sizing: border-box; }
 .os-cards.js .os-card.is-open .os-card__main { padding-right: 28px; }
 /* Narrower screens: no room to grow sideways, so the steps open downwards. */
-@media (max-width: 1179px) {
+@media (max-width: 1179.98px) {
   .os-cards.js[data-open="mac"], .os-cards.js[data-open="win"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .os-cards.js .os-card { flex-direction: column; }
   .os-cards.js .os-card__main { flex: none; }
   .os-cards.js .os-card__more::after { transform: rotate(90deg); }
   .os-cards.js .os-card.is-open .os-card__more::after { transform: rotate(-90deg); }
   .os-cards.js .os-card.is-open .os-card__main { padding-right: 0; }
-  .os-cards.js .os-card__steps, .os-cards.js .os-card.is-open .os-card__steps { width: auto; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s var(--ease-io), opacity .28s var(--ease-io), visibility 0s .28s; }
-  .os-cards.js .os-card.is-open .os-card__steps { grid-template-rows: 1fr; transition: grid-template-rows .28s var(--ease-io), opacity .28s var(--ease-io), visibility 0s; }
-  .os-cards.js .os-card__steps-in { width: auto; min-height: 0; overflow: hidden; padding-left: 0; border-left: 0; transition: padding .28s var(--ease-io); }
+  .os-cards.js .os-card__steps, .os-cards.js .os-card.is-open .os-card__steps { width: auto; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .24s var(--ease-io), opacity .24s var(--ease-io), visibility 0s .24s; }
+  .os-cards.js .os-card.is-open .os-card__steps { grid-template-rows: 1fr; transition: grid-template-rows .24s var(--ease-io), opacity .24s var(--ease-io), visibility 0s; }
+  .os-cards.js .os-card__steps-in { width: auto; min-height: 0; overflow: hidden; padding-left: 0; border-left: 0; transition: padding .24s var(--ease-io); }
   .os-cards.js .os-card.is-open .os-card__steps-in { padding-top: 20px; }
+  .os-card__steps ul, .os-card__steps ol { padding-left: 1.8em; }   /* room for the step numbers when a reader widens the letter spacing: this panel clips */
 }
-@media (max-width: 760px) { .os-cards.js[data-open="mac"], .os-cards.js[data-open="win"] { grid-template-columns: 1fr; } }
+@media (max-width: 760.98px) { .os-cards.js[data-open="mac"], .os-cards.js[data-open="win"] { grid-template-columns: 1fr; } }
+/* While the window is being resized (the script puts .resizing on the grid) the cards take their new shape at once. */
+.os-cards.js.resizing > .os-card, .os-cards.js.resizing .os-card .os-card__main, .os-cards.js.resizing .os-card .os-card__steps,
+.os-cards.js.resizing .os-card .os-card__steps-in, .os-cards.js.resizing .os-card .os-card__more::after { transition: none; }
+
+/* ---- perf: speed foundation (the layout that exists before the first paint, smaller pictures, resting loops) ---- */
+/* 1. The pinned tour before its script runs.
+ *    A small script in the <head> of index.html puts .intro-on and .tour-on on <html> for wide screens. These rules then give the
+ *    section its full height and put the window and the list where the tour script puts them at the top of the page, so the first
+ *    paint is already the final layout, and Reload and Back land where the reader was. The script takes over from there (it writes
+ *    the same properties on the section itself). If it cannot run, it removes both classes and the plain page shows.
+ *    --tour-steps: how many features the list has (count the .tour__item elements in index.html).
+ *    --tour-step:  how far you scroll for each one. The tour script reads this value, so change the scroll length here only.
+ *    --tour-list, --tour-gap: the list column and the gap beside it. The window starts half of their sum to the left, which is
+ *    the middle of the page. */
+.tour { --tour-steps: 7; --tour-step: 640px; --tour-list: 340px; --tour-gap: 56px; }
+/* Tablet landscape and small laptops: a narrower list leaves the window more room. */
+@media (max-width: 1199.98px) { .tour { --tour-list: 290px; --tour-gap: 32px; } }
+.tour-on .tour { min-height: calc(var(--tour-steps) * var(--tour-step) + 100vh); --win-x: calc((var(--tour-list) + var(--tour-gap)) / -2); --side-o: 0; --side-x: -40px; }
+/* 2. While the tour script measures the stage, nothing is in mid-animation, so the answer is the same on every visit. */
+.tour-on .tour.is-measuring .tour__item .tour__panel { transition: none; }
+/* 3. Phones get the brand artworks at half the width (the hero's picture: see the frame block below). */
+@media (max-width: 640.98px) {
+  .download::before { background-image: url("assets/brand/echo-waves-800.webp"); background-image: image-set(url("assets/brand/echo-waves-800.avif") type("image/avif"), url("assets/brand/echo-waves-800.webp") type("image/webp")); }
+}
+/* 4. The sound wave and the glow rest while the beam is off screen (the beam script sets .is-idle). They look the same in view. */
+@media (prefers-reduced-motion: no-preference) {
+  .beam.is-idle .beam__wave i, .beam.is-idle .beam__cone { animation-play-state: paused; }
+}
+
+/* ---- frame: foundations (skip link, keys, selection, contrast themes), the header and footer frame, the hero and its artwork ---- */
+/* 1. Small things every section can use.
+ *    html.js is set by a script in the <head> of index.html: hide or collapse things only under it, so the page is complete without scripts. */
+.skip-link { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 30; padding: 10px 16px; border-radius: var(--radius); background: var(--coral); color: var(--ink-900); font-weight: 700; text-decoration: none; transform: translateY(-300%); }
+.skip-link:focus { transform: none; outline: 2px solid #fff; outline-offset: 2px; }
+main:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+::selection { background: var(--lavender); color: var(--ink-900); }
+/* A key on the keyboard, for use in running text on the light sections: <kbd class="key">Space</kbd>. */
+kbd.key { font: 500 .82em var(--sans); white-space: nowrap; border: 1px solid var(--border); border-bottom-width: 3px; border-radius: 6px; padding: 1px 8px 0; background: #fff; color: var(--ink); }
+/* Centred paragraphs break into even lines, with no single word left on the last one. */
+.hero .lead, .beam__lead, .section-head p, .download .lead, .quote blockquote { text-wrap: balance; }
+@media (max-width: 640.98px) { .beam__lead, .section-head p, .download .lead { font-size: 1.1rem; } }
+/* Text links answer the pointer: the underline thickens, and on the dark ground the link turns white. */
+.site-footer a, .hero .fineprint a { transition: color .2s; }
+.hero .fineprint a { color: var(--lavender); white-space: nowrap; }
+@media (hover: hover) {
+  a:hover { text-decoration-thickness: 2px; }
+  .site-footer a:hover, .hero .fineprint a:hover { color: #fff; }
+}
+/* Windows contrast themes replace background colours: draw the plus and minus signs in the text colour and give the cards an edge. */
+@media (forced-colors: active) {
+  .faq summary::before, .faq summary::after, .tour-acc .tour__btn::before, .tour-acc .tour__btn::after { background: CanvasText; }
+  .os-card { border: 1px solid CanvasText; }
+  .os-card__btn { border: 1px solid LinkText; }
+  .skip-link { border: 2px solid LinkText; }
+  /* The logo files are drawn in white. A light theme turns the ground white too, so they keep a dark plate of their own. */
+  .site-header img, .hero-wordmark, .site-footer img { forced-color-adjust: none; background: var(--ink-900); box-shadow: 0 0 0 6px var(--ink-900); border-radius: 2px; }
+}
+
+/* 2. Header and footer stand on the same wide frame as the feature tour, so the logo and the Download button line up with its edges. */
+:root { --wrap-wide: 1320px; }
+.site-header .wrap, .site-footer .wrap { width: min(100% - 64px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), var(--wrap-wide)); }
+@media (max-width: 1199.98px) { .site-header .wrap, .site-footer .wrap { width: min(100% - 48px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), var(--wrap-wide)); } }
+/* Targets at least 44px tall for the logo link and the footer links, without moving anything. */
+.site-header .wrap > a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer a { display: inline-block; padding: 13px 0; margin: -13px 0; }
+
+/* 3. The hero's words. */
+.hero .lead strong { display: block; color: #fff; font-weight: 500; }
+@media (max-width: 359px) { .hero .eyebrow { font-size: .7rem; letter-spacing: .1em; } }
+
+/* 4. The hero's artwork: the rings (assets/terrain-*), an echo spreading from a centre. The words sit on flat Ink; the picture glows
+ *    behind the app window and never behind text. It is strongest beside the window and fades to nothing at its own top and bottom
+ *    edge, so it has no outline. */
+.hero, .tour { --art-halo: radial-gradient(ellipse 54% 50% at 50% 50%, #000 0%, #000 52%, rgba(0,0,0,.6) 82%, transparent 100%); }
+@media (max-width: 1150px) { .hero, .tour { --art-halo: radial-gradient(ellipse 620px 50% at 50% 50%, #000 0%, #000 52%, rgba(0,0,0,.6) 82%, transparent 100%); } }
+.hero::before, .intro-on .tour::before { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; opacity: .92;
+  background: url("assets/terrain-1600.webp") center 44% / cover no-repeat; background-image: image-set(url("assets/terrain-1600.avif") type("image/avif"), url("assets/terrain-1600.webp") type("image/webp"));
+  -webkit-mask-image: var(--art-halo); mask-image: var(--art-halo); }
+/*    Tour off (tablets, phones, Reduce Motion, no script): the picture stands behind the screenshot at the foot of the hero and rises a
+ *    little above it, into the space under the small print. --shot-gap is that space (set on .hero; .shot takes its top margin
+ *    from it, so the two cannot drift apart); the picture stops 8px short of the text. Its height is the screenshot's height plus that rise.
+ *    A percentage in padding is measured on the hero's WIDTH, which is how the height can follow the screenshot: keep the two
+ *    formulas below in step with .wrap and with .shot img. */
+.hero { --art-rise: calc(var(--shot-gap) - 8px); }
+.hero::before { bottom: 0; padding-top: calc(min(100% - 48px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), var(--wrap)) * .625 + var(--art-rise)); }
+@media (max-width: 640.98px) {
+  .hero::before { padding-top: calc(clamp(640px, (100% - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) * 2.15, 800px) * .625 + var(--art-rise));
+    background-image: url("assets/terrain-800.webp"); background-image: image-set(url("assets/terrain-800.avif") type("image/avif"), url("assets/terrain-800.webp") type("image/webp")); }
+}
+/*    Tour on: the window belongs to the tour section, so the picture does too. It starts below the hero's small print (24px up, inside
+ *    the hero's bottom padding of 32px or more) and is gone before the feature list arrives. */
+.intro-on .hero::before { content: none; }
+.intro-on .tour { position: relative; }
+.intro-on .tour::before { top: -24px; height: min(780px, 100vh);
+  /* Every browser: it fades as the list fades in (--side-o runs 0 to 1, set by the tour script), and fast, so the two hardly overlap. */
+  opacity: calc(.92 * (1 - var(--side-o, 0)) * (1 - var(--side-o, 0)) * (1 - var(--side-o, 0))); }
+/*    Browsers with scroll-linked animation: it fades over the first part of the scroll instead, and is gone before the list starts to
+ *    show. The list starts about 200px down in a window 900px tall, and about 1px sooner for every 4px of extra height (the pinned
+ *    stage sits lower in a taller window), which is what the end of the range follows. */
+@supports (animation-timeline: scroll()) {
+  @keyframes heroArtAway { to { opacity: 0; } }
+  .intro-on .tour::before { animation: heroArtAway linear both; animation-timeline: scroll(root block); animation-range: 30px clamp(80px, 425px - 25vh, 200px); }
+}
+/*    Contrast themes: no picture, it is decoration. */
+@media (forced-colors: active) { .hero::before, .intro-on .tour::before { content: none; } }
+
+/* 5. Phone on its side: a shorter header, and the first screen reaches the buttons. */
+@media (max-height: 480px) and (max-width: 999.98px) {
+  html { scroll-padding-top: 56px; }
+  .site-header .wrap { height: 56px; }
+  .hero { padding-top: 60px; }
+  .hero-wordmark { height: 22px; margin-bottom: 8px; }
+  .hero h1 { font-size: 2.75rem; margin: 4px 0 8px; }
+  .hero .lead { font-size: 1.05rem; max-width: 40em; }
+  .hero .cta { margin-top: 14px; }
+  .hero { --shot-gap: 40px; }
+  section { padding: 64px 0; }
+}
+/* 6. Very short windows (a laptop zoomed to 400%): the header scrolls away with the page and no longer covers a third of it. */
+@media (max-height: 420px) {
+  .site-header:not(.doc-header) { position: absolute; }
+  html { scroll-padding-top: 0; }
+}
+
+/* ---- tour: the feature tour (seven steps, keyboard and screen-reader fixes, the accordion, large screens) ---- */
+/* 1. Feature titles. Each title is in the page twice: a button (.tour__btn, hidden by default further up) and plain words
+ *    (.tour__label). The button shows only where pressing it does something: in the pinned tour and in the accordion. */
+.tour-on .tour__label, .tour-acc .tour__label { display: none; }
+.tour__btn:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 4px; }
+.tour__skip svg { width: 16px; height: 16px; }
+/*    When the tour switches off under the reader (see note() in the tour script), the feature they were on lands a little below the header. */
+.tour__item { scroll-margin-top: 20px; }
+/* 2. Accordion (up to 699px wide). When a feature above the tapped one shuts, it shuts at once (the script scrolls by the same
+ *    distance), so the tapped title stays under the finger. The close-ups are at most 380px tall, keeping their shape, so an
+ *    open feature fits the screen of a phone on its side or a small tablet. --ar is each picture's width over its height, set
+ *    on the <img>; the width is worked out from it so the room is kept before the picture has loaded. */
+.tour-acc.acc-snap .tour__item:not(.is-open) .tour__panel { transition: none; }
+.tour-acc .tour__shot { width: min(100% + 54px, 380px * var(--ar, 3)); }
+/*    641 to 699px is accordion too now, so the phone list's narrow icon column and full-width close-ups reach up to there. */
+@media (min-width: 641px) and (max-width: 699.98px) {
+  .feature { grid-template-columns: 40px 1fr; gap: 14px; }
+  .feature .icon { width: 40px; height: 40px; }
+  .tour__shot { margin-left: -54px; width: calc(100% + 54px); max-width: none; }
+}
+/* 3. Two-column list (tablets, Reduce Motion, no script): the seventh feature would stand alone on the left, so it is centred. */
+@media (min-width: 700px) {
+  html:not(.tour-on) .tour:not(.tour-acc) .features > .tour__item:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 36px); justify-self: center; }
+}
+@media (min-width: 700px) and (max-width: 800.98px) {
+  html:not(.tour-on) .tour:not(.tour-acc) .features > .tour__item:last-child:nth-child(odd) { width: calc(50% - 18px); }
+}
+/* 4. Room to spare (a window 900px tall or more): a larger heading beside the wide list, and on large screens the app window
+ *    grows with the height of the screen instead of stopping at 924px wide. The tour's frame is --wrap-wide (see the frame block
+ *    above), which the header and footer share: it widens here, while the tour runs, so the logo and the Download button stay in
+ *    line with the tour's edges. 436px is the list (380px here) plus the gap; the rest is the window. */
+@media (min-height: 900px) and (min-width: 1200px) { .tour-on .tour__head h2 { font-size: 2.5rem; } }
+@media (min-width: 1500px) and (min-height: 900px) {
+  .tour-on { --wrap-wide: clamp(1320px, calc(436px + (100vh - 270px) * 1.6), 1600px); }
+  .tour { --tour-list: 380px; }
+  .tour-on .aw-real .aw-hint { font-size: 14px; }
+}
+
+/* ---- middle: light sections as sheets on the Ink ground; How it works (three scenes, rows on small tablets, what to do next) ---- */
+/* 1. Sheets. The ground under the page is Ink (index.html only: the privacy page's <main> has no id), and each light section is a
+      sheet laid on it. How it works and the promise are one white sheet; the lavender wash at its top edge is the beam's light landing.
+      Questions is its own sheet, in Mist, laid over the foot of the white one, and it ends rounded before the dark Download section. */
+#top { background: var(--ink-900); }
+#how { position: relative; border-radius: 36px 36px 0 0; background: radial-gradient(52% 300px at 68% 0, rgba(201, 193, 255, .55) 0%, rgba(201, 193, 255, .16) 55%, rgba(255, 255, 255, 0) 100%), #fff; }
+#promise { background: #fff; padding-bottom: 140px; }   /* 104px + the 36px that the Questions sheet covers */
+#questions { position: relative; z-index: 1; margin-top: -36px; border-radius: 36px; background: var(--mist); box-shadow: 0 -1px 0 rgba(28, 22, 80, .05), 0 -18px 40px -28px rgba(28, 22, 80, .2); }
+/* --coral-text is 4.3:1 on the wash and on Mist; this coral is 5:1 or better on both. */
+#how .section-head .eyebrow, #questions .section-head .eyebrow { color: #a44a33; }
+.beam { padding-bottom: 132px; }   /* room between the light and the corner of the sheet */
+@media (max-width: 820px) {         /* the beam shines straight down here, so the wash is centred */
+  #how { background: radial-gradient(80% 240px at 50% 0, rgba(201, 193, 255, .55) 0%, rgba(201, 193, 255, .16) 55%, rgba(255, 255, 255, 0) 100%), #fff; }
+}
+@media (max-width: 640.98px) {
+  #how { border-radius: 24px 24px 0 0; }
+  #promise { padding-bottom: 96px; }
+  #questions { margin-top: -24px; border-radius: 24px; }
+  .beam { padding-bottom: 96px; }
+}
+
+/* 2. A small scene over each step, drawn from the app's own pieces: heard, found, sent. Decoration only (aria-hidden); the text says it all. */
+.step__fig { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; height: 176px; margin-bottom: 24px; padding: 16px; border-radius: 16px; overflow: hidden; background: var(--ink-900); color: var(--mist); font-size: .82rem; line-height: 1.4; white-space: nowrap; }
+.step__fig .fig-head { display: flex; align-items: center; gap: 8px; min-height: 19px; font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-on-dark); }
+.step__fig .fig-live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: #5fd49a; }
+.step__fig .fig-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5fd49a; }
+.step__fig .fig-wave { display: flex; align-items: center; gap: 3px; height: 26px; margin-top: auto; }
+.step__fig .fig-wave i { width: 2px; height: var(--h); border-radius: 2px; background: var(--coral); }
+.step__fig .fig-line { margin: 0 0 auto; color: #a59fd0; white-space: normal; text-wrap: wrap; }
+.step__fig .fig-said { border-radius: 4px; padding: 1px 4px; background: #2a2366; color: var(--lavender); white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.step__fig .fig-card { border: 1px solid var(--coral); border-radius: 10px; padding: 9px 12px; background: rgba(255, 127, 92, .09); }
+.step__fig .fig-row { display: flex; align-items: center; gap: 8px; }
+.step__fig .fig-row b { font-size: .95rem; }
+.step__fig .fig-pill { min-width: 0; overflow: hidden; text-overflow: ellipsis; border-radius: 99px; padding: 1px 8px; background: #2a2366; color: var(--lavender); font-size: .7rem; font-weight: 500; }
+.step__fig .fig-pct { margin-left: auto; color: #a59fd0; font-size: .74rem; }
+.step__fig .fig-text { display: block; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; color: var(--muted-on-dark); font-size: .8rem; }
+.step__fig .fig-card--next { border-color: var(--border-dark); background: transparent; opacity: .75; }
+.step__fig .fig-tag { border-radius: 4px; padding: 2px 7px; background: var(--coral); color: var(--ink-900); }
+.step__fig .fig-screen { flex: 1; display: grid; place-content: center; border: 2px solid var(--coral); border-radius: 8px; padding: 8px 14px; text-align: center; white-space: normal; background: radial-gradient(90% 90% at 50% 62%, #1c1650 0%, #0a0822 62%, #06051a 100%); box-shadow: 0 0 30px rgba(255, 127, 92, .22); font-family: "Source Serif 4", "Source Serif Fallback", Georgia, serif; font-size: .78rem; line-height: 1.35; color: #fff; text-wrap: balance; }
+.step__fig .fig-key { position: absolute; right: 12px; bottom: 10px; border-radius: 6px; padding: 3px 9px; background: var(--coral); box-shadow: 0 2px 0 #b7573c; font: 500 .7rem/1.4 var(--sans); color: var(--ink-900); }
+/* The little wave moves on the beam's own loop: ambient, and still under Reduce Motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .step__fig .fig-wave i { animation: beamBar 1.2s ease-in-out infinite; animation-delay: var(--d); }
+  /* It rests while it is off screen, as the beam's wave does (the beam script sets .is-idle). It looks the same in view. */
+  .step__fig .fig-wave.is-idle i { animation-play-state: paused; }
+}
+/* Forced colours: both sound waves are drawn in the theme's text colour. Without this their bars take the page colour and
+   vanish. (:nth-child(n) only lifts the first selector level with the beam's tinted bars.) */
+@media (forced-colors: active) { .beam__wave i:nth-child(n), .step__fig .fig-wave i { background: CanvasText; } }
+/* Scenes narrower than about 300px (three columns on tablets, the narrow end of the rows, small phones): tighter, and the percentages
+   and the second label step aside so "Said out loud" is never cut short. */
+@media (max-width: 349px), (min-width: 560px) and (max-width: 680px), (min-width: 801px) and (max-width: 1000px) {
+  .step__fig { padding: 14px; }
+  .step__fig .fig-card { padding: 9px 11px; }
+  .step__fig .fig-pct, .step__fig .fig-card--next .fig-pill { display: none; }
+  .step__fig .fig-said { white-space: normal; }
+}
+/* 3. Small tablets: each step is a row, scene on the left, words on the right, so no line of text runs the full 700px. */
+@media (min-width: 560px) and (max-width: 800.98px) {
+  .step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 24px; align-items: start; }
+  .step__fig { grid-column: 1; grid-row: 1 / span 3; margin-bottom: 0; }
+  .step::before, .step > h3, .step > p { grid-column: 2; }
+}
+/* 4. After the steps: the way on, and a quieter way to the questions. */
+.how__next { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 28px; margin-top: 56px; }
+.how__ask { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; transition: color .2s; }
+@media (hover: hover) { .how__ask:hover { color: var(--ink); } }
+@media (max-width: 640.98px) { .how__next { margin-top: 40px; } }
+
+/* ---- promise: the send stage (the app's Preview and Live panes, for the visitor to drive) and the four facts under it ---- */
+/* 1. The words above the stage. The promise follows How it works on the same white sheet, so it starts a little sooner. */
+#promise { padding-top: 56px; }
+.quote blockquote em { display: block; }
+.quote .send__lead { margin: 20px auto 0; max-width: 34em; font-size: 1.2rem; line-height: 1.55; text-wrap: balance; }
+/* 2. The stage: Preview on the left, Live on the right, in the app's own words and its two colours (lavender waits, coral is live).
+      Nothing reaches Live until the visitor sends it. The script at the foot of index.html drives it and adds .is-ready. */
+.send__stage { --send-m: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; max-width: 980px; margin: 44px auto 0; padding: 16px; border-radius: 22px; background: var(--ink-900); color: var(--mist); text-align: left; box-shadow: 0 44px 80px -44px rgba(28, 22, 80, .6); }
+.send__pane { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border-dark); border-radius: 14px; background: #15113c; }
+.send__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 46px; padding: 4px 16px; border-bottom: 1px solid var(--border-dark); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: var(--muted-on-dark); }
+.send__tag { border-radius: 4px; padding: 2px 7px; background: var(--lavender); color: var(--ink-900); font-size: .6875rem; }
+.send__tag--live { background: var(--coral); }
+.send__hint, .send__auto { margin-left: auto; font-size: .8rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.send__hint { color: #a59fd0; }
+/* Auto is shown as it starts in the app: off. It is a picture of the switch, not a control. */
+.send__auto { display: inline-flex; align-items: center; gap: 8px; cursor: default; }
+.send__auto i { position: relative; width: 34px; height: 20px; border: 1px solid transparent; border-radius: 99px; background: #2e2770; }
+.send__auto i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+/* A 16:9 screen that grows when its words need more room (larger text, wider spacing) instead of cutting them. An empty spacer
+   and the slide share one grid cell: the spacer's top padding (a share of the screen's width, less the two 2px borders) gives the
+   16:9 height, the words can only add to it. Not aspect-ratio: WebKit counts the side margins into it here and draws the screen
+   16px too tall. */
+.send__screen { container-type: inline-size; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin: var(--send-m) var(--send-m) 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: radial-gradient(90% 90% at 50% 62%, #1c1650 0%, #0a0822 62%, #06051a 100%); transition: border-color .2s var(--ease-io), box-shadow .2s var(--ease-io); }
+.send__screen::before { content: ""; grid-area: 1 / 1; padding-top: calc(56.25% - 1.75px); pointer-events: none; }
+.send__screen--live { border-color: rgba(255, 127, 92, .55); }
+.send__stage[data-live="1"] .send__screen--live { border-color: var(--coral); box-shadow: 0 0 0 4px rgba(255, 127, 92, .16), 0 0 44px rgba(255, 127, 92, .3); }
+.send__slide, .send__empty { position: relative; grid-area: 1 / 1; display: grid; align-content: center; justify-items: center; gap: .5em; padding: 4px 9%; text-align: center; transition: opacity .15s var(--ease-io), transform .15s var(--ease-io); }
+.send__slide p { margin: 0; font-family: "Source Serif 4", "Source Serif Fallback", var(--serif); font-size: clamp(.82rem, 1.32vw, 1.06rem); font-size: clamp(.82rem, 3.95cqi, 1.06rem); line-height: 1.42; color: #fff; text-wrap: balance; }   /* the words scale with the screen they are on, where the browser can do that */
+.send__slide p span { display: block; text-wrap: balance; }
+.send__ref { font-size: .6875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #ffd2c4; }
+.send__empty { font-size: .9rem; color: #9a93d0; }
+/* A slide leaves in 40ms; the script swaps the words 60ms after the press, and they arrive in 150ms. Measured frame by frame in
+   Chromium and WebKit, everything is still again 215 to 265ms after the press. Clearing takes the same 150ms. */
+.send__slide.is-out { opacity: 0; transform: translateY(6px); }
+.send__slide.is-swap { transition-duration: .04s; }
+.send__stage[data-live="1"] .send__empty { opacity: 0; }
+.send__row { display: flex; margin-top: auto; padding: 14px 16px 16px; }
+.send__go, .send__clear { -webkit-appearance: none; appearance: none; flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; margin: 0; border-radius: var(--radius); font: inherit; cursor: pointer; transition: background-color .2s var(--ease-io), border-color .2s var(--ease-io), color .2s var(--ease-io), opacity .2s var(--ease-io), transform .08s var(--ease-io); }
+.send__go { border: 1px solid transparent; background: var(--coral); color: var(--ink-900); font-size: 1.0625rem; font-weight: 700; }
+.send__go:active, .send__go.is-down { transform: scale(.98); }
+.send__clear { border: 1px solid #3a3285; background: transparent; color: var(--muted-on-dark); font-weight: 500; }
+.send__clear:disabled { opacity: .45; cursor: default; }
+@media (hover: hover) {
+  .send__go:hover { background: #ff9274; }
+  .send__clear:hover:not(:disabled) { border-color: var(--lavender); color: #fff; }
+}
+.send__stage kbd { border: 1px solid rgba(14, 11, 43, .5); border-radius: 5px; padding: 0 6px; font: 500 .72rem/1.5 var(--sans); }
+.send__clear kbd { border-color: rgba(201, 195, 230, .5); }
+.send__stage :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: var(--radius); }
+.quote .send__status { margin: 22px auto 0; min-height: 1.6em; font-size: 1.02rem; font-weight: 500; color: var(--ink); }
+/* The status line sits in the stage's shadow, which greys the white under it: --coral-text is 3.4:1 there, this deeper coral 5.2:1. */
+.send__status b { color: #8f3a26; }
+.quote .send__coda { margin-top: 8px; }
+/* Without scripts: a still picture of the ready state. The verse waits, the screen is clear, and there are no dead buttons.
+   With scripts, until the stage is ready (or if its script fails), the buttons keep their room but cannot be seen or used. */
+html:not(.js) .send__row, html:not(.js) .send__status { display: none; }
+html:not(.js) .send__screen { margin-bottom: var(--send-m); }
+html:not(.js) .quote .send__coda { margin-top: 30px; }
+html.js .send__stage:not(.is-ready) .send__row { visibility: hidden; }
+/* "Try it." is an invitation to use the stage, so it shows only when scripts run and there is something to try. */
+.send__try { display: none; }
+html.js .send__try { display: inline; }
+@media (max-width: 760.98px) {   /* a narrow window: everything sits a little closer */
+  .send__stage { --send-m: 12px; gap: 10px; margin-top: 36px; padding: 10px; border-radius: 18px; }
+  .send__head { gap: 8px; min-height: 40px; padding: 4px 12px; letter-spacing: .06em; }
+  .send__hint, .send__auto { font-size: .78rem; }
+  .send__row { padding: 10px 12px 12px; }
+}
+/* One column: the room's screen on top, the preview under it, the button last, under the thumb. Not in a short, wide window
+   (a laptop zoomed to 200%, a phone on its side): one column is taller than such a window, so there the two screens stay side
+   by side and the Live screen can be seen together with the button that lights it. */
+@media (max-width: 599.98px), (max-width: 760.98px) and (min-height: 601px) {
+  .send__stage { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
+  .send__pane--live { order: -1; }
+  .send__slide p { font-size: .92rem; }
+  .send__clear { min-height: 44px; }
+}
+@media (min-width: 600px) and (max-width: 760.98px) and (max-height: 600.98px) { .send__pane--preview .send__title { display: none; } }
+/* Where a pane is narrowest its heading gets a little slack, so that at ordinary text it stays on one row. */
+@media (min-width: 761px) and (max-width: 800.98px) { .send__head { gap: 8px; padding: 4px 12px; letter-spacing: .06em; } }
+@media (max-width: 389px) { .send__head { gap: 6px; } }
+@media (max-width: 379px) { .send__pane--preview .send__title { display: none; } .send__slide p { font-size: .84rem; } }
+@media (max-width: 339px) { .send__head { padding: 4px 10px; } .send__slide { padding: 4px 5%; } .send__slide p { font-size: .8rem; line-height: 1.36; } }
+@media (max-width: 640.98px) { .quote .send__lead { font-size: 1.1rem; } }
+@media (hover: none) and (pointer: coarse) { .send__stage kbd { display: none; } }   /* no Space bar or Esc key on a touch screen */
+@media (forced-colors: active) {
+  .send__auto i { border-color: CanvasText; }
+  .send__auto i::after { background: CanvasText; }
+  .send__stage[data-live="1"] .send__screen--live { outline: 2px solid Highlight; outline-offset: 2px; }
+}
+/* 3. Four facts behind the promise. */
+.promise__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 72px 0 0; padding: 0; list-style: none; text-align: left; border-top: 1px solid var(--border); }
+.promise__list li { padding: 28px 28px 0 0; }
+.promise__list li + li { padding-left: 28px; border-left: 1px solid var(--border); }
+.promise__list li:last-child { padding-right: 0; }
+/* Just above the two-column limit the four columns are at their narrowest: less room at the sides keeps each heading on one line. */
+@media (min-width: 1001px) and (max-width: 1110.98px) {
+  .promise__list li { padding-right: 14px; }
+  .promise__list li + li { padding-left: 14px; }
+  .promise__list li:last-child { padding-right: 0; }
+}
+.promise__list h3 { font-size: 1.08rem; }
+.quote .promise__list p { margin-top: 0; font-size: .98rem; }
+@media (max-width: 1000px) {
+  .promise__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promise__list li, .promise__list li:last-child { padding: 24px 24px 24px 0; }
+  .promise__list li + li { padding-left: 0; border-left: 0; }
+  .promise__list li:nth-child(even) { padding-left: 24px; padding-right: 0; border-left: 1px solid var(--border); }
+  .promise__list li:nth-child(n+3) { border-top: 1px solid var(--border); padding-bottom: 0; }
+}
+@media (max-width: 640.98px) {
+  .promise__list { grid-template-columns: minmax(0, 1fr); margin-top: 56px; }
+  .promise__list li, .promise__list li:last-child, .promise__list li:nth-child(even), .promise__list li:nth-child(n+3) { padding: 20px 0; border-left: 0; }
+  .promise__list li + li { border-top: 1px solid var(--border); }
+  .promise__list li:last-child { padding-bottom: 0; }
+}
+
+/* ---- questions: the Questions card on the Mist sheet (bordered card, tinted round toggle, hover and pressed feedback, a question reached by a link) ---- */
+/* The hidden state of an answer is opt-in: only a <details> the script has marked .is-scripted is faded for the animation (rules further up). */
+.faq { background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 6px 36px; }
+.faq details { scroll-margin-top: 12px; }
+.faq details:first-child { border-top: 0; }
+.faq details:last-child { border-bottom: 0; }
+.faq summary { margin: 0 -12px; padding: 22px 64px 22px 12px; border-radius: 10px; font-size: 1.15rem; line-height: 1.4; text-wrap: balance; transition: color .2s, opacity .08s; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; background: radial-gradient(circle, #ece9fd 15.5px, transparent 16px) right 12px center / 32px 32px no-repeat; }
+.faq summary:active { opacity: .7; }
+.faq summary:focus-visible { outline-offset: -2px; border-radius: 10px; }
+.faq details p { padding: 0 0 12px; max-width: 36em; font-size: 1.0625rem; }
+.faq details p:last-child { padding-bottom: 26px; }
+@media (hover: hover) {
+  .faq summary:hover { color: var(--indigo); background-image: radial-gradient(circle, #dedaff 15.5px, transparent 16px); }
+}
+@media (max-width: 640.98px) {
+  .faq { padding: 2px 20px; border-radius: 16px; }
+  .faq summary { margin: 0 -8px; padding: 18px 52px 18px 8px; font-size: 1.08rem; background-position: right 8px center; }
+  .faq summary::before, .faq summary::after { right: 17px; }
+}
+@media (forced-colors: active) {
+  .faq { border-color: CanvasText; }
+  .faq summary { background-image: none; }
+}
+
+/* ---- download: the cards, what a download button shows afterwards, and the hero on phones and tablets ----
+   (Changed in place further up: the artwork's height and fade, the footer's top rule, the cards' flex values, the steps button.) */
+/* Head of the section (these two were inline styles). */
+.download__head .eyebrow { color: var(--coral); }
+.download__head h2 { margin-top: 12px; }
+
+/* The wave artwork must not be what the browser holds still when a card opens downward: the page would scroll by the height the card grows. */
+.download::before { overflow-anchor: none; }
+@media (forced-colors: active) { .download::before { content: none; } .os-card__tag { border-color: CanvasText; } }
+
+/* Top row of a card: the system's logo on the left; on the right its tag and, after a download, one status line.
+   The row is always as tall as the logo, so the status line can never make the card taller. */
+.os-card__logo { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; height: 72px; }
+.os-card__logo svg { flex: none; }
+.os-card__top { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; min-width: 0; text-align: right; }
+.os-card__tag { margin-top: 4px; padding: 5px 12px; border: 1.5px solid rgba(14,11,43,.55); border-radius: 99px; font-size: .75rem; font-weight: 700; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.os-card__started { font-size: .85rem; font-weight: 700; line-height: 1.3; }
+
+/* Install steps: the one line under them. */
+.os-card__note { margin: 14px 0 0; font-size: .85rem; line-height: 1.45; color: rgba(14,11,43,.72); }
+.os-card__note a { color: inherit; white-space: nowrap; }
+
+/* "Requirements and install steps" answers the pointer and a press; the underline stops short of the arrow. */
+.os-cards.js .os-card__more > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: rgba(14,11,43,.35); transition: text-decoration-color .2s; }
+@media (hover: hover) { .os-cards.js .os-card__more:hover > span:first-child { text-decoration-color: currentColor; } }
+.os-cards.js .os-card__more:active { opacity: .7; }
+.os-card__btn:active { transform: scale(.98); transition-duration: .08s; }
+.os-card__btn svg { flex: none; }
+
+/* Small phones: the button fills the card on one line, and the specification column gives its values more room. */
+@media (max-width: 400px) {
+  .os-card { padding: 24px 20px 22px; }
+  .os-card__btn { width: 100%; justify-content: center; padding-inline: 14px; white-space: nowrap; }
+  .os-card dl > div { grid-template-columns: 84px 1fr; }
+}
+@media (max-width: 640.98px) { .os-card dl > div, .os-card__steps, .os-cards.js .os-card__more { font-size: 1rem; } }
+/* A tablet held upright: two narrow cards. Their rows stay on one line each, so the two Download buttons are level. */
+@media (min-width: 761px) and (max-width: 820px) {
+  .os-card { padding-inline: 24px; }
+  .os-card dl > div { grid-template-columns: 84px 1fr; }
+}
+/* Laptop-height windows: every link to Download lands with both Download buttons in view. The section starts a little higher
+   under the header and the space above the buttons is tightened. A card is still the same height open and closed.
+   The buttons end 892px down in a full-height window, then 756, 708 and 649px: each step begins where the one before runs out.
+   The same three steps serve two columns of cards (761 to 1179px wide), where the cards do get shorter. A phone on its side
+   (480px tall and shorter) is left alone: its header is not fixed, and the cards could not fit anyway. */
+@media (min-width: 1180px) and (max-height: 899.98px), (min-width: 761px) and (max-width: 1179.98px) and (min-height: 481px) and (max-height: 899.98px) {
+  .download { padding-top: 72px; }
+  #download { scroll-margin-top: -60px; }
+  .os-cards { margin-top: 28px; }
+  .os-card h3 { margin-top: 20px; }
+}
+@media (min-width: 1180px) and (max-height: 763px), (min-width: 761px) and (max-width: 1179.98px) and (min-height: 481px) and (max-height: 763px) {
+  #download { scroll-margin-top: -68px; }
+  .os-cards { margin-top: 20px; }
+  .os-card__logo { height: 48px; }
+  .os-card__logo > svg { width: 48px; height: 48px; }
+  .os-card h3 { margin-top: 12px; }
+}
+/* The window a 1366x768 laptop really has (about 657px tall): the heading lands just under the header, the line above it behind the header. */
+@media (min-width: 1180px) and (max-height: 715px), (min-width: 761px) and (max-width: 1179.98px) and (min-height: 481px) and (max-height: 715px) {
+  #download { scroll-margin-top: -99px; }
+  .download .lead { margin-top: 12px; }
+  .download .fineprint { margin-top: 8px; }
+  .os-cards { margin-top: 12px; }
+  .os-card { padding-top: 26px; }
+}
+
+/* Under the cards, on computers: a way to pass the page on. It needs the script (the link is filled in there), so it shows only with scripts. */
+.download__send { display: none; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 28px; font-size: .95rem; color: var(--muted-on-dark); }
+.js .download__send { display: flex; }
+.download__send .btn { min-height: 44px; padding: 0 18px; font-size: .95rem; }
+
+/* Phones and tablets (html.is-handheld, set in the head before the first paint): the hero offers one button that sends the link
+   to a computer, and the same button stands above the cards. The cards themselves stay. */
+.hero .cta--handheld, .hero .fineprint--handheld, .download__phone { display: none; }
+.is-handheld .hero .cta--computer, .is-handheld .hero .fineprint--computer, .is-handheld .download__send { display: none; }
+.is-handheld .hero .cta--handheld { display: flex; }
+.is-handheld .hero .fineprint--handheld { display: block; max-width: 31em; margin-inline: auto; }
+.is-handheld .hero .fineprint--handheld a { display: inline-block; padding-block: 13px; margin-block: -13px; }   /* a thumb-sized target; the line keeps its height */
+@media (max-height: 480px) and (max-width: 999.98px) { .is-handheld .hero .fineprint--handheld { max-width: none; margin-top: 10px; } }   /* a phone on its side: two lines, so the note stays on the first screen */
+.is-handheld .download__phone { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 20px; max-width: 640px; margin: 36px auto 0; padding: 18px 20px; border: 1px solid var(--border-dark); border-radius: 16px; background: var(--ink); }
+.download__phone h3 { margin: 0; color: #fff; }
+@media (max-width: 640.98px) {
+  .is-handheld .download__phone { flex-direction: column; align-items: stretch; text-align: center; margin-top: 28px; padding: 18px 16px; }
+  .download__phone .btn { padding-inline: 12px; }
+  .is-handheld .os-cards { margin-top: 20px; }
+}
+@media (max-width: 374px) {   /* narrow phones: no icon, so the words fit on one line; if they still need two lines they break evenly */
+  .cta--handheld .btn, .download__phone .btn { padding: 8px 10px; font-size: 1rem; line-height: 1.3; text-align: center; text-wrap: balance; }
+  .cta--handheld .btn svg, .download__phone .btn svg { display: none; }
+}
+@media (max-width: 340px) { .os-cards.js .os-card__more { font-size: .9rem; } }
+
+/* After a download is started from the hero, one line takes the place of the fine print, in the same room: the hero keeps its height,
+   so the tour below it does not move. */
+.fineprint--computer { position: relative; }
+/* The status line is empty until it is used and is never hidden from screen readers, so its words are read out when they arrive. */
+.fineprint__status { position: absolute; inset: 0 0 auto 0; color: #fff; font-weight: 500; opacity: 0; }
+/* The swap is a short cross-fade (0.2s in all): the old line is still on its way out when the new one starts to show. */
+@media (prefers-reduced-motion: no-preference) {
+  .fineprint--computer .fineprint__text { transition: opacity .1s linear, visibility 0s .1s; }
+  .fineprint__status { transition: opacity .15s var(--ease-io) .05s; }
+}
+.fineprint--computer.has-status .fineprint__text { opacity: 0; visibility: hidden; }
+.fineprint--computer.has-status .fineprint__status { opacity: 1; }
+.hero .fineprint__status a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+
+/* ---- sides: the privacy page and the "page not found" page (404.html) ---- */
+/* Links inside running text are underlined, so they do not depend on colour alone. */
+.doc p a, .doc li a { color: var(--indigo); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (hover: hover) { .doc p a:hover, .doc li a:hover { color: var(--ink); text-decoration-thickness: 2px; } }
+.doc ul { padding-left: 1.2em; }
+.doc li + li { margin-top: 8px; }
+@media (max-width: 640.98px) { .doc { padding: 48px 0 72px; } }
+/* 404.html: a dark, centred message that fills the window, with the footer at the foot. */
+.lost-page { background: var(--ink-900); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.lost { flex: 1; display: grid; place-items: center; padding: 72px 0 96px; text-align: center; }
+.lost h1 { margin: 14px 0 18px; color: #fff; font-size: clamp(2.6rem, 6vw, 4.25rem); }
+.lost h1 em { color: var(--lavender); font-style: italic; }
+.lost p { color: var(--muted-on-dark); max-width: 30em; margin-inline: auto; text-wrap: balance; }
+.lost .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+.lost .eyebrow { color: var(--coral); }
+
+/* ---- motion: section entrances below the tour, and the page on paper ---- */
+/* Entrances. As the reader scrolls to it, each piece fades in and rises 14px in 200ms, once; pieces that arrive together start
+   20 to 27ms apart (the entrance script counts 60 to 80ms a piece, 180ms at most, and the rule below takes a third of it), so
+   a whole group has settled inside 300ms of arriving. The beam plays its short sequence: the voice, the light, the verse
+   (starting 0, 30, 50 and 90ms in, over by 240ms).
+   Nothing here hides anything unless the entrance script at the end of index.html has run and put rv-on on <html>. With no
+   script, under Reduce Motion, on paper, for whatever is on screen when the page opens and for whatever a link or a jump lands
+   on, the page is simply there. A piece that has played gets rv-now and is an ordinary part of the page again. */
+@keyframes rvRise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes rvFade { from { opacity: 0; } }
+@keyframes rvBeam { from { opacity: 0; transform: scaleX(.55); } }
+@keyframes rvBeamDown { from { opacity: 0; transform: scaleY(.55); } }
+@keyframes rvDust { from { -webkit-clip-path: inset(0 45% 0 0); clip-path: inset(0 45% 0 0); } to { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); } }
+@keyframes rvDustDown { from { -webkit-clip-path: inset(0 0 45% 0); clip-path: inset(0 0 45% 0); } to { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .rv-on .rv:not(.is-in) { opacity: 0; }
+  /* A piece that is still waiting cannot be seen, so it must not take the mouse either: the send stage would keep the Space bar
+     for itself, and a waiting button could be clicked unseen. */
+  .rv-on .rv:not(.is-in), .rv-on .rv-beam:not(.is-in) { pointer-events: none; }
+  .rv-on .rv.is-in:not(.rv-now) { animation: rvRise .2s var(--ease) calc(var(--rv-d, 0ms) / 3) backwards; }
+  /* The beam. Only its own wrappers are animated: the bars of the wave and the glow keep their loops, the canvas keeps its
+     size (the dust is uncovered with a clip, not scaled), and nothing is left on any of them afterwards. */
+  .rv-on .rv-beam:not(.is-in) .beam__voice, .rv-on .rv-beam:not(.is-in) .beam__out { opacity: 0; }
+  .rv-on .rv-beam.is-in:not(.rv-now) .beam__wave { animation: rvFade .16s ease-out backwards; }
+  .rv-on .rv-beam.is-in:not(.rv-now) .beam__spoken { animation: rvFade .16s ease-out .03s backwards; }
+  .rv-on .rv-beam.is-in:not(.rv-now) .beam__out { animation: rvFade .18s ease-out .05s backwards; }
+  .rv-on .rv-beam.is-in:not(.rv-now) .beam__cone span { transform-origin: left center; animation: rvBeam .18s var(--ease) .05s backwards; }
+  .rv-on .rv-beam.is-in:not(.rv-now) .beam__dust { animation: rvDust .18s var(--ease) .05s backwards; }
+  .rv-on .rv-beam.is-in:not(.rv-now) .beam__text { animation: rvRise .15s var(--ease) .09s backwards; }
+  @media (max-width: 820px) {
+    .rv-on .rv-beam.is-in:not(.rv-now) .beam__cone span { transform-origin: center top; animation-name: rvBeamDown; }
+    .rv-on .rv-beam.is-in:not(.rv-now) .beam__dust { animation-name: rvDustDown; }
+  }
+}
+
+/* On paper (index.html, privacy.html, 404.html). Someone setting EchoScreen up for a church may print the install steps and the
+   questions. Dark text on white; no header, buttons, pictures of the app or decoration; nothing pinned; every answer and both
+   sets of install steps showing; no page break inside a card, a step or a question.
+   The scripts in index.html do their part on "beforeprint": the tour goes back to the plain list, every question opens, the
+   cards show their steps, and nothing is left waiting for an entrance. These rules also hold where a script did not run.
+   !important is used throughout this block on purpose (and nowhere else new): paper has to win over every layered rule above
+   and over the styles that the scripts write on the elements themselves. */
+@media print {
+  @page { margin: 14mm; }
+  *, *::before, *::after { color: #0e0b2b !important; background: none !important; box-shadow: none !important; text-shadow: none !important; -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; transition: none !important; }
+  .site-header, .skip-link, .btn, .hero .cta, .shot, .hero::before, .tour::before, .aw, .tour__shot, .tour__skip, .tour__progress, .tour__btn::before, .tour__btn::after,
+  .beam__wave, .beam__cone, .beam__dust, .step__fig, .how__next, .send__lead, .send__stage, .send__status, .faq summary::before, .faq summary::after,
+  .download::before, .download__head .eyebrow, .download__phone, .download__send, .os-card__btn, .os-card__more, .os-card__started, .lost .cta { display: none !important; }
+  /* The white logos become dark ones. */
+  .hero-wordmark, .site-footer img { filter: invert(1) hue-rotate(180deg) !important; }
+  section, .hero, .doc, .lost { padding: 22px 0 !important; }
+  .lost-page { min-height: 0 !important; }
+  #how, #questions { margin-top: 0 !important; border-radius: 0 !important; }
+  .section-head, .download__head { break-inside: avoid; break-after: avoid; }
+  h1, h2, h3, h4, summary { break-after: avoid; }
+  .tour__item, .step, .promise__list li, .faq details, .os-card { break-inside: avoid; }
+  /* Entrances: nothing waits. */
+  .rv, .rv-beam .beam__voice, .rv-beam .beam__out { opacity: 1 !important; }
+  /* The tour as a plain list, whatever state the screen was in. */
+  .hero-track, .tour, .tour > .wrap, .tour__list { height: auto !important; min-height: 0 !important; }
+  .tour > .wrap { position: static !important; }
+  .tour__side { opacity: 1 !important; transform: none !important; }
+  .tour__panel { display: block !important; visibility: visible !important; }
+  /* The beam: the words that were said, then the verse. */
+  .beam__stage { display: block !important; min-height: 0 !important; margin-top: 14px !important; }
+  .beam__out { min-height: 0 !important; padding: 8px 0 0 !important; border: 0 !important; }
+  .beam__spoken { position: static !important; }
+  /* How it works, the promise and the questions. */
+  .steps { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 24px !important; margin-top: 20px !important; }
+  .step { display: block !important; }
+  .promise__list { margin-top: 24px !important; }
+  .faq { border: 0 !important; padding: 0 !important; }
+  .faq details.is-scripted p { opacity: 1 !important; transform: none !important; }
+  /* One card under the other, each with what it needs on the left and its install steps on the right. */
+  .download { overflow: visible !important; }
+  .os-cards { display: block !important; margin-top: 20px !important; }
+  .os-card { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) !important; gap: 0 28px !important; margin-top: 14px !important; padding: 18px 20px !important; border: 1px solid #0e0b2b !important; }
+  .os-card h3 { margin: 10px 0 !important; font-size: 1.6rem !important; }
+  .os-card__main { padding: 0 !important; }
+  .os-card__steps { display: block !important; width: auto !important; margin-top: 0 !important; overflow: visible !important; opacity: 1 !important; visibility: visible !important; }
+  .os-card__steps-in { width: auto !important; height: auto !important; padding: 0 !important; border: 0 !important; overflow: visible !important; }
+  .site-footer { padding: 16px 0 !important; break-before: avoid; }
+}
+/* Where the browser can do it, answers that are still closed are printed too (without the script, for one). */
+@media print { .faq details::details-content { content-visibility: visible !important; display: block !important; } }

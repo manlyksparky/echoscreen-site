@@ -1,31 +1,133 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>EchoScreen: Bible verses and song lyrics on screen, as they are spoken</title>
-  <meta name="description" content="EchoScreen listens to the preacher and the choir, so every verse and every line of the song is ready before anyone reaches for it. You decide what goes up. Free for Mac." />
-  <meta property="og:title" content="EchoScreen. It listens. You lead." />
-  <meta property="og:description" content="Bible verses and song lyrics ready on screen as they are spoken. Free for Mac." />
-  <meta property="og:image" content="https://manlyksparky.github.io/echoscreen-site/assets/share.jpg" />
+  <title>EchoScreen: free church software for Bible verses and lyrics</title>
+  <meta name="description" content="Free church software for Mac and Windows. It listens to the preacher and the choir and has every Bible verse and song lyric ready. You decide what goes up." />
+  <!-- RELEASE CHECKLIST. When a new version goes up, these are all the places a version, a size or a date lives:
+       1. index.html, this head: "softwareVersion" in the JSON-LD block just below.
+       2. index.html, Download section: the fine print ("Version 0.3.2, released 25 December 2026"),
+          the Mac card's tag ("Version 0.3.2") and the two File rows ("54 MB", "34 MB").
+       3. index.html, Questions, "Does it need the internet?": the listening engine sizes (about 870 MB, about 190 MB).
+       4. sitemap.xml: <lastmod> of each page whose words changed.
+       5. privacy.html: "Last updated", only if its words changed.
+       6. If the installers are ever signed: the install steps in both cards, the Download fine print and
+          Questions, "My computer warned me...".
+       7. If a screenshot in assets/tour/ is replaced (bible, songs, media, listening, broadcast, looks): remake its
+          smaller copy as well (NAME-1200.webp, 1200 pixels wide), or ordinary screens keep showing the old picture.
+       The installers keep the same file names in download/, so the four download links do not change. -->
+  <!-- The only absolute addresses on the page are in this block and in the JSON-LD block below it.
+       If the site moves to its own domain, change them all together, and also: the same block in privacy.html,
+       sitemap.xml, and the <base> line in 404.html. -->
+  <link rel="canonical" href="https://manlyksparky.github.io/echoscreen-site/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="EchoScreen" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://manlyksparky.github.io/echoscreen-site/" />
+  <meta property="og:title" content="EchoScreen. It listens. You lead." />
+  <meta property="og:description" content="Bible verses and song lyrics, ready for the screen as they are spoken. Free for Mac and Windows." />
+  <meta property="og:image" content="https://manlyksparky.github.io/echoscreen-site/assets/echoscreen-share.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The EchoScreen name above the words: It listens. You lead. Below them, the EchoScreen app window." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EchoScreen. It listens. You lead." />
+  <meta name="twitter:description" content="Bible verses and song lyrics, ready for the screen as they are spoken. Free for Mac and Windows." />
+  <meta name="twitter:image" content="https://manlyksparky.github.io/echoscreen-site/assets/echoscreen-share.jpg" />
+  <meta name="twitter:image:alt" content="The EchoScreen name above the words: It listens. You lead. Below them, the EchoScreen app window." />
+  <!-- What the app is, for search engines. Facts only: no ratings, no reviews, no numbers of users. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://manlyksparky.github.io/echoscreen-site/#software",
+    "name": "EchoScreen",
+    "description": "A free desktop app for the volunteer who runs the screen during a church service. EchoScreen listens to the preacher and the choir, finds the Bible verses and matches sung lines to the songs in your library, and keeps each one off the screen until you send it.",
+    "url": "https://manlyksparky.github.io/echoscreen-site/",
+    "image": "https://manlyksparky.github.io/echoscreen-site/assets/echoscreen-share.jpg",
+    "screenshot": "https://manlyksparky.github.io/echoscreen-site/assets/tour/bible.webp",
+    "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "Church presentation software",
+    "operatingSystem": "macOS 11 or later (Apple Silicon), Windows 10, Windows 11",
+    "processorRequirements": "Mac: Apple Silicon (M1 or newer). Windows: 64-bit Intel or AMD.",
+    "softwareVersion": "0.3.2",
+    "inLanguage": "en",
+    "downloadUrl": "https://manlyksparky.github.io/echoscreen-site/#download",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+    "featureList": [
+      "Finds Bible verses from spoken references and quoted passages",
+      "Matches sung lines to the songs in your library",
+      "Nothing goes on the screen until you send it",
+      "Pictures and video",
+      "Looks with your church’s own colours and logo",
+      "Offline listening after a one-time download, with no account",
+      "Sends to a projector or TV as a second display",
+      "NDI feed for OBS and vMix",
+      "Backup to one file"
+    ],
+    "publisher": { "@type": "Organization", "name": "VictorVerse" }
+  }
+  </script>
   <meta name="theme-color" content="#0e0b2b" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="EchoScreen" />
+  <script>
+    // Scripts are running. styles.css hides or collapses things only under html.js, so without scripts the page is all there.
+    document.documentElement.className += " js";
+    // Phones and tablets cannot run EchoScreen. Mark them here, before the first paint, so the hero opens with
+    // "Send the link to my computer" and nothing swaps places once the page is showing (styles.css, download block).
+    // An iPad says it is a Mac, so a Mac with a touch screen counts as a tablet. A Windows PC used by touch is still a PC.
+    (function () {
+      try {
+        var n = navigator, ua = n.userAgent || "", plat = (n.userAgentData && n.userAgentData.platform) || n.platform || "";
+        var pc = /Win/i.test(plat) || /Windows NT/i.test(ua);
+        if (/Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(plat) && n.maxTouchPoints > 1) || (!pc && matchMedia("(hover: none) and (pointer: coarse)").matches)) document.documentElement.className += " is-handheld";
+      } catch (e) {}
+    })();
+    // Wide screens get the pinned feature tour. Decide before the first paint, so nothing jumps when the tour
+    // script at the end of the page starts. That script has the final say: it measures the stage and turns the
+    // tour off if the window is too short. So this test must pass only where the tour is sure to fit. Today that
+    // is from 630px tall with the wide list (1200px and wider) and from 650px tall with the narrow one, in windows
+    // that are not upright. Just below those heights the tour script decides alone, as it always did.
+    // Check these numbers again whenever the list of features, or its wording, gets longer or shorter. Measured
+    // with seven features: in a window up to 700px tall the stage is 525px tall with the wide list and 547px with
+    // the narrow one, and it needs 100px more than that (so 625 and 647; the same in Chromium and WebKit, with the
+    // web fonts and without). Taller windows get a roomier stage (styles.css, "Shorter browser windows"), which fits:
+    // from 720px tall the heading is on two lines and the stage is 595px (wide list) or 617px (narrow), so 717 at most.
+    (function () {
+      try {
+        var root = document.documentElement;
+        if (matchMedia("(min-width: 1200px) and (min-height: 630px) and (min-aspect-ratio: 1/1), (min-width: 1000px) and (min-height: 650px) and (min-aspect-ratio: 1/1)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.add("intro-on"); root.classList.add("tour-on"); }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- The hero artwork is a background in styles.css, so the browser would only learn of it once the stylesheet has arrived.
+       The width limit here must stay the same as the one on ".hero::before" in styles.css (640.98px). -->
+  <link rel="preload" as="image" href="assets/terrain-800.avif" type="image/avif" media="(max-width: 640.98px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/terrain-1600.avif" type="image/avif" media="(min-width: 641px)" fetchpriority="high" />
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=39" />
+  <link rel="stylesheet" href="styles.css?v=43" />
+  <!-- Satoshi comes from Fontshare (its licence keeps the file out of this repository). Loaded this way the page does not wait for it. -->
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" /></noscript>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
   <header class="site-header dark">
     <div class="wrap">
-      <a href="#top" aria-label="EchoScreen home"><img src="assets/mark.svg" alt="" /></a>
+      <a href="#top" aria-label="EchoScreen home"><img src="assets/mark.svg" width="55" height="26" alt="" /></a>
       <nav aria-label="Main">
-        <a href="#how">How it works</a>
         <a href="#features">Features</a>
+        <a href="#how">How it works</a>
         <a href="#questions">Questions</a>
         <a class="btn btn-coral" href="#download">Download</a>
       </nav>
@@ -37,11 +139,11 @@
     <section class="hero dark">
       <div class="wrap">
         <div class="hero-copy">
-          <img class="hero-wordmark" src="assets/wordmark.svg" alt="EchoScreen" />
+          <img class="hero-wordmark" src="assets/wordmark.svg" width="249" height="30" alt="EchoScreen" />
           <span class="eyebrow">For the person running the screen</span>
           <h1>It listens. <em>You lead.</em></h1>
-          <p class="lead">EchoScreen listens to the preacher and the choir, so every verse and every line of the song is ready before anyone reaches for it. And you decide what goes up.</p>
-          <div class="cta">
+          <p class="lead">EchoScreen listens to the preacher and the choir, so every Bible verse and every line of the song is ready before you need it. <strong>Nothing goes on the screen until you send it.</strong></p>
+          <div class="cta cta--computer">
             <a class="btn btn-coral" href="download/EchoScreen-macos-arm64.dmg" download>
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
               Download for Mac
@@ -51,10 +153,17 @@
               Download for Windows
             </a>
           </div>
-          <p class="fineprint">Free. Version 0.3.2. Mac: Apple Silicon (M1 or newer), macOS 11 or later. Windows: an early test build.</p>
+          <div class="cta cta--handheld">
+            <a class="btn btn-coral" data-send href="mailto:?subject=EchoScreen%2C%20for%20the%20church%20screen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+              Send the link to my computer
+            </a>
+          </div>
+          <p class="fineprint fineprint--computer"><span class="fineprint__text">Free. For Macs with an Apple chip (M1 or newer) and Windows 10 or 11. Windows is an early test build. <a href="#download">How to install</a></span><span class="fineprint__status" role="status"></span></p>
+          <p class="fineprint fineprint--handheld">Free. EchoScreen runs on a Mac or a Windows PC, not on a phone or tablet. Send yourself the link and open it on the computer that runs your screen. <a href="#download">See the downloads</a></p>
         </div>
         <div class="shot" id="shot">
-          <img src="assets/app.png" width="2200" height="1381" alt="The EchoScreen window: a Bible reader on the left, a preview of what is next and what is on screen now in the middle, and the verses it has heard on the right." />
+          <img src="assets/tour/bible.webp" srcset="assets/tour/bible-1200.webp 1200w, assets/tour/bible.webp 2000w" sizes="(min-width: 1000px) 64vw, 800px" width="2000" height="1250" fetchpriority="high" alt="The EchoScreen window: a Bible reader on the left, a preview of what is next and what is on screen now in the middle, and the verses it has heard on the right." />
         </div>
       </div>
     </section>
@@ -66,106 +175,111 @@
           <div class="tour__side">
         <div class="section-head tour__head">
           <span class="eyebrow">What you get</span>
-          <h2>Built for volunteers, not technicians.</h2>
+          <h2>One window for the whole service.</h2>
         </div>
-            <ol class="features tour__list">
+            <ol class="features tour__list" role="list">
             <li class="feature tour__item" data-step="0">
               <span class="tour__progress" aria-hidden="true"></span>
               <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div>
               <div class="tour__text">
-                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-bible">Bible verses, heard or searched</button></h3>
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-bible">Bible verses, heard or searched</button><span class="tour__label">Bible verses, heard or searched</span></h3>
                 <div id="tp-bible" class="tour__panel"><div><p>Verses are picked up from spoken references and from quoted passages. You can also type a reference, or just the words you remember.</p>
-                  <img class="tour__shot" src="assets/tour/bible-crop.webp" width="981" height="911" alt="The Bible reader: John chapter 3 with verse 16 selected." loading="lazy" /></div></div>
+                  <img class="tour__shot" style="--ar:981/911" src="assets/tour/bible-crop.webp" width="981" height="911" alt="The Bible reader: John chapter 3 with verse 16 selected." loading="lazy" /></div></div>
               </div>
             </li>
             <li class="feature tour__item" data-step="1">
               <span class="tour__progress" aria-hidden="true"></span>
-              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="18" r="4"/><path d="M12 18V2l7 4"/></svg></div>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
               <div class="tour__text">
-                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-songs">Song lyrics that keep up</button></h3>
-                <div id="tp-songs" class="tour__panel"><div><p>Keep your songs in one library, or bring in many song files at once. EchoScreen matches what is being sung to the right song.</p>
-                  <img class="tour__shot" src="assets/tour/songs-crop.webp" width="981" height="775" alt="The song library, with the lyrics of the chosen song beside the list." loading="lazy" /></div></div>
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-control">You decide what goes up</button><span class="tour__label">You decide what goes up</span></h3>
+                <div id="tp-control" class="tour__panel"><div><p>Everything EchoScreen finds waits where only you can see it. Click a verse, then press Space to show it. Esc clears the screen. Nothing goes up by itself unless you turn on Auto.</p>
+                  <img class="tour__shot" style="--ar:626/700" src="assets/tour/control-crop.webp" width="626" height="700" alt="The preview, marked Only you see this, with a Show on screen button. Below it, the live screen, with the Auto switch off." loading="lazy" /></div></div>
               </div>
             </li>
             <li class="feature tour__item" data-step="2">
               <span class="tour__progress" aria-hidden="true"></span>
-              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="18" r="4"/><path d="M12 18V2l7 4"/></svg></div>
               <div class="tour__text">
-                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-media">Pictures and video</button></h3>
-                <div id="tp-media" class="tour__panel"><div><p>Announcements, backgrounds and video clips go to the same screen, from the same window.</p>
-                  <img class="tour__shot" src="assets/tour/media-crop.webp" width="981" height="536" alt="The media library with one picture and an Add media button." loading="lazy" /></div></div>
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-songs">Song lyrics that keep up</button><span class="tour__label">Song lyrics that keep up</span></h3>
+                <div id="tp-songs" class="tour__panel"><div><p>Keep your songs in one library, or bring in many text files at once. EchoScreen matches what is being sung to the right song.</p>
+                  <img class="tour__shot" style="--ar:981/775" src="assets/tour/songs-crop.webp" width="981" height="775" alt="The song library, with the lyrics of the chosen song beside the list." loading="lazy" /></div></div>
               </div>
             </li>
             <li class="feature tour__item" data-step="3">
               <span class="tour__progress" aria-hidden="true"></span>
-              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg></div>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div>
               <div class="tour__text">
-                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-listening">Listening that works offline</button></h3>
-                <div id="tp-listening" class="tour__panel"><div><p>Download the listening engine once and EchoScreen works without internet, with no account. Or connect a Deepgram key for the best accuracy.</p>
-                  <img class="tour__shot" src="assets/tour/listening-crop.webp" width="678" height="457" alt="The live transcript panel, listening, with the words just heard." loading="lazy" /></div></div>
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-media">Pictures and video</button><span class="tour__label">Pictures and video</span></h3>
+                <div id="tp-media" class="tour__panel"><div><p>Announcements, backgrounds and video clips go to the same screen, from the same window.</p>
+                  <img class="tour__shot" style="--ar:981/536" src="assets/tour/media-crop.webp" width="981" height="536" alt="The media library with one picture and an Add media button." loading="lazy" /></div></div>
               </div>
             </li>
             <li class="feature tour__item" data-step="4">
               <span class="tour__progress" aria-hidden="true"></span>
-              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg></div>
               <div class="tour__text">
-                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-screens">Projectors, TVs and live streams</button></h3>
-                <div id="tp-screens" class="tour__panel"><div><p>Send to any screen plugged into your Mac. For streaming, EchoScreen can feed OBS, vMix and similar software over NDI.</p>
-                  <img class="tour__shot" src="assets/tour/broadcast-crop.webp" width="1255" height="601" alt="Two screen cards in the Broadcast window, each with its own on and off switch." loading="lazy" /></div></div>
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-listening">Listening that works offline</button><span class="tour__label">Listening that works offline</span></h3>
+                <div id="tp-listening" class="tour__panel"><div><p>Download the listening engine once and EchoScreen works without internet, with no account. Or, with good internet, use Deepgram, an online speech service, for the best accuracy.</p>
+                  <img class="tour__shot" style="--ar:678/457" src="assets/tour/listening-crop.webp" width="678" height="457" alt="The live transcript panel, listening, with the words just heard." loading="lazy" /></div></div>
               </div>
             </li>
             <li class="feature tour__item" data-step="5">
               <span class="tour__progress" aria-hidden="true"></span>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+              <div class="tour__text">
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-screens">Projectors, TVs and live streams</button><span class="tour__label">Projectors, TVs and live streams</span></h3>
+                <div id="tp-screens" class="tour__panel"><div><p>Send to any screen plugged into your computer. For streaming, EchoScreen can feed OBS, vMix and similar software over NDI.</p>
+                  <img class="tour__shot" style="--ar:1255/601" src="assets/tour/broadcast-crop.webp" width="1255" height="601" alt="Two screen cards in the Broadcast window, each with its own on and off switch." loading="lazy" /></div></div>
+              </div>
+            </li>
+            <li class="feature tour__item" data-step="6">
+              <span class="tour__progress" aria-hidden="true"></span>
               <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.6-1.7H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.4-10-8.4z"/></svg></div>
               <div class="tour__text">
-                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-looks">Your church's own look</button></h3>
-                <div id="tp-looks" class="tour__panel"><div><p>Choose a built-in look or design your own, with your colours and logo. Back everything up to one file and move it to another computer.</p>
-                  <img class="tour__shot" src="assets/tour/looks-crop.webp" width="683" height="512" alt="The list of looks in the Theme Designer, with Classic Dark selected." loading="lazy" /></div></div>
+                <h3><button type="button" class="tour__btn" aria-expanded="true" aria-controls="tp-looks">Your church’s own look</button><span class="tour__label">Your church’s own look</span></h3>
+                <div id="tp-looks" class="tour__panel"><div><p>Choose a built-in look or design your own, with your colours and logo. Back up your songs, pictures, videos and looks to one file and move it to another computer.</p>
+                  <img class="tour__shot" style="--ar:683/512" src="assets/tour/looks-crop.webp" width="683" height="512" alt="The list of looks in the Theme Designer, with Classic Dark selected." loading="lazy" /></div></div>
               </div>
             </li>
             </ol>
-            <a class="tour__skip" href="#how" aria-label="Skip the feature tour">Skip <span aria-hidden="true">⌄</span></a>
+            <a class="tour__skip" href="#hear">Skip the tour <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
           </div>
           <div class="aw aw-real" role="group" aria-label="EchoScreen preview"><span class="aw-hint" aria-hidden="true">Click the tabs</span>
             <div class="aw-main">
-              <section class="aw-page is-active" data-page="0">
-                <img src="assets/tour/bible.webp" width="2000" height="1250" alt="The EchoScreen window on the Bible tab: John 3 open in the reader, verse 16 in the preview, and two detected verses listed on the right." />
+              <div class="aw-page is-active" data-page="0" data-on-tab="0">
+                <img src="assets/tour/bible.webp" srcset="assets/tour/bible-1200.webp 1200w, assets/tour/bible.webp 2000w" sizes="(min-width: 1000px) 64vw, 800px" width="2000" height="1250" fetchpriority="high" alt="The EchoScreen window on the Bible tab: John 3 open in the reader, verse 16 in the preview, and two detected verses listed on the right." />
                 <span class="aw-spot aw-in" style="--i:2;left:1.1%;top:11.3%;width:38.3%;height:86.9%" aria-hidden="true"></span>
                 <span class="aw-spot aw-in" style="--i:5;left:72.4%;top:11.3%;width:26.5%;height:56.4%" aria-hidden="true"></span>
-                <button type="button" class="aw-tab" data-tab="0" aria-label="Show the Bible tab" style="left:40.5%;top:4.9%;width:6.0%;height:3.6%"></button>
-                <button type="button" class="aw-tab" data-tab="1" aria-label="Show the Songs tab" style="left:46.7%;top:4.9%;width:6.3%;height:3.6%"></button>
-                <button type="button" class="aw-tab" data-tab="2" aria-label="Show the Media tab" style="left:53.3%;top:4.9%;width:6.3%;height:3.6%"></button>
-              </section>
-              <section class="aw-page" data-page="1">
-                <img src="assets/tour/songs.webp" width="2000" height="1250" alt="The Songs tab: a song library on the left with the lyrics of the chosen song beside it, and the matched songs list on the right." loading="lazy" />
+              </div>
+              <div class="aw-page" data-page="1" data-on-tab="0">
+                <img src="assets/tour/bible.webp" srcset="assets/tour/bible-1200.webp 1200w, assets/tour/bible.webp 2000w" sizes="(min-width: 1000px) 64vw, 800px" width="2000" height="1250" decoding="async" alt="The EchoScreen window with its middle column marked: a preview labelled Only you see this, with a Show on screen button, above the live screen, which is clear." />
+                <span class="aw-spot aw-in" style="--i:2;left:40.5%;top:11.3%;width:30.8%;height:86.9%" aria-hidden="true"></span>
+              </div>
+              <div class="aw-page" data-page="2" data-on-tab="2">
+                <img src="assets/tour/songs.webp" srcset="assets/tour/songs-1200.webp 1200w, assets/tour/songs.webp 2000w" sizes="(min-width: 1000px) 64vw, 800px" width="2000" height="1250" fetchpriority="low" decoding="async" alt="The Songs tab: a song library on the left with the lyrics of the chosen song beside it, and the matched songs list on the right." loading="lazy" />
                 <span class="aw-spot aw-in" style="--i:2;left:1.1%;top:11.3%;width:38.3%;height:86.9%" aria-hidden="true"></span>
-                <span class="aw-spot aw-in" style="--i:5;left:72.4%;top:11.3%;width:26.5%;height:56.4%" aria-hidden="true"></span>
-                <button type="button" class="aw-tab" data-tab="0" aria-label="Show the Bible tab" style="left:40.5%;top:4.9%;width:6.0%;height:3.6%"></button>
-                <button type="button" class="aw-tab" data-tab="1" aria-label="Show the Songs tab" style="left:46.7%;top:4.9%;width:6.3%;height:3.6%"></button>
-                <button type="button" class="aw-tab" data-tab="2" aria-label="Show the Media tab" style="left:53.3%;top:4.9%;width:6.3%;height:3.6%"></button>
-              </section>
-              <section class="aw-page" data-page="2">
-                <img src="assets/tour/media.webp" width="2000" height="1250" alt="The Media tab: a library of pictures and video on the left, with the preview and the live screen beside it." loading="lazy" />
+              </div>
+              <div class="aw-page" data-page="3" data-on-tab="3">
+                <img src="assets/tour/media.webp" srcset="assets/tour/media-1200.webp 1200w, assets/tour/media.webp 2000w" sizes="(min-width: 1000px) 64vw, 800px" width="2000" height="1250" fetchpriority="low" decoding="async" alt="The Media tab: a library of pictures and video on the left, with the preview and the live screen beside it." loading="lazy" />
                 <span class="aw-spot aw-in" style="--i:2;left:1.1%;top:11.3%;width:38.3%;height:86.9%" aria-hidden="true"></span>
-                <button type="button" class="aw-tab" data-tab="0" aria-label="Show the Bible tab" style="left:40.5%;top:4.9%;width:6.0%;height:3.6%"></button>
-                <button type="button" class="aw-tab" data-tab="1" aria-label="Show the Songs tab" style="left:46.7%;top:4.9%;width:6.3%;height:3.6%"></button>
-                <button type="button" class="aw-tab" data-tab="2" aria-label="Show the Media tab" style="left:53.3%;top:4.9%;width:6.3%;height:3.6%"></button>
-              </section>
-              <section class="aw-page" data-page="3">
-                <img src="assets/tour/listening.webp" width="2000" height="1250" alt="The live transcript panel showing Listening, with the words just heard and a Pause listening button." loading="lazy" />
+              </div>
+              <div class="aw-page" data-page="4" data-on-tab="0">
+                <img src="assets/tour/listening.webp" srcset="assets/tour/listening-1200.webp 1200w, assets/tour/listening.webp 2000w" sizes="(min-width: 1000px) 64vw, 800px" width="2000" height="1250" fetchpriority="low" decoding="async" alt="The live transcript panel showing Listening, with the words just heard and a Pause listening button." loading="lazy" />
                 <span class="aw-spot aw-in" style="--i:2;left:72.4%;top:69.6%;width:26.5%;height:28.6%" aria-hidden="true"></span>
-                <button type="button" class="aw-tab" data-tab="0" aria-label="Show the Bible tab" style="left:40.5%;top:4.9%;width:6.0%;height:3.6%"></button>
-                <button type="button" class="aw-tab" data-tab="1" aria-label="Show the Songs tab" style="left:46.7%;top:4.9%;width:6.3%;height:3.6%"></button>
-                <button type="button" class="aw-tab" data-tab="2" aria-label="Show the Media tab" style="left:53.3%;top:4.9%;width:6.3%;height:3.6%"></button>
-              </section>
-              <section class="aw-page" data-page="4">
-                <img src="assets/tour/broadcast.webp" width="2000" height="1250" alt="The Broadcast window: a card for each screen, each with its own on and off switch, and a card for adding another." loading="lazy" />
+              </div>
+              <div class="aw-page" data-page="5">
+                <img src="assets/tour/broadcast.webp" srcset="assets/tour/broadcast-1200.webp 1200w, assets/tour/broadcast.webp 2000w" sizes="(min-width: 1000px) 64vw, 800px" width="2000" height="1250" fetchpriority="low" decoding="async" alt="The Broadcast window: a card for each screen, each with its own on and off switch, and a card for adding another." loading="lazy" />
                 <span class="aw-spot aw-in" style="--i:2;left:17.3%;top:29.5%;width:65.3%;height:45.3%" aria-hidden="true"></span>
-              </section>
-              <section class="aw-page" data-page="5">
-                <img src="assets/tour/looks.webp" width="2000" height="1250" alt="The Theme Designer: a list of looks on the left and a large preview of the selected look." loading="lazy" />
+              </div>
+              <div class="aw-page" data-page="6">
+                <img src="assets/tour/looks.webp" srcset="assets/tour/looks-1200.webp 1200w, assets/tour/looks.webp 2000w" sizes="(min-width: 1000px) 64vw, 800px" width="2000" height="1250" fetchpriority="low" decoding="async" alt="The Theme Designer: a list of looks on the left and a large preview of the selected look." loading="lazy" />
                 <span class="aw-spot aw-in" style="--i:2;left:0.3%;top:11.3%;width:20.0%;height:88.4%" aria-hidden="true"></span>
-              </section>
+              </div>
+              <div class="aw-tabstrip" role="group" aria-label="Tabs in the app window">
+                <button type="button" class="aw-tab" data-tab="0" aria-pressed="true" aria-label="Bible tab" style="left:40.5%;top:4.9%;width:6.0%;height:3.6%"></button>
+                <button type="button" class="aw-tab" data-tab="2" aria-pressed="false" aria-label="Songs tab" style="left:46.7%;top:4.9%;width:6.3%;height:3.6%"></button>
+                <button type="button" class="aw-tab" data-tab="3" aria-pressed="false" aria-label="Media tab" style="left:53.3%;top:4.9%;width:6.3%;height:3.6%"></button>
+              </div>
             </div>
           </div>
         </div>
@@ -175,7 +289,7 @@
     <section class="beam dark" id="hear">
       <div class="wrap">
         <h2>From the pew <em>to the screen.</em></h2>
-        <p class="beam__lead">The preacher says the reference. EchoScreen hears it and has the verse ready.</p>
+        <p class="beam__lead">You hear the reference. So does EchoScreen, and the verse is waiting.</p>
         <div class="beam__stage" role="img" aria-label="The spoken words John three sixteen become the text of John 3:16, ready for the screen.">
           <div class="beam__voice" aria-hidden="true">
             <div class="beam__wave"><i style="--h:8%;--d:-0.18s"></i><i style="--h:12%;--d:-0.09s"></i><i style="--h:16%;--d:-0.44s"></i><i style="--h:12%;--d:-0.61s"></i><i style="--h:14%;--d:-0.52s"></i><i style="--h:17%;--d:-0.11s"></i><i style="--h:31%;--d:-0.99s"></i><i style="--h:24%;--d:-0.27s"></i><i style="--h:46%;--d:-1.14s"></i><i style="--h:48%;--d:-0.48s"></i><i style="--h:70%;--d:-0.06s"></i><i style="--h:68%;--d:-0.35s"></i><i style="--h:35%;--d:-0.14s"></i><i style="--h:45%;--d:-0.98s"></i><i style="--h:40%;--d:-0.70s"></i><i style="--h:68%;--d:-0.45s"></i><i style="--h:65%;--d:-0.08s"></i><i style="--h:36%;--d:-0.25s"></i><i style="--h:76%;--d:-0.51s"></i><i style="--h:54%;--d:-0.70s"></i><i style="--h:63%;--d:-0.36s"></i><i style="--h:86%;--d:-0.84s"></i><i style="--h:50%;--d:-0.69s"></i><i style="--h:69%;--d:-1.05s"></i><i style="--h:82%;--d:-0.35s"></i><i style="--h:97%;--d:-0.14s"></i><i style="--h:60%;--d:-0.91s"></i><i style="--h:43%;--d:-0.59s"></i><i style="--h:35%;--d:-0.80s"></i><i style="--h:78%;--d:-0.69s"></i><i style="--h:82%;--d:-0.38s"></i><i style="--h:69%;--d:-0.71s"></i><i style="--h:60%;--d:-0.55s"></i><i style="--h:71%;--d:-1.13s"></i><i style="--h:49%;--d:-0.80s"></i><i style="--h:27%;--d:-0.84s"></i><i style="--h:51%;--d:-1.19s"></i><i style="--h:54%;--d:-0.34s"></i><i style="--h:33%;--d:-0.80s"></i><i style="--h:18%;--d:-0.55s"></i><i style="--h:20%;--d:-0.14s"></i><i style="--h:14%;--d:-0.92s"></i><i style="--h:13%;--d:-0.30s"></i><i style="--h:14%;--d:-1.05s"></i><i style="--h:8%;--d:-0.54s"></i><i style="--h:8%;--d:-1.06s"></i></div>
@@ -200,96 +314,74 @@
           <h2>Three steps, every Sunday.</h2>
           <p>No typing references in a hurry. No hunting for the right slide while the room waits.</p>
         </div>
-        <div class="steps">
-          <div class="step">
+        <ol class="steps" role="list">
+          <li class="step">
+            <div class="step__fig" aria-hidden="true">
+              <div class="fig-head">Live transcript<span class="fig-live">Listening</span></div>
+              <div class="fig-wave"><i style="--h:18%;--d:-0.00s"></i><i style="--h:34%;--d:-0.37s"></i><i style="--h:52%;--d:-0.74s"></i><i style="--h:30%;--d:-0.11s"></i><i style="--h:70%;--d:-0.48s"></i><i style="--h:96%;--d:-0.85s"></i><i style="--h:62%;--d:-0.22s"></i><i style="--h:44%;--d:-0.59s"></i><i style="--h:80%;--d:-0.96s"></i><i style="--h:58%;--d:-0.33s"></i><i style="--h:36%;--d:-0.70s"></i><i style="--h:66%;--d:-0.07s"></i><i style="--h:90%;--d:-0.44s"></i><i style="--h:48%;--d:-0.81s"></i><i style="--h:28%;--d:-0.18s"></i><i style="--h:60%;--d:-0.55s"></i><i style="--h:40%;--d:-0.92s"></i><i style="--h:22%;--d:-0.29s"></i><i style="--h:14%;--d:-0.66s"></i></div>
+              <p class="fig-line">Turn with me this morning to the gospel of John. <span class="fig-said">John chapter three, verse sixteen.</span></p>
+            </div>
             <h3>It listens</h3>
             <p>Press Start listening when the service begins. EchoScreen follows the sermon and the singing through your microphone or sound desk.</p>
-          </div>
-          <div class="step">
+          </li>
+          <li class="step">
+            <div class="step__fig" aria-hidden="true">
+              <div class="fig-head">Detected verses</div>
+              <div class="fig-card"><div class="fig-row"><b>John 3:16</b><span class="fig-pill">Said out loud</span><span class="fig-pct">96%</span></div><span class="fig-text">For God so loved the world, that he gave his only begotten Son</span></div>
+              <div class="fig-card fig-card--next"><div class="fig-row"><b>John 3:17</b><span class="fig-pill">Sounds like a quote</span><span class="fig-pct">91%</span></div></div>
+            </div>
             <h3>It finds the verse</h3>
-            <p>When the preacher says "turn to Romans 8" or quotes a passage, the verse appears in your list, ready. Sung lines are matched to the songs in your library.</p>
-          </div>
-          <div class="step">
+            <p>When the preacher says “turn to Romans&nbsp;8” or quotes a passage, the verse appears in your list, ready. Sung lines are matched to the songs in your library.</p>
+          </li>
+          <li class="step">
+            <div class="step__fig" aria-hidden="true">
+              <div class="fig-head"><span class="fig-tag">Live</span>On screen now</div>
+              <div class="fig-screen">For God so loved the world, that he gave his only begotten Son…</div>
+              <span class="fig-key">Space</span>
+            </div>
             <h3>You put it up</h3>
-            <p>See it in the preview first, then press Space. Nothing reaches the congregation's screen until you send it.</p>
+            <p>Click the verse to see it in the preview, then press <kbd class="key">Space</kbd>. If it is not right, leave it: the screen stays as it was.</p>
+          </li>
+        </ol>
+        <p class="how__next">
+          <a class="btn btn-coral" href="#download">Download EchoScreen</a>
+          <a class="how__ask" href="#questions">Questions first?</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="quote" id="promise">
+      <div class="wrap">
+        <blockquote role="heading" aria-level="2">The screen should follow the service. <em>Not the other way round.</em></blockquote>
+        <p class="send__lead"><span class="send__try">Try it. </span>The verse is waiting in your preview, and the room sees nothing until you send it.</p>
+
+        <!-- The send stage: the app's own two panes, for the visitor to drive. Without the script it is a still picture (no buttons). -->
+        <div class="send__stage" data-live="0">
+          <div class="send__pane send__pane--preview" role="group" aria-labelledby="send-pv-tag send-pv-title">
+            <div class="send__head"><span class="send__tag" id="send-pv-tag">Preview</span><span class="send__title" id="send-pv-title">Next on screen</span><span class="send__hint">Only you see this</span></div>
+            <div class="send__screen">
+              <div class="send__slide" data-slot="preview"><span class="send__ref">John 3:16 (KJV)</span><p>For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.</p></div>
+            </div>
+            <div class="send__row"><button type="button" class="send__go">Show on screen <kbd>Space</kbd></button></div>
+          </div>
+          <div class="send__pane send__pane--live" role="group" aria-labelledby="send-lv-tag send-lv-title">
+            <div class="send__head"><span class="send__tag send__tag--live" id="send-lv-tag">Live</span><span class="send__title" id="send-lv-title">On screen now</span><span class="send__auto">Auto <span class="sr-only">is off</span><i aria-hidden="true"></i></span></div>
+            <div class="send__screen send__screen--live">
+              <span class="send__empty">Screen is clear</span>
+              <div class="send__slide is-out" data-slot="live" aria-hidden="true"><span class="send__ref"></span><p></p></div>
+            </div>
+            <div class="send__row"><button type="button" class="send__clear" disabled>Clear screen <kbd>Esc</kbd></button></div>
           </div>
         </div>
-      </div>
-    </section>
+        <p class="send__status" role="status" aria-live="polite"></p>
+        <p class="send__coda">EchoScreen suggests. You decide.</p>
 
-    <section class="quote" id="after-tour">
-      <div class="wrap">
-        <blockquote>The screen should follow the service. <em>Not the other way round.</em></blockquote>
-        <p>EchoScreen suggests. A person always decides.</p>
-      </div>
-    </section>
-
-    <section id="download" class="download dark">
-      <div class="wrap">
-        <div class="download__head">
-          <span class="eyebrow" style="color: var(--coral)">Download</span>
-          <h2 style="margin-top: 12px">Ready for this Sunday.</h2>
-          <p class="lead">Free for Mac and Windows. Setup takes about two minutes: check your microphone, turn on listening, connect your screen.</p>
-          <p class="fineprint">Version 0.3.2. Older Intel Macs are not supported yet.</p>
-        </div>
-        <div class="os-cards">
-          <article class="os-card os-card--mac" data-os="mac">
-            <div class="os-card__main">
-            <div class="os-card__logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></div>
-            <h3>macOS</h3>
-            <dl>
-              <div><dt>System</dt><dd>macOS 11 Big Sur or later</dd></div>
-              <div><dt>Processor</dt><dd>Apple Silicon (M1 or newer)</dd></div>
-              <div><dt>File</dt><dd>Disk image (.dmg)</dd></div>
-            </dl>
-            <a class="os-card__btn" href="download/EchoScreen-macos-arm64.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download for Mac</a>
-            <button type="button" class="os-card__more" aria-expanded="false" aria-controls="steps-mac">Requirements and install steps</button>
-            </div>
-            <div class="os-card__steps" id="steps-mac">
-              <div class="os-card__steps-in">
-              <h4>What you need</h4>
-              <ul>
-                <li>A microphone, or a feed from your sound desk</li>
-                <li>A projector or TV plugged into the Mac</li>
-              </ul>
-              <h4>Installing</h4>
-              <ol>
-                <li>Open the downloaded file.</li>
-                <li>Drag EchoScreen into your Applications folder.</li>
-                <li>Open EchoScreen from Applications and follow the setup.</li>
-              </ol>
-              </div>
-            </div>
-          </article>
-          <article class="os-card os-card--win" data-os="win">
-            <div class="os-card__main">
-            <div class="os-card__logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg></div>
-            <h3>Windows</h3>
-            <dl>
-              <div><dt>System</dt><dd>Windows 10 or 11</dd></div>
-              <div><dt>Processor</dt><dd>64-bit, Intel or AMD</dd></div>
-              <div><dt>File</dt><dd>Installer (.exe), early test build</dd></div>
-            </dl>
-            <a class="os-card__btn" href="download/EchoScreen-windows-x64-setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download for Windows</a>
-            <button type="button" class="os-card__more" aria-expanded="false" aria-controls="steps-win">Requirements and install steps</button>
-            </div>
-            <div class="os-card__steps" id="steps-win">
-              <div class="os-card__steps-in">
-              <h4>What you need</h4>
-              <ul>
-                <li>A microphone, or a feed from your sound desk</li>
-                <li>A projector or TV plugged into the PC</li>
-              </ul>
-              <h4>Installing</h4>
-              <ol>
-                <li>Open the downloaded file.</li>
-                <li>Follow the installer.</li>
-                <li>Open EchoScreen from the Start menu and follow the setup.</li>
-              </ol>
-              </div>
-            </div>
-          </article>
-        </div>
+        <ul class="promise__list" role="list">
+          <li><h3>Nothing goes up by itself</h3><p>Auto is there if you want it, and it is off until you turn it on.</p></li>
+          <li><h3>One key clears the screen</h3><p>Press <kbd class="key">Esc</kbd> and the screen is clear again.</p></li>
+          <li><h3>No sound is recorded</h3><p>With offline listening, the audio never leaves your computer.</p></li>
+          <li><h3>No account, no adverts</h3><p>Nothing to sign up for, and no tracking.</p></li>
+        </ul>
       </div>
     </section>
 
@@ -300,221 +392,620 @@
           <h2>Before you download.</h2>
         </div>
         <div class="faq">
+          <details open>
+            <summary>What if it mishears, or misses a verse?</summary>
+            <p>Sometimes it will. A wrong match only waits in your list: leave it, and nothing changes on the screen. If it misses a verse, type the reference, or a few words you remember, and send that instead.</p>
+          </details>
           <details>
             <summary>Does anything go on screen by itself?</summary>
-            <p>Not unless you ask it to. By default every verse and lyric waits in your preview until you press Space. There is an Auto switch for operators who want confident matches to go straight up; it is off until you turn it on.</p>
+            <p>Not unless you ask it to. Nothing reaches the screen until you send it: press&nbsp;<kbd class="key">Space</kbd> to show what is in your preview. There is an Auto switch if you want a verse the preacher names to go straight up; it stays off until you turn it on. <kbd class="key">Esc</kbd> clears the screen. One exception: if the preacher names another Bible version, a verse already on screen changes to that version.</p>
           </details>
           <details>
             <summary>Does it need the internet?</summary>
-            <p>No. You can download the listening engine once (about 870 MB) and then run a whole service offline. If you prefer, you can use Deepgram, an online speech service, which needs internet and your own Deepgram key.</p>
+            <p>Only to set up. EchoScreen downloads its listening engine once (about 870&nbsp;MB on a Mac, about 190&nbsp;MB on Windows). After that, a whole service runs with no internet. If you prefer, you can use Deepgram, an online speech service, which needs internet during the service and your own Deepgram key.</p>
           </details>
           <details>
             <summary>Is the sermon recorded or stored?</summary>
-            <p>EchoScreen does not keep recordings. With offline listening, the audio never leaves your computer. With Deepgram, audio is sent to Deepgram to be turned into text. See the <a href="privacy.html">privacy page</a> for details.</p>
-          </details>
-          <details>
-            <summary>Will it work with my projector?</summary>
-            <p>If your Mac can use the projector or TV as a second display, EchoScreen can send to it. Set the Mac to extend the display, not mirror it, and choose the screen during setup.</p>
-          </details>
-          <details>
-            <summary>Does it work on Windows or older Intel Macs?</summary>
-            <p>Windows is available as an early test build. Older Intel Macs are not supported yet.</p>
+            <p>No sound is ever saved. With offline listening, the audio never leaves your computer. With Deepgram, it is sent to Deepgram to be turned into text. A troubleshooting log on your computer keeps the phrases it hears, as text; it stays there unless you choose to send it to someone. The <a href="privacy.html">privacy page</a> has the details.</p>
           </details>
           <details>
             <summary>How much does it cost?</summary>
-            <p>EchoScreen is free to download and use.</p>
+            <p>EchoScreen is free to download and use, with no account to create. The one thing that can cost money is optional: Deepgram, the online speech service, is a separate company with its own prices.</p>
+          </details>
+          <details>
+            <summary>Which computers does it run on?</summary>
+            <p>Macs with an Apple chip (M1 or newer) on macOS 11 or later, and PCs with 64-bit Windows 10 or 11. The Windows version is an early test build. Try it at home before you use it in a service. Intel Macs are not supported.</p>
+            <p>To check a Mac, open the Apple&nbsp;menu and choose About&nbsp;This&nbsp;Mac. It should say Chip, followed by Apple&nbsp;M1 or a later number.</p>
+          </details>
+          <details id="q-warning">
+            <summary>My computer warned me when I opened EchoScreen. Is that normal?</summary>
+            <p>Yes. Macs and Windows PCs show a warning for any app that has not been through Apple’s or Microsoft’s paid identity checks, and EchoScreen has not. The warning does not mean anything was found wrong with the file.</p>
+            <p>On a Mac: close the message without moving the app to the Bin (Trash), open System&nbsp;Settings, choose Privacy&nbsp;&amp;&nbsp;Security, scroll down and click Open&nbsp;Anyway. On macOS 11 or 12 the same button is in System&nbsp;Preferences, under Security&nbsp;&amp;&nbsp;Privacy.</p>
+            <p>On Windows: in the blue “Windows protected your PC” box, click More&nbsp;info, then Run&nbsp;anyway.</p>
+            <p>You only do this once. Only do it for a copy you downloaded from this page.</p>
+          </details>
+          <details>
+            <summary>Will it work with my projector?</summary>
+            <p>If your computer can use the projector or TV as a second display, EchoScreen can send to it. Set the computer to extend the display, not mirror it, then choose the screen during setup.</p>
+            <p>On Windows, press the Windows&nbsp;key and P and choose Extend. On a Mac, look under Displays in System&nbsp;Settings (called System&nbsp;Preferences on macOS&nbsp;11&nbsp;and&nbsp;12).</p>
+          </details>
+          <details>
+            <summary>Where do the song words come from?</summary>
+            <p>From you. EchoScreen starts with five well-known hymns so you can try it. Add your own by pasting the words, by bringing in song files, many at once (plain text, VideoPsalm songbooks or ProPresenter&nbsp;7 files), or by searching online by title.</p>
+          </details>
+          <details>
+            <summary>Can I try it at home first?</summary>
+            <p>Yes, and it is a good idea. EchoScreen runs without a projector: skip the screen step in setup and add it later. Once listening is set up, press Start&nbsp;listening, say “John three sixteen” near your computer’s microphone and watch the verse appear under Detected&nbsp;verses. Click it to bring it into the preview. To try a song, open the Songs tab and sing a line of one of the hymns: the match appears under Matched&nbsp;songs. Press Preview&nbsp;line to bring it into the preview.</p>
+          </details>
+          <details>
+            <summary>Does it understand other languages?</summary>
+            <p>EchoScreen listens in English, and its built-in Bibles are English translations.</p>
+          </details>
+          <details>
+            <summary>How do I get a newer version?</summary>
+            <p>EchoScreen does not update itself. When there is a new version, download it from this page and install it over the old one. It is worth saving a backup first.</p>
           </details>
         </div>
       </div>
     </section>
+
+    <section id="download" class="download dark">
+      <div class="wrap">
+        <div class="download__head">
+          <span class="eyebrow">Download</span>
+          <h2>Ready for this Sunday.</h2>
+          <p class="lead">Free for Mac and Windows. Set it up before Sunday: the listening engine is a one-time download, and the rest of setup takes about two minutes.</p>
+          <p class="fineprint">Version 0.3.2, released 25 December 2026. Your computer will show a security warning the first time you open EchoScreen. That is expected: the install steps on each card show what to click.</p>
+        </div>
+        <div class="download__phone">
+          <h3>On a phone or tablet?</h3>
+          <a class="btn btn-coral" data-send href="mailto:?subject=EchoScreen%2C%20for%20the%20church%20screen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+            Send the link to my computer
+          </a>
+        </div>
+        <div class="os-cards">
+          <article class="os-card os-card--mac" data-os="mac" aria-labelledby="os-mac">
+            <div class="os-card__main">
+            <div class="os-card__logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><div class="os-card__top"><span class="os-card__tag">Version 0.3.2</span><p class="os-card__started" role="status"></p></div></div>
+            <h3 id="os-mac">macOS</h3>
+            <dl>
+              <div><dt>System</dt><dd>macOS 11 Big Sur or later</dd></div>
+              <div><dt>Processor</dt><dd>Apple Silicon (M1 or newer)</dd></div>
+              <div><dt>File</dt><dd>Disk image (.dmg), 54&nbsp;MB</dd></div>
+            </dl>
+            <a class="os-card__btn" href="download/EchoScreen-macos-arm64.dmg" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download for Mac</a>
+            <button type="button" class="os-card__more" aria-expanded="false" aria-controls="steps-mac"><span>Requirements and install steps</span><span class="sr-only"> for Mac</span></button>
+            </div>
+            <div class="os-card__steps" id="steps-mac">
+              <div class="os-card__steps-in">
+              <h4>What you need on Sunday</h4>
+              <ul>
+                <li>A microphone or sound-desk feed</li>
+                <li>A projector or TV</li>
+              </ul>
+              <h4>Installing</h4>
+              <ol>
+                <li>Open the downloaded file and drag EchoScreen into Applications.</li>
+                <li>Open EchoScreen. Your Mac will say Apple could not verify it. That is expected. Do not move it to the Bin.</li>
+                <li>Open System Settings, then Privacy&nbsp;&amp;&nbsp;Security. Scroll down, click Open&nbsp;Anyway and confirm.</li>
+                <li>Follow the setup. Allow the microphone when your Mac asks.</li>
+              </ol>
+              <p class="os-card__note">Steps 2 and 3 are needed only once. <a href="#q-warning">Why the warning?</a></p>
+              </div>
+            </div>
+          </article>
+          <article class="os-card os-card--win" data-os="win" aria-labelledby="os-win">
+            <div class="os-card__main">
+            <div class="os-card__logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg><div class="os-card__top"><span class="os-card__tag">Early test build</span><p class="os-card__started" role="status"></p></div></div>
+            <h3 id="os-win">Windows</h3>
+            <dl>
+              <div><dt>System</dt><dd>Windows 10 or 11</dd></div>
+              <div><dt>Processor</dt><dd>64-bit, Intel or AMD</dd></div>
+              <div><dt>File</dt><dd>Installer (.exe), 34&nbsp;MB</dd></div>
+            </dl>
+            <a class="os-card__btn" href="download/EchoScreen-windows-x64-setup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download for Windows</a>
+            <button type="button" class="os-card__more" aria-expanded="false" aria-controls="steps-win"><span>Requirements and install steps</span><span class="sr-only"> for Windows</span></button>
+            </div>
+            <div class="os-card__steps" id="steps-win">
+              <div class="os-card__steps-in">
+              <h4>What you need on Sunday</h4>
+              <ul>
+                <li>A microphone or sound-desk feed</li>
+                <li>A projector or TV</li>
+              </ul>
+              <h4>Installing</h4>
+              <ol>
+                <li>If your browser asks, choose to keep the file. Then open it.</li>
+                <li>A blue box says “Windows protected your PC”. That is expected. Click More&nbsp;info, then Run&nbsp;anyway.</li>
+                <li>Follow the installer.</li>
+                <li>Open EchoScreen from the Start&nbsp;menu and follow the setup.</li>
+              </ol>
+              <p class="os-card__note">Step 2 is needed only once. <a href="#q-warning">Why the warning?</a></p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="download__send">Not the one who runs the screen? <a class="btn btn-ghost" data-send href="mailto:?subject=EchoScreen%2C%20for%20the%20church%20screen">Send them this page</a></p>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer dark">
     <div class="wrap">
-      <img src="assets/logo.svg" alt="EchoScreen" />
+      <img src="assets/logo.svg" width="190" height="20" loading="lazy" alt="EchoScreen" />
       <p class="copyright">© 2026 EchoScreen. A VictorVerse product.</p>
       <span><a href="privacy.html">Privacy</a></span>
     </div>
   </footer>
   <script>
     // Header: clear over the top of the page, frosted once you scroll.
+    // The header is only see-through once this script has marked it (.is-scripted); without the script it stays solid,
+    // so its links can be read over the light sections too.
     (function () {
       var header = document.querySelector(".site-header");
       if (!header || header.classList.contains("doc-header")) return;
       function set() { header.classList.toggle("is-scrolled", window.scrollY > 8); }
       window.addEventListener("scroll", set, { passive: true });
       set();
+      header.classList.add("is-scripted");
+    })();
+  </script>
+  <script>
+    // "Skip to content": move keyboard focus into the page as well as the view, in every browser.
+    // The main area can only take focus for that moment, so a later click on the page does not land focus on it.
+    (function () {
+      var link = document.querySelector(".skip-link"), main = document.getElementById("top");
+      if (!link || !main) return;
+      link.addEventListener("click", function () {
+        main.setAttribute("tabindex", "-1");
+        main.focus({ preventScroll: true });
+      });
+      main.addEventListener("blur", function () { main.removeAttribute("tabindex"); });
+    })();
+  </script>
+  <script>
+    // Printing: keeping the reader's place. The scripts below change the page for paper and put it back afterwards (the tour,
+    // Questions, the download cards), and a browser does not always hold the reader still through that, least of all the
+    // second time in one visit. This script is first in line: it notes the place before any of them has touched the page,
+    // and puts the reader back there once the last of them has finished.
+    (function () {
+      var held = null;
+      // Only a piece that is on the page can be the reader's place. The words of a closed answer in Questions are not: some
+      // browsers still give them a box. Nor is anything else the browser is not showing.
+      function shown(m) {
+        for (var d = m.parentElement; d; d = d.parentElement) if (d.tagName === "DETAILS" && !d.open && !(m.tagName === "SUMMARY" && m.parentNode === d)) return false;
+        return !m.checkVisibility || m.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true });
+      }
+      // The first heading, line or picture that begins under the header, in the upper half of the window.
+      function pick() {
+        var found = null, mid = window.innerHeight / 2;
+        [].some.call(document.querySelectorAll("main h1, main h2, main h3, main summary, main p, main li, main figure, main img, .site-footer p"), function (m) {
+          var b = m.getBoundingClientRect();
+          if (!b.height || b.top < 90 || !shown(m)) return false;
+          if (b.top < mid) found = { el: m, top: b.top };
+          return true;
+        });
+        return found;
+      }
+      window.addEventListener("beforeprint", function () {
+        if (!held) held = { y: window.scrollY, tall: document.documentElement.scrollHeight, mark: pick() };
+      });
+      window.addEventListener("afterprint", function () {
+        var was = held;
+        held = null;
+        if (!was) return;
+        // A page as tall as it was is the page as it was: the same distance from the top is the same place. If it has come
+        // back different, go by the piece that was noted. Nothing is done when the reader is already there.
+        function put() {
+          var box = was.mark ? was.mark.el.getBoundingClientRect() : null;
+          var drift = Math.abs(document.documentElement.scrollHeight - was.tall) <= 2 ? was.y - window.scrollY : box && box.height ? box.top - was.mark.top : 0;
+          if (Math.abs(drift) > 1) window.scrollBy(0, drift);
+        }
+        // After the other scripts' own "afterprint" work, and once more on the next frame, when the browser has done any
+        // moving of its own.
+        setTimeout(function () { put(); if (window.requestAnimationFrame) window.requestAnimationFrame(put); }, 0);
+      });
     })();
   </script>
   <script>
     // Hero hand-off and feature tour. On wide screens the mock app window sits
     // centred under the hero. As you scroll it slides into the right column and
     // the feature list fades in on the left; then the section pins and the
-    // scroll steps through the six features. See styles.css (.tour, .intro-on).
+    // scroll steps through the features. See styles.css (.tour, .intro-on).
+    //
+    // The script in the <head> has already put .intro-on and .tour-on on <html>
+    // for wide screens, so the first paint is the tour's layout. If the tour
+    // cannot start, or fails later, fail() takes both classes off again and the
+    // plain page shows instead of an empty pinned section.
     (function () {
-      var section = document.querySelector(".tour");
-      if (!section) return;
-      var root = document.documentElement;
-      var wrap = section.querySelector(".wrap");
-      var win = section.querySelector(".aw");
-      var hint = section.querySelector(".aw-hint");
-      var items = [].slice.call(section.querySelectorAll(".tour__item"));
-      var pages = [].slice.call(section.querySelectorAll(".aw-page"));
-      var tabs = [].slice.call(section.querySelectorAll(".aw-tab"));
-      var STEP = 750; // pixels of scroll per feature
-      var wide = window.matchMedia("(min-width: 1000px) and (min-height: 600px)");
-      var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-      var on = false, active = -1, manual = -1, pinTop = 0, start = 0, shift = 0, ticking = false;
-      // Phones: the feature list becomes an accordion, one feature open at a time.
-      var small = window.matchMedia("(max-width: 640px)");
-      var acc = false, accOpen = 0;
-      function setAccordion() {
-        acc = !on && small.matches;
-        section.classList.toggle("tour-acc", acc);
-        items.forEach(function (item, i) {
-          item.classList.toggle("is-open", acc && i === accOpen);
-          if (!on) item.querySelector(".tour__btn").setAttribute("aria-expanded", !acc || i === accOpen ? "true" : "false");
+      var root = document.documentElement, broken = false;
+      function fail(error) {
+        broken = true;
+        root.classList.remove("tour-on"); root.classList.remove("intro-on");
+        // Say why in the console, for whoever maintains the page; visitors simply get the plain page.
+        if (error && window.console && console.warn) console.warn("EchoScreen: the feature tour stopped, so the plain page is shown.", error);
+        var s = document.querySelector(".tour"), w = s && s.querySelector(".wrap"), l = s && s.querySelector(".tour__list");
+        if (!s) return;
+        // The plain list: nothing pinned, no reserved height, every feature open (on phones too).
+        s.classList.remove("tour-acc");
+        s.style.height = ""; ["--win-x", "--side-x", "--side-o"].forEach(function (v) { s.style.removeProperty(v); });
+        if (w) w.style.top = "";
+        if (l) l.style.minHeight = "";
+        [].forEach.call(s.querySelectorAll(".tour__btn"), function (b) { b.setAttribute("aria-expanded", "true"); b.removeAttribute("aria-disabled"); });
+      }
+      function safe(fn) { return function () { if (broken) return; try { fn(); } catch (e) { fail(e); } }; }
+      function tour() {
+        var section = document.querySelector(".tour");
+        var wrap = section && section.querySelector(".wrap");
+        var win = section && section.querySelector(".aw");
+        var side = section && section.querySelector(".tour__side");
+        var list = section && section.querySelector(".tour__list");
+        if (!section || !wrap || !win || !side || !list) { fail(); return; }
+        var hint = section.querySelector(".aw-hint");
+        var strip = section.querySelector(".aw-tabstrip");
+        var items = [].slice.call(section.querySelectorAll(".tour__item"));
+        var pages = [].slice.call(section.querySelectorAll(".aw-page"));
+        var tabs = [].slice.call(section.querySelectorAll(".aw-tab"));
+        // Every feature needs its title button, its description and its progress line. If one is missing, show the plain page.
+        var btns = [], panels = [], bars = [], whole = items.length > 0;
+        items.forEach(function (item) {
+          var b = item.querySelector(".tour__btn"), p = item.querySelector(".tour__panel"), g = item.querySelector(".tour__progress");
+          if (!b || !p || !p.firstElementChild || !g) whole = false;
+          btns.push(b); panels.push(p); bars.push(g);
         });
-      }
-      var opened = { 0: true };
-
-      if (hint && window.matchMedia("(hover: none)").matches) hint.textContent = "Tap the tabs";
-
-      function showPage(index) {
-        pages.forEach(function (page, i) { page.classList.toggle("is-active", i === index); });
-        if (index < 3) opened[index] = true;
-        // A dot marks each tab that has not been opened yet.
-        tabs.forEach(function (tab) { tab.classList.toggle("has-dot", !opened[tab.getAttribute("data-tab")]); });
-      }
-      function setActive(index) {
-        if (index === active) return;
-        active = index;
-        items.forEach(function (item, i) {
-          var open = !on || i === index;
-          item.classList.toggle("is-active", on && i === index);
-          item.querySelector(".tour__btn").setAttribute("aria-expanded", open ? "true" : "false");
-        });
-        manual = -1;
-        if (index > 0) section.classList.add("tabs-tried");
-        showPage(index);
-      }
-      function measure() { layout(); setAccordion(); }
-      function layout() {
-        on = wide.matches && !still.matches;
-        section.classList.toggle("tour-on", on);
-        root.classList.toggle("intro-on", on);
-        if (!on) {
-          section.style.height = ""; wrap.style.top = "";
-          ["--win-x", "--side-x", "--side-o"].forEach(function (v) { section.style.removeProperty(v); });
-          active = -1; setActive(0);
-          items.forEach(function (item) { item.querySelector(".tour__progress").style.transform = ""; });
-          return;
+        if (!whole) { fail(); return; }
+        // Pixels of scroll per feature. The number lives in styles.css (--tour-step), because the stylesheet
+        // reserves the section's height before this script runs; 640 is only the fallback.
+        var STEP = parseFloat(getComputedStyle(section).getPropertyValue("--tour-step")) || 640;
+        // The stylesheet also holds the number of features (--tour-steps). If the list has changed since, this corrects it.
+        section.style.setProperty("--tour-steps", items.length);
+        // Where the tour may run: wide windows that are not upright (an upright one gets the plain list, which uses its
+        // height better). The script in the <head> uses a narrower test, for where the tour is sure to fit.
+        var wide = window.matchMedia("(min-width: 1000px) and (min-height: 600px) and (min-aspect-ratio: 1/1)");
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+        var on = false, active = -1, manual = -1, pinTop = 0, start = 0, shift = 0, ticking = false, resizing = 0;
+        // On paper the tour is the plain list with every feature open (set by the "beforeprint" listener further down).
+        var printing = false, printed = false;
+        // Phones and small tablets: the feature list becomes an accordion, one feature open at a time.
+        var small = window.matchMedia("(max-width: 699.98px)");
+        var acc = false, accOpen = 0;
+        // A phone turned on its side leaves the accordion, and turned back it returns to it. accAt is the accordion as the reader
+        // last had it: the window's width, the title of the feature they were on and where it sat. away is that note, kept
+        // while the phone is on its side and dropped as soon as the page is scrolled there.
+        var accAt = null, away = null;
+        function setAccordion() {
+          acc = !on && small.matches && !printing;
+          section.classList.toggle("tour-acc", acc);
+          items.forEach(function (item, i) {
+            item.classList.toggle("is-open", acc && i === accOpen);
+            if (!on) btns[i].setAttribute("aria-expanded", !acc || i === accOpen ? "true" : "false");
+          });
         }
-        var stageHeight = wrap.offsetHeight;
-        // The pinned stage has to fit under the fixed header; if the window is
-        // too short for that, fall back to the plain page.
-        if (stageHeight + 100 > window.innerHeight) {
+        var opened = { 0: true };
+
+        if (hint && window.matchMedia("(hover: none)").matches) hint.textContent = "Tap the tabs";
+
+        function showPage(index) {
+          pages.forEach(function (page, i) { page.classList.toggle("is-active", i === index); });
+          opened[index] = true;
+          // Each picture says which tab of the app it was taken on (data-on-tab); two are separate windows with no tabs.
+          var onTab = pages[index] ? pages[index].getAttribute("data-on-tab") : null;
+          tabs.forEach(function (tab) {
+            var t = tab.getAttribute("data-tab");
+            // A dot marks each tab that has not been opened yet.
+            tab.classList.toggle("has-dot", !opened[t]);
+            tab.setAttribute("aria-pressed", t === onTab ? "true" : "false");
+          });
+          if (!strip) return;
+          // The tabs go when the picture has none. If one of them holds the keyboard focus, hand it to that feature's title.
+          if (onTab === null && !strip.hidden && strip.contains(document.activeElement) && btns[index]) btns[index].focus({ preventScroll: true });
+          strip.hidden = onTab === null;
+        }
+        function setActive(index) {
+          if (index === active) return;
+          active = index;
+          items.forEach(function (item, i) {
+            var open = !on || i === index;
+            item.classList.toggle("is-active", on && i === index);
+            btns[i].setAttribute("aria-expanded", open ? "true" : "false");
+            // Pinned, the open feature cannot be closed, and its button says so.
+            if (on && i === index) btns[i].setAttribute("aria-disabled", "true"); else btns[i].removeAttribute("aria-disabled");
+          });
+          manual = -1;
+          if (index > 0) section.classList.add("tabs-tried");
+          showPage(index);
+        }
+        // Keeping the reader's place when the tour switches on or off (a window resized, a tablet turned): remember
+        // which feature they are on, and go back to it once the other layout is in.
+        var ready = false, reading = false, seen = 0, settled = false, settleTimer = 0;
+        // A reader further down the page than the tour is kept in place as well: remember the first heading, line or
+        // picture showing under the header (mark) and where it sat (markTop).
+        var mark = null, markTop = 0;
+        // The mark is also used when the window's width changes and the tour stays as it is (a phone turned on its side, a
+        // window dragged): the lines above the reader wrap again, and not every browser holds the page still. A change of
+        // height alone (a phone's toolbar sliding away) is not a turn, and nothing is done while the visitor is scrolling.
+        var width = window.innerWidth, turning = false, burst = false, calm = false, scrolled = 0;
+        var marks = [].slice.call(document.querySelectorAll("main h2, main h3, main summary, main p, main li, main figure, main img, .site-footer p")).filter(function (m) { return (section.compareDocumentPosition(m) & 4) && !section.contains(m); });
+        // Only a piece that is on the page can be the mark. The words of a closed answer in Questions are not: some browsers
+        // still give them a box. Nor is anything else the browser is not showing.
+        function shown(m) {
+          for (var d = m.parentElement; d; d = d.parentElement) if (d.tagName === "DETAILS" && !d.open && !(m.tagName === "SUMMARY" && m.parentNode === d)) return false;
+          return !m.checkVisibility || m.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true });
+        }
+        function note() {
+          // While the window is changing size the layout is between two states: do not record it.
+          if (!settled) return;
+          if (away && Math.abs(window.scrollY - away.y) > 2) away = null;
+          var box = section.getBoundingClientRect(), mid = window.innerHeight / 2, first = 0;
+          // "Reading" means the section covers the middle of the screen.
+          reading = box.top < mid && box.bottom > mid;
+          mark = null;
+          // The mark is the first piece that begins under the header, in the upper half of the window: that is where the eye
+          // is, and the tail of a piece scrolled mostly away changes height when its lines wrap again. Only when nothing
+          // begins there (one tall piece fills the window) is it the piece the header's edge cuts through.
+          if (box.bottom <= mid) marks.some(function (m) {
+            var b = m.getBoundingClientRect();
+            if (!b.height || b.bottom <= 90 || !shown(m)) return false;
+            if (mark && b.top >= mid) return true;
+            if (!mark || b.top >= 90) { mark = m; markTop = b.top; }
+            return b.top >= 90;
+          });
+          if (on) { seen = Math.max(0, active); return; }
+          // Plain list or accordion: the first feature that is not under the header (or one beside it in the same row).
+          items.some(function (item, i) { first = i; return item.getBoundingClientRect().bottom > 90; });
+          if (items[seen].getBoundingClientRect().top !== items[first].getBoundingClientRect().top) seen = first;
+          if (acc) accAt = { wide: window.innerWidth, btn: btns[seen], top: btns[seen].getBoundingClientRect().top, near: box.bottom > 90 && box.top < window.innerHeight };
+        }
+        function measure() {
+          // Going to paper or coming back from it (paper): the other scripts change the page as well (every answer
+          // opens), after this one has run. So go by the tour's own foot then, not by the remembered mark, and leave
+          // the phone accordion as the reader had it.
+          var paper = printing !== printed;
+          var was = on, wasReading = reading, step = seen, wasAcc = acc, held = paper ? null : mark, heldTop = markTop;
+          printed = printing;
+          // Nothing is recorded while the layout is being switched, or for a moment afterwards: some browsers send
+          // the resize before their media queries have caught up.
+          settled = false; clearTimeout(settleTimer);
+          // A reader further down the page than the tour: remember where the tour ends, so they can be kept in place too.
+          var foot = section.getBoundingClientRect().bottom, below = foot < window.innerHeight / 2;
+          layout();
+          var moved = ready && wasReading && was !== on;
+          // Phones: open the feature that was being read.
+          if (moved && !on && small.matches) accOpen = step;
+          setAccordion();
+          // Upright again at the width the accordion was left at, and the page was not scrolled meanwhile: the accordion is as
+          // it was (the same feature open), so the noted title goes back where it sat, at once, and nothing else is done.
+          var back = acc && !wasAcc && !paper && away && away.wide === window.innerWidth && window.innerHeight > window.innerWidth ? away : null;
+          if (acc || on) away = null;
+          // The note of the accordion is good only while the accordion is as it was noted: it goes when the accordion goes, and
+          // comes back only with the accordion put back exactly.
+          var noted = accAt;
+          if (acc !== wasAcc && !paper) accAt = back ? { wide: back.wide, btn: back.btn, top: back.top, near: true } : null;
+          if (back) {
+            var gone = back.btn.getBoundingClientRect().top - back.top;
+            if (Math.abs(gone) > 1) window.scrollBy(0, gone);
+          } else if (moved) {
+            if (on) window.scrollTo({ top: start + step * STEP + 1 });
+            else items[step].scrollIntoView(true);
+            seen = step;
+          } else if (ready && wasReading && !on && acc !== wasAcc && !paper) {
+            // The plain list became the phone accordion, or the other way round: stay on the feature being read.
+            if (acc) { accOpen = step; setAccordion(); }
+            items[step].scrollIntoView(true);
+          } else if ((was !== on && (held || below)) || (turning && held)) {
+            // The tour above the reader grew or shrank (a tablet turned, a window dragged, a page printed), or the window
+            // changed width. Put what they were looking at back where it was; without a remembered mark, go by how far the
+            // tour's foot moved. A browser that has already held the page still measures no difference here, so nothing is done twice.
+            var drift = held && held.getBoundingClientRect().height ? held.getBoundingClientRect().top - heldTop : below && was !== on ? section.getBoundingClientRect().bottom - foot : 0;
+            if (Math.abs(drift) > 1) window.scrollBy(0, drift);
+          } else if (turning && acc && wasAcc && accAt && accAt.near) {
+            // The accordion stays and the window changed width (a small phone on its side is still narrow enough for it): the
+            // title of the feature being read goes back where it sat. Where the browser has held the page still, nothing is done.
+            var slid = accAt.btn.getBoundingClientRect().top - accAt.top;
+            if (Math.abs(slid) > 1) window.scrollBy(0, slid);
+          }
+          // The accordion has just given way to a window on its side, with the feature list on screen: keep the note. Where the
+          // page now stands is this script's doing, not the reader's.
+          if (wasAcc && !acc && !on && !paper && noted && noted.near && window.innerWidth > window.innerHeight) away = { wide: noted.wide, btn: noted.btn, top: noted.top, y: 0 };
+          if (away) away.y = window.scrollY;
+          settleTimer = setTimeout(settle, 300);
+        }
+        // The plain page: nothing pinned, no reserved height.
+        function plain() {
           on = false;
-          section.classList.remove("tour-on"); root.classList.remove("intro-on");
-          section.style.height = ""; wrap.style.top = "";
+          root.classList.remove("tour-on"); root.classList.remove("intro-on");
+          section.style.height = ""; wrap.style.top = ""; list.style.minHeight = "";
           ["--win-x", "--side-x", "--side-o"].forEach(function (v) { section.style.removeProperty(v); });
           active = -1; setActive(0);
-          return;
+          bars.forEach(function (bar) { bar.style.transform = ""; });
         }
-        pinTop = Math.max(88, (window.innerHeight - stageHeight) / 2);
-        wrap.style.top = pinTop + "px";
-        section.style.height = items.length * STEP + stageHeight + pinTop * 2 + "px";
-        start = section.getBoundingClientRect().top + window.scrollY;
-        // How far left the window must move to sit in the middle of the page.
-        section.style.setProperty("--win-x", "0px");
-        var w = win.getBoundingClientRect(), c = wrap.getBoundingClientRect();
-        shift = (w.left + w.width / 2) - (c.left + c.width / 2);
-        active = -1;
-        update();
-      }
-      function update() {
-        ticking = false;
-        if (!on) return;
-        var y = window.scrollY;
+        function layout() {
+          on = wide.matches && !still.matches && !printing;
+          root.classList.toggle("tour-on", on);
+          root.classList.toggle("intro-on", on);
+          if (!on) { plain(); return; }
+          // (After the tour has been off, no feature carries the open state any more: open the first one again.)
+          if (active < 0 || !items[active].classList.contains("is-active")) { active = -1; setActive(0); }
+          // Measure with no transition in flight, and give the list room for its longest description. The stage is then
+          // the same height whichever feature is open and whenever it is measured, so it pins in one place on every
+          // visit, and the Skip link does not move from step to step.
+          section.classList.add("is-measuring");
+          list.style.minHeight = "";
+          var openNow = 0, tallest = 0;
+          panels.forEach(function (panel) { openNow += panel.offsetHeight; tallest = Math.max(tallest, panel.firstElementChild.scrollHeight); });
+          list.style.minHeight = Math.ceil(list.offsetHeight - openNow + tallest) + "px";
+          var stageHeight = wrap.offsetHeight;
+          section.classList.remove("is-measuring");
+          // The pinned stage has to fit under the fixed header; if the window is
+          // too short for that, fall back to the plain page.
+          if (stageHeight + 100 > window.innerHeight) { plain(); return; }
+          pinTop = Math.max(88, (window.innerHeight - stageHeight) / 2);
+          wrap.style.top = pinTop + "px";
+          section.style.height = items.length * STEP + stageHeight + pinTop * 2 + "px";
+          start = section.getBoundingClientRect().top + window.scrollY;
+          // How far left the window must move to sit in the middle of the page.
+          section.style.setProperty("--win-x", "0px");
+          var w = win.getBoundingClientRect(), c = wrap.getBoundingClientRect();
+          shift = (w.left + w.width / 2) - (c.left + c.width / 2);
+          active = -1;
+          update();
+        }
+        function update() {
+          ticking = false;
+          if (!on) { note(); return; }
+          var y = window.scrollY;
 
-        // Hand-off: follows the scroll from the top of the page until the section pins.
-        var h = Math.min(1, Math.max(0, y / Math.max(1, start - pinTop)));
-        var eased = h < 0.5 ? 2 * h * h : 1 - Math.pow(-2 * h + 2, 2) / 2;
-        // The list waits for the window to clear its space, then fades in.
-        var l = Math.min(1, Math.max(0, (h - 0.5) / 0.5));
-        var shown = 1 - Math.pow(1 - l, 3);
-        section.style.setProperty("--win-x", (-shift * (1 - eased)).toFixed(1) + "px");
-        section.style.setProperty("--side-o", shown.toFixed(3));
-        section.style.setProperty("--side-x", (-40 * (1 - shown)).toFixed(1) + "px");
-        section.classList.toggle("is-arriving", shown < 0.5);
-        // The highlight rings wait until the window has settled into the tour.
-        section.classList.toggle("spots-on", h >= 0.98);
+          // Hand-off: follows the scroll from the top of the page until the section pins.
+          var h = Math.min(1, Math.max(0, y / Math.max(1, start - pinTop)));
+          var eased = h < 0.5 ? 2 * h * h : 1 - Math.pow(-2 * h + 2, 2) / 2;
+          // The list waits for the window to clear its space, then fades in.
+          var l = Math.min(1, Math.max(0, (h - 0.5) / 0.5));
+          var shown = 1 - Math.pow(1 - l, 3);
+          section.style.setProperty("--win-x", (-shift * (1 - eased)).toFixed(1) + "px");
+          section.style.setProperty("--side-o", shown.toFixed(3));
+          section.style.setProperty("--side-x", (-40 * (1 - shown)).toFixed(1) + "px");
+          section.classList.toggle("is-arriving", shown < 0.5);
+          // The highlight rings wait until the window has settled into the tour.
+          section.classList.toggle("spots-on", h >= 0.98);
 
-        // Once pinned, a tab chosen by hand gives way to the step the scroll is on.
-        if (h >= 1 && manual !== -1) { manual = -1; showPage(active); }
+          // Once pinned, a tab chosen by hand gives way to the step the scroll is on.
+          if (h >= 1 && manual !== -1) { manual = -1; showPage(active); }
 
-        var p = Math.min(items.length - 0.0001, Math.max(0, (y - start) / STEP));
-        var index = Math.floor(p);
-        setActive(index);
-        // Only the active item's line fills; it follows the scroll with no easing.
+          var p = Math.min(items.length - 0.0001, Math.max(0, (y - start) / STEP));
+          var index = Math.floor(p);
+          setActive(index);
+          // Only the active item's line fills; it follows the scroll with no easing.
+          bars.forEach(function (bar, i) {
+            bar.style.transform = "scaleX(" + (i === index ? (p - index).toFixed(4) : 0) + ")";
+          });
+          if (ready) note();
+        }
         items.forEach(function (item, i) {
-          item.querySelector(".tour__progress").style.transform = "scaleX(" + (i === index ? (p - index).toFixed(4) : 0) + ")";
+          btns[i].addEventListener("click", function () {
+            if (broken) return;
+            if (on) { window.scrollTo({ top: start + i * STEP + 1 }); return; }
+            if (!acc) return;
+            // Accordion. If an open feature above this one is about to shut, the title under the finger would ride up
+            // with it and leave the screen. So that one shuts at once, and the page scrolls by the same distance in the
+            // same frame: the tapped title stays where it is, and only the feature that opens is animated.
+            var btn = btns[i], before = btn.getBoundingClientRect().top;
+            var closesAbove = accOpen !== -1 && accOpen < i;
+            if (closesAbove) section.classList.add("acc-snap");
+            accOpen = accOpen === i ? -1 : i; setAccordion();
+            if (closesAbove) {
+              var moved = btn.getBoundingClientRect().top - before;
+              if (moved) window.scrollBy(0, moved);
+              requestAnimationFrame(function () { requestAnimationFrame(function () { section.classList.remove("acc-snap"); }); });
+            }
+          });
         });
+        // Keyboard: above the pin point the list is still faded out, so bring it in when the focus enters it.
+        side.addEventListener("focusin", function () {
+          if (on && !broken && window.scrollY < start - pinTop) window.scrollTo({ top: Math.ceil(start - pinTop) });
+        });
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            if (!on || broken) return;
+            // data-tab is the number of the picture, and of the feature, that the tab opens.
+            var i = Number(tab.getAttribute("data-tab"));
+            if (!pages[i] || !items[i]) return;
+            section.classList.add("tabs-tried");
+            if (window.scrollY >= start - pinTop) { window.scrollTo({ top: start + i * STEP + 1 }); return; }
+            // Still in the hero: switch the screen in place, without scrolling.
+            manual = i;
+            showPage(i);
+          });
+        });
+        // Everything that runs again later goes through safe(), so a failure there also ends in the plain page.
+        var remeasure = safe(measure), step = safe(update);
+        var settle = safe(function () { settled = true; burst = false; turning = false; if (!ready) { ready = true; note(); } });
+        window.addEventListener("scroll", function () {
+          // (Scrolling that begins once the window has started to change is the browser's doing, or this script's.)
+          if (!burst) scrolled = Date.now();
+          if (!ticking) { ticking = true; requestAnimationFrame(step); }
+        }, { passive: true });
+        // The visitor's own finger, wheel or key during a turn: the page is theirs again.
+        ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) {
+          window.addEventListener(t, function () { calm = false; turning = false; }, { passive: true });
+        });
+        // One measure per frame while a window edge is being dragged.
+        window.addEventListener("resize", function () {
+          if (!burst) { burst = true; calm = Date.now() - scrolled > 150; }
+          if (window.innerWidth !== width) { width = window.innerWidth; turning = calm; }
+          if (!resizing) resizing = requestAnimationFrame(function () { resizing = 0; remeasure(); });
+        });
+        window.addEventListener("load", remeasure);
+        // The web fonts change the height of the list: measure again once they are in.
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+        // So does text that grows after the page has loaded (a reader who widens the letter and line spacing, or zooms the
+        // text only). The heading's box follows the text but not the features opening and closing, so it is the one watched:
+        // if the stage no longer fits, the plain page is shown instead of a tour whose Skip link is below the window.
+        if (window.ResizeObserver) {
+          var tourHead = section.querySelector("h2");
+          if (tourHead) new ResizeObserver(function () {
+            if (!resizing) resizing = requestAnimationFrame(function () { resizing = 0; remeasure(); });
+          }).observe(tourHead);
+        }
+        if (wide.addEventListener) { wide.addEventListener("change", remeasure); still.addEventListener("change", remeasure); small.addEventListener("change", remeasure); }
+        // Printing: take the tour's classes, pin and reserved height away before the pages are laid out (styles.css, "On paper"),
+        // and put the tour back, at the feature that was being read, when printing is over.
+        window.addEventListener("beforeprint", safe(function () { printing = true; measure(); }));
+        window.addEventListener("afterprint", safe(function () { printing = false; measure(); }));
+        measure();
+        // Tells the safety net below that the tour started.
+        root.setAttribute("data-tour", "ready");
       }
-      items.forEach(function (item, i) {
-        item.querySelector(".tour__btn").addEventListener("click", function () {
-          if (on) window.scrollTo({ top: start + i * STEP + 1 });
-          else if (acc) { accOpen = accOpen === i ? -1 : i; setAccordion(); }
-        });
-      });
-      tabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          if (!on) return;
-          var i = Number(tab.getAttribute("data-tab"));
-          section.classList.add("tabs-tried");
-          if (window.scrollY >= start - pinTop) { window.scrollTo({ top: start + i * STEP + 1 }); return; }
-          // Still in the hero: switch the screen in place, without scrolling.
-          manual = i;
-          showPage(i);
-        });
-      });
-      window.addEventListener("scroll", function () {
-        if (!ticking) { ticking = true; requestAnimationFrame(update); }
-      }, { passive: true });
-      window.addEventListener("resize", measure);
-      window.addEventListener("load", measure);
-      if (wide.addEventListener) { wide.addEventListener("change", measure); still.addEventListener("change", measure); small.addEventListener("change", measure); }
-      measure();
+      try { tour(); } catch (e) { fail(e); }
+    })();
+  </script>
+  <script>
+    // Safety net for the tour. If the script above never got as far as starting (an edit that broke it, say),
+    // wide screens would be left with the tour's empty layout. Take the two classes off so the plain page shows.
+    (function () {
+      var root = document.documentElement;
+      if (!root.hasAttribute("data-tour")) { root.classList.remove("tour-on"); root.classList.remove("intro-on"); }
     })();
   </script>
   <script>
     // Questions: each answer opens and closes with a smooth height change.
+    // The stylesheet hides an answer for the animation only on a <details> this script has marked "is-scripted",
+    // so without the script (or if it fails) the browser's own open and close still shows every answer.
     (function () {
-      var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-      var EASE = "cubic-bezier(0.65, 0, 0.35, 1)", TIME = 440;
-      [].forEach.call(document.querySelectorAll(".faq details"), function (d) {
+      var items = document.querySelectorAll(".faq details");
+      if (!items.length) return;
+      var still = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+      var EASE = "cubic-bezier(.45, 0, .55, 1)", TIME = 240; // with the first frame it is over within 280ms; keep in step with the .24s in the stylesheet
+      var managed = [];
+      function px(v) { return parseFloat(v) || 0; }
+      function tall(el) { return el.getBoundingClientRect().height; }
+      [].forEach.call(items, function (d) {
         var summary = d.querySelector("summary"), anim = null, closing = false;
+        if (!summary) return;
+        d.classList.add("is-scripted");
         d.classList.toggle("is-open", d.open);
         function closedHeight() {
-          var cs = getComputedStyle(d);
-          return summary.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+          var cs = getComputedStyle(d), ss = getComputedStyle(summary);
+          return tall(summary) + px(ss.marginTop) + px(ss.marginBottom) + px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth);
         }
+        function settle() { if (anim) { anim.onfinish = null; anim.cancel(); anim = null; } d.style.overflow = ""; }
         function run(from, to, done) {
-          if (anim) anim.cancel();
+          settle();
           d.style.overflow = "hidden";
           anim = d.animate({ height: [from + "px", to + "px"] }, { duration: TIME, easing: EASE });
-          anim.onfinish = function () { anim = null; d.style.overflow = ""; done && done(); };
+          anim.onfinish = function () { anim = null; d.style.overflow = ""; if (done) done(); };
         }
         summary.addEventListener("click", function (e) {
           if (still.matches || !d.animate) return; // the browser's own instant toggle
           e.preventDefault();
-          var from = d.offsetHeight;
+          var from = tall(d);
           if (!d.open || closing) {
             closing = false;
+            settle();
             d.open = true;
             d.classList.add("is-open");
-            if (anim) { anim.cancel(); anim = null; }
-            run(from, d.offsetHeight);
+            run(from, tall(d));
           } else {
             closing = true;
             d.classList.remove("is-open");
@@ -523,7 +1014,94 @@
         });
         // Opened some other way (instant toggle, find-in-page): keep the icon in step.
         d.addEventListener("toggle", function () { if (!anim) d.classList.toggle("is-open", d.open); });
+        managed.push({ el: d, summary: summary, show: function () { closing = false; settle(); d.open = true; d.classList.add("is-open"); } });
       });
+
+      // Printing: every answer is on the paper. Afterwards the questions are as the reader left them.
+      var before = null;
+      window.addEventListener("beforeprint", function () {
+        if (before) return;
+        before = managed.map(function (m) { return m.el.open && m.el.classList.contains("is-open"); });
+        managed.forEach(function (m) { m.show(); });
+      });
+      window.addEventListener("afterprint", function () {
+        if (!before) return;
+        managed.forEach(function (m, i) { if (!before[i]) { m.el.classList.remove("is-open"); m.el.open = false; } });
+        before = null;
+      });
+
+      // A link to one question (the download cards point at #q-warning) opens that answer, at once, before the page jumps to it.
+      function find(hash) {
+        if (!hash || hash.length < 2) return null;
+        var id = hash.slice(1), i;
+        try { id = decodeURIComponent(id); } catch (err) { return null; }
+        for (i = 0; i < managed.length; i++) if (managed[i].el.id === id) return managed[i];
+        return null;
+      }
+      function reveal(hash, focus) {
+        var m = find(hash);
+        if (!m) return null;
+        m.show();
+        if (focus) { try { m.summary.focus({ preventScroll: true }); } catch (err) {} }
+        return m;
+      }
+      // The answer that opens makes the page above the link taller, and Back goes by the old distance from the top of the page.
+      // So remember where the link sat in the window (left), to put it back there when the visitor returns.
+      var left = null, sent = null;   // sent: the link the keyboard was handed back to after Back
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+        if (!a || e.defaultPrevented || a.target === "_blank" || a.pathname !== location.pathname || a.host !== location.host) return;
+        var m = find(a.hash);
+        if (!m) return;
+        // (Not when the address already ends in this answer's name: then the click adds no step to come back from.)
+        left = a.hash === location.hash ? null : { link: a, top: a.getBoundingClientRect().top, from: location.href };
+        m.show();
+        // The browser now jumps to the answer by itself. Afterwards, hand the keyboard to the question that was opened.
+        setTimeout(function () { try { m.summary.focus({ preventScroll: true }); } catch (err) {} }, 0);
+      });
+      window.addEventListener("hashchange", function () { reveal(location.hash, false); });
+      // Back, at the address the link was followed from. The browser restores its own place first (some a moment later), so for
+      // a third of a second the link is put back where it was after each move the page makes, at once and with no animation.
+      // The answer stays open. The visitor's own scrolling, a key or a press ends it.
+      window.addEventListener("popstate", function () {
+        // Forward again to the answer: the keyboard goes with it, if it is still on the link Back left it on.
+        var again = find(location.hash);
+        if (again && sent && document.activeElement === sent) { try { again.summary.focus({ preventScroll: true }); } catch (err) {} }
+        if (!left || left.from !== location.href) return;
+        var held = left, over = false, kinds = ["wheel", "touchstart", "keydown", "mousedown"];
+        left = null;
+        // The keyboard goes back to the link as well (the question had it). The page is not moved by it.
+        try { held.link.focus({ preventScroll: true }); sent = held.link; } catch (err) {}
+        function done() {
+          over = true;
+          window.removeEventListener("scroll", put);
+          kinds.forEach(function (t) { window.removeEventListener(t, done); });
+        }
+        function put() {
+          if (over) return;
+          var box = held.link.getBoundingClientRect(), drift = box.top - held.top;
+          if (box.height && Math.abs(drift) > 1) window.scrollBy(0, drift);
+        }
+        window.addEventListener("scroll", put);
+        kinds.forEach(function (t) { window.addEventListener(t, done, { passive: true }); });
+        setTimeout(done, 300);
+        if (window.requestAnimationFrame) window.requestAnimationFrame(put);
+      });
+
+      // Arriving with the hash already in the address: open the answer and put it just under the header.
+      // Not after Reload or Back, where the browser puts the reader back where they were.
+      var first = reveal(location.hash, false);
+      if (first) {
+        var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+        var fresh = !nav || nav.type === "navigate";
+        var touched = false;
+        var mark = function () { touched = true; };
+        ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) { window.addEventListener(t, mark, { passive: true }); });
+        var place = function () { if (fresh && !touched && first.el.scrollIntoView) first.el.scrollIntoView(); };
+        place();
+        // Pictures and typefaces that arrive later can move things: put it right once more when the page has loaded.
+        if (document.readyState !== "complete") window.addEventListener("load", function () { setTimeout(place, 0); });
+      }
     })();
   </script>
   <script>
@@ -532,10 +1110,21 @@
       var canvas = document.querySelector(".beam__dust");
       if (!canvas || !canvas.getContext) return;
       var ctx = canvas.getContext("2d");
+      if (!ctx) return;
       var still = window.matchMedia("(prefers-reduced-motion: reduce)");
       var narrow = window.matchMedia("(max-width: 820px)");
       var W = 0, H = 0, dpr = 1, visible = false, raf = 0, last = 0;
       function rnd(a, b) { return a + Math.random() * (b - a); }
+
+      // The dust drifts gently away from a mouse pointer moving through the light (never on touch; px is -999 while no pointer is near).
+      var px = -999, py = -999, host = canvas.closest ? canvas.closest(".beam") : null;
+      if (host) {
+        host.addEventListener("pointermove", function (e) {
+          if (e.pointerType === "touch" || !visible) return;
+          var b = canvas.getBoundingClientRect(); px = e.clientX - b.left; py = e.clientY - b.top;
+        });
+        host.addEventListener("pointerleave", function () { px = py = -999; });
+      }
 
       // t runs along the beam (0 at the lamp, 1 at the far end); s runs across it (-1 to 1).
       var motes = [];
@@ -598,6 +1187,13 @@
         var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
         motes.forEach(function (m) {
           m.t += m.vt * dt; m.s += (m.vs + Math.sin(now / 1000 * m.speed + m.phase) * 0.03) * dt;
+          if (px > -900) {
+            var q = place(m.t, m.s), dx = q[0] - px, dy = q[1] - py, d2 = dx * dx + dy * dy;
+            if (d2 < 8100) {
+              var f = (1 - Math.sqrt(d2) / 90) * dt, across = narrow.matches ? dx : dy, along = narrow.matches ? dy : dx;
+              m.s += (across > 0 ? 1 : -1) * 0.9 * f; m.t += (along > 0 ? 1 : -1) * 0.25 * f;
+            }
+          }
           if (m.t > 1 || m.t < 0 || m.s > 1 || m.s < -1) { m.t = m.vt > 0 ? Math.random() * 0.3 : rnd(0.3, 1); m.s = rnd(-1, 1); }
         });
         draw(now);
@@ -612,30 +1208,450 @@
           visible = entries[0].isIntersecting;
           if (visible) { size(); wake(); }
         }).observe(canvas);
+        // The sound wave and the glow rest while the whole stage is off screen (styles.css: .beam.is-idle).
+        var beam = canvas.closest(".beam"), stage = canvas.closest(".beam__stage");
+        if (beam && stage) {
+          new IntersectionObserver(function (entries) {
+            beam.classList.toggle("is-idle", !entries[entries.length - 1].isIntersecting);
+          }).observe(stage);
+        }
+        // The small wave in How it works rests while it is off screen too (styles.css: .fig-wave.is-idle).
+        var figWave = document.querySelector(".step__fig .fig-wave");
+        if (figWave) {
+          figWave.classList.add("is-idle");
+          new IntersectionObserver(function (entries) {
+            figWave.classList.toggle("is-idle", !entries[entries.length - 1].isIntersecting);
+          }).observe(figWave);
+        }
       } else { visible = true; wake(); }
     })();
   </script>
   <script>
     // Download cards: the install steps open sideways. The open card grows and the other one narrows.
+    // From 761 to 1179px the cards stand side by side and open downward, so there the two open and close together.
     (function () {
       var grid = document.querySelector(".os-cards");
       if (!grid) return;
-      var cards = [].slice.call(grid.querySelectorAll(".os-card"));
-      grid.classList.add("js");
+      var cards = [].slice.call(grid.querySelectorAll(".os-card")), wired = 0;
+      var media = function (q) { return window.matchMedia ? window.matchMedia(q) : null; };
+      var pair = media("(min-width: 761px) and (max-width: 1179.98px)"), solo = media("(max-width: 760.98px)");
+      function show(card, on) {
+        var btn = card.querySelector(".os-card__more");
+        card.classList.toggle("is-open", on);
+        if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
+      }
       function set(open) {
         grid.setAttribute("data-open", open || "");
-        cards.forEach(function (card) {
-          var on = card.getAttribute("data-os") === open;
-          card.classList.toggle("is-open", on);
-          card.querySelector(".os-card__more").setAttribute("aria-expanded", on ? "true" : "false");
-        });
+        cards.forEach(function (card) { show(card, !!open && ((!!pair && pair.matches) || card.getAttribute("data-os") === open)); });
       }
+      // One column (760px and narrower): each card opens and closes by itself, so nothing above the finger changes height and the
+      // button that was tapped stays where it is. data-open names the card opened last, or the one still open.
+      function toggle(card) {
+        if (!(solo && solo.matches)) { set(card.classList.contains("is-open") ? "" : card.getAttribute("data-os")); return; }
+        var on = !card.classList.contains("is-open");
+        show(card, on);
+        var named = on ? card : grid.querySelector(".os-card.is-open");
+        grid.setAttribute("data-open", named ? named.getAttribute("data-os") : "");
+      }
+      // The window crosses into another layout: one column keeps what is open, two columns open and close together, and the
+      // sideways layout shows one card's steps (the one data-open names).
+      // On paper the cards stay as the visitor left them: the print layout has its own width, and it is not a change of window.
+      var paper = false;
+      function sync() { if (paper) return; if (!(solo && solo.matches)) set(grid.getAttribute("data-open")); }
       cards.forEach(function (card) {
-        card.querySelector(".os-card__more").addEventListener("click", function () {
-          set(card.classList.contains("is-open") ? "" : card.getAttribute("data-os"));
-        });
+        var btn = card.querySelector(".os-card__more");
+        if (!btn) return;
+        btn.addEventListener("click", function () { toggle(card); });
+        wired++;
+      });
+      if (!cards.length || wired !== cards.length) return;   // a card with no button: leave every card's steps showing
+      [pair, solo].forEach(function (m) { if (m) { if (m.addEventListener) m.addEventListener("change", sync); else if (m.addListener) m.addListener(sync); } });
+      // While the window's width is changing nothing animates: the cards take their new shape at once (.resizing in styles.css).
+      // A change of height alone (a phone's toolbar sliding away) is left out.
+      var quiet, wide = window.innerWidth;
+      window.addEventListener("resize", function () {
+        if (window.innerWidth === wide) return;
+        wide = window.innerWidth;
+        grid.classList.add("resizing");
+        clearTimeout(quiet);
+        quiet = setTimeout(function () { grid.classList.remove("resizing"); }, 150);
       });
       set("");
+      grid.classList.add("js");   // last, once the buttons work: the steps are only tucked away when there is a way to open them
+      // Printing: both sets of install steps are on the paper. Without its js class the grid shows every card's steps.
+      window.addEventListener("beforeprint", function () { paper = true; grid.classList.remove("js"); });
+      window.addEventListener("afterprint", function () { grid.classList.add("js"); paper = false; });
+    })();
+  </script>
+  <script>
+    // Downloads. Lead with the visitor's own system, count the days to Sunday, give phones and tablets a way to send the link
+    // to a computer, and after a download has been started say so and show the way to the install steps.
+    // Without this script the page is as written: Mac first, both downloads, "Download" above the heading.
+    (function () {
+      var root = document.documentElement, nav = navigator;
+      var ua = nav.userAgent || "", plat = (nav.userAgentData && nav.userAgentData.platform) || nav.platform || "";
+      var handheld = root.classList.contains("is-handheld");   // decided in the head, before the first paint
+      var windows = !handheld && (/Win/i.test(plat) || /Windows NT/i.test(ua));
+      var cta = document.querySelector(".hero .cta--computer"), grid = document.querySelector(".os-cards");
+
+      // 1. On a Windows PC the Windows download comes first, in the hero (where it becomes the coral button) and in the cards.
+      //    The elements themselves move, so the Tab key follows what is shown. Nothing is hidden.
+      if (windows && cta) {
+        var mac = cta.querySelector('a[href$=".dmg"]'), win = cta.querySelector('a[href$=".exe"]');
+        if (mac && win) {
+          cta.insertBefore(win, mac);
+          win.classList.remove("btn-ghost"); win.classList.add("btn-coral");
+          mac.classList.remove("btn-coral"); mac.classList.add("btn-ghost");
+        }
+      }
+      if (windows && grid) {
+        var macCard = grid.querySelector(".os-card--mac"), winCard = grid.querySelector(".os-card--win");
+        if (macCard && winCard) grid.insertBefore(winCard, macCard);
+      }
+
+      // The line above the heading counts down to Sunday, by the visitor's own clock. On Sunday itself it goes back to the word
+      // it has in the markup. A tab left open overnight is put right when the page is shown, looked at or focused again.
+      var eyebrow = document.querySelector("#download .eyebrow");
+      if (eyebrow) {
+        var plain = eyebrow.textContent;
+        var sunday = function () {
+          var days = (7 - new Date().getDay()) % 7;
+          var line = days === 0 ? plain : days === 1 ? "Sunday is tomorrow" : "Sunday is in " + days + " days";
+          if (eyebrow.textContent !== line) eyebrow.textContent = line;
+        };
+        sunday();
+        window.addEventListener("pageshow", sunday);
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) sunday(); });
+        window.addEventListener("focus", sunday);
+      }
+
+      // 2. "Send the link": the device's own share sheet where there is one, otherwise an email with the link in it.
+      var here = location.origin && location.origin !== "null" ? location.origin + location.pathname : String(location.href).split("#")[0];
+      var TEXT = "EchoScreen listens to the service and has each Bible verse and song lyric ready for the church screen. Free for Mac and Windows.";
+      var mail = "mailto:?subject=" + encodeURIComponent("EchoScreen, for the church screen") + "&body=" + encodeURIComponent(TEXT + "\r\n\r\n" + here);
+      [].forEach.call(document.querySelectorAll("a[data-send]"), function (a) {
+        a.setAttribute("href", mail);
+        a.addEventListener("click", function (e) {
+          if (!nav.share) return;                 // no share sheet here: the mailto: link does the job
+          try {
+            var sent = nav.share({ title: "EchoScreen", text: TEXT, url: here });
+            e.preventDefault();
+            if (sent && sent["catch"]) sent["catch"](function (err) {   // a refusal falls back to email; closing the sheet, or a second tap, does not
+              var why = err && err.name;
+              if (why !== "AbortError" && why !== "InvalidStateError") location.href = mail;
+            });
+          } catch (err) {}                        // the share sheet refused at once: the link is followed as an email
+        });
+      });
+
+      // 3. After a download link is clicked the file starts as usual; the click is never stopped.
+      var note = document.querySelector(".hero .fineprint--computer"), status = note ? note.querySelector(".fineprint__status") : null;
+      // Open one system's install steps (with the cards' own motion) and hand back its card.
+      function steps(os) {
+        var card = grid ? grid.querySelector(".os-card--" + os) : null, btn = card ? card.querySelector(".os-card__more") : null;
+        if (btn && grid.classList.contains("js") && !card.classList.contains("is-open")) btn.click();
+        return card;
+      }
+      // "See what to click" goes to #download as any link does. Then, before the next frame is drawn, the page settles on the
+      // card itself with its steps open, the whole card in view where the window is tall enough.
+      function sideways() { return !window.matchMedia || window.matchMedia("(min-width: 1180px)").matches; }   // only then is the card's height final
+      // How far the card is from its place.
+      function gap(card) {
+        var header = document.querySelector(".site-header"), fixed = header && /fixed|sticky/.test(getComputedStyle(header).position);
+        var top = fixed ? header.offsetHeight : 0, room = window.innerHeight - top, r = card.getBoundingClientRect();
+        return sideways() && r.height + 32 <= room ? r.top - top - (room - r.height) / 2 : r.top - top - 16;
+      }
+      function settle(card) {
+        var by = gap(card);
+        if (Math.abs(by) >= 1) window.scrollBy(0, by);
+      }
+      // After a link to #download has been clicked: open that system's steps and settle on its card before the next frame is drawn.
+      // Safari sometimes makes its own jump to the section a moment after that frame, which would undo it, so for a third of a
+      // second any jump the page makes is settled again.
+      function arrive(os) {
+        var target = steps(os);
+        if (!target || !window.requestAnimationFrame) return;
+        var until = Date.now() + 300;
+        var again = function () { if (Date.now() > until) window.removeEventListener("scroll", again); else settle(target); };
+        window.addEventListener("scroll", again);
+        window.requestAnimationFrame(function () {
+          settle(target);
+          // A tall, narrow window, where the steps open downward: until they have opened, the page can be too short for the
+          // card to reach its place, and it would stay wherever the foot of the page left it. If it is still short of its
+          // place, the steps take their open shape at once (as they do while a window is resized) and the page settles again.
+          if (sideways() || gap(target) < 1) return;
+          grid.classList.add("resizing");
+          settle(target);
+          window.requestAnimationFrame(function () { grid.classList.remove("resizing"); });
+        });
+      }
+      [].forEach.call(document.querySelectorAll('a[href$=".dmg"], a[href$=".exe"]'), function (a) {
+        a.addEventListener("click", function () {
+          var os = /\.dmg$/.test(a.getAttribute("href")) ? "mac" : "win";
+          var card = a.closest ? a.closest(".os-card") : null;
+          if (card) {                             // from a card: say so in the card and open its steps
+            var said = card.querySelector(".os-card__started");   // a phone or tablet is told the file is not for it
+            if (said) said.textContent = handheld ? (os === "mac" ? "This file is for a Mac, not for this device." : "This file is for a Windows PC, not for this device.") : "Your download has started.";
+            steps(os);
+            return;
+          }
+          if (!note || !status) return;           // from the hero: stay here (no trip through the tour) and offer the next step
+          var next = document.createElement("a");
+          next.href = "#download";
+          next.textContent = "See what to click";
+          next.addEventListener("click", function () { arrive(os); });
+          status.textContent = os === "win" ? "Your download has started. Windows will show a warning when you open it. " : "Your download has started. Your Mac will show a warning when you open EchoScreen. ";
+          status.appendChild(next);
+          note.classList.add("has-status");
+        });
+      });
+      // The hero's "How to install" goes to #download as any link does. Then the visitor's own system's steps open and the page
+      // settles on that card, the same way as "See what to click".
+      var how = document.querySelector('.hero .fineprint__text a[href="#download"]');
+      if (how) how.addEventListener("click", function () { arrive(windows ? "win" : "mac"); });
+    })();
+  </script>
+  <script>
+    // Send stage (the promise): the verse waits in Preview, and nothing reaches Live until the visitor sends it.
+    // Keys: Space or Enter on the focused "Show on screen" button work as on any button. Space and Esc also work while the mouse
+    // rests on the stage and no other control has the keyboard. Everywhere else Space scrolls the page as usual.
+    (function () {
+      var stage = document.querySelector(".send__stage");
+      if (!stage) return;
+      var status = document.querySelector(".send__status"), empty = stage.querySelector(".send__empty");
+      var pv = stage.querySelector('[data-slot="preview"]'), lv = stage.querySelector('[data-slot="live"]');
+      var go = stage.querySelector(".send__go"), clear = stage.querySelector(".send__clear");
+      if (!status || !empty || !pv || !lv || !go || !clear) return;
+      var pvRef = pv.querySelector(".send__ref"), pvText = pv.querySelector("p"), lvRef = lv.querySelector(".send__ref"), lvText = lv.querySelector("p");
+      if (!pvRef || !pvText || !lvRef || !lvText) return;
+      // The queue, in the order the app's own pictures on this page show it. King James text and a hymn from 1826: public domain.
+      var ITEMS = [
+        { ref: "John 3:16 (KJV)", name: "John 3:16", text: "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life." },
+        { ref: "John 3:17 (KJV)", name: "John 3:17", text: "For God sent not his Son into the world to condemn the world; but that the world through him might be saved." },
+        { ref: "Holy, Holy, Holy \u00b7 Verse 1", name: "Holy, Holy, Holy", text: "Holy, holy, holy! Lord God Almighty!\nEarly in the morning our song shall rise to Thee;" }
+      ];
+      var next = 0, live = -1, timer = 0, downTimer = 0;
+      var mx = -1, my = -1;    // where the mouse is in the window (-1: not over the page)
+      var pressing = false;    // a mouse button or a finger is down on the stage
+      var ptype = "";          // what pressed last: "mouse", "touch" or "pen"
+      var tabbed = false;      // the stage button that has focus got it from the keyboard, not from a click
+
+      function calm() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+      function fill(ref, text, item) {   // one block for each line of a song, so each line wraps evenly by itself
+        var lines = item.text.split("\n"), i, line;
+        ref.textContent = item.ref; text.textContent = "";
+        for (i = 0; i < lines.length; i++) { line = document.createElement("span"); line.textContent = lines[i]; text.appendChild(line); }
+      }
+      function say(name, rest) {   // the status line is a polite live region, so each change is read out
+        status.textContent = "";
+        if (name) { var b = document.createElement("b"); b.textContent = name; status.appendChild(b); }
+        status.appendChild(document.createTextNode(rest));
+      }
+      function render() {
+        var on = live !== -1;
+        fill(pvRef, pvText, ITEMS[next]);
+        if (on) fill(lvRef, lvText, ITEMS[live]);
+        stage.setAttribute("data-live", on ? "1" : "0");
+        if (on) { lv.classList.remove("is-out"); lv.removeAttribute("aria-hidden"); empty.setAttribute("aria-hidden", "true"); }
+        else { lv.classList.add("is-out"); lv.setAttribute("aria-hidden", "true"); empty.removeAttribute("aria-hidden"); }
+        clear.disabled = !on;
+      }
+      function settle() {
+        pv.classList.remove("is-swap"); lv.classList.remove("is-swap");
+        render();
+        pv.classList.remove("is-out");
+      }
+      function send() {
+        live = next; next = (next + 1) % ITEMS.length;
+        clearTimeout(timer);
+        stage.setAttribute("data-live", "1");   // the light comes on with the press
+        clear.disabled = false;
+        say(ITEMS[live].name, " is on the screen. You sent it.");
+        if (calm()) { settle(); return; }       // Reduce Motion: one instant swap
+        pv.classList.add("is-swap"); pv.classList.add("is-out"); lv.classList.add("is-swap"); lv.classList.add("is-out");
+        timer = setTimeout(settle, 60);         // the old words leave in 40ms, the new ones arrive in 150ms: under 280ms in all
+      }
+      function wipe() {
+        if (live === -1) return;
+        var had = document.activeElement === clear, was = tabbed;
+        clearTimeout(timer); live = -1;
+        settle();                               // switches "Clear screen" off again
+        if (had) { go.focus(); tabbed = was; }  // so the keyboard is not left on a button that has just been switched off
+        say("", "The screen is clear.");
+      }
+
+      // Is the mouse resting on the stage itself (not on something in front of it, such as the header)?
+      function over() {
+        if (mx < 0) return false;
+        var el = document.elementFromPoint(mx, my);
+        return !!el && stage.contains(el);
+      }
+      function inside() { var ae = document.activeElement; return !!ae && ae !== stage && stage.contains(ae); }
+      function idle() { var ae = document.activeElement; return !ae || ae === document.body || ae === document.documentElement; }
+      // A button that was focused by a click gives the keyboard back once the mouse has moved on, so Space scrolls the page again.
+      function release() { if (!tabbed && !pressing && inside() && !over()) document.activeElement.blur(); }
+
+      go.addEventListener("click", send);
+      clear.addEventListener("click", wipe);
+      stage.addEventListener("click", function (e) {   // a tap leaves no focus behind (there is no pointer to move away)
+        if (e.detail && ptype === "touch" && inside()) document.activeElement.blur();
+      });
+      stage.addEventListener("focusin", function () { tabbed = !pressing; });
+      stage.addEventListener("pointerdown", function (e) {
+        pressing = true; ptype = e.pointerType || "";
+        if (ptype !== "touch") { mx = e.clientX; my = e.clientY; }
+      });
+      stage.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "touch") return;
+        mx = e.clientX; my = e.clientY; release();
+      });
+      window.addEventListener("pointerup", function () { pressing = false; });
+      window.addEventListener("pointercancel", function () { pressing = false; });
+      // Where the mouse is. Not on a touch screen (the same test that hides the Space and Esc keycaps): after a tap some browsers
+      // send a pretend mouse move from the place that was tapped, and it must not count as a mouse resting on the stage.
+      var coarse = window.matchMedia ? window.matchMedia("(hover: none) and (pointer: coarse)") : null;
+      window.addEventListener("pointermove", function (e) { if (e.pointerType !== "touch" && !(coarse && coarse.matches)) { mx = e.clientX; my = e.clientY; } }, { passive: true });
+      document.documentElement.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") { mx = my = -1; release(); } });
+      window.addEventListener("scroll", function () { if (!tabbed && inside()) release(); }, { passive: true });
+
+      window.addEventListener("keydown", function (e) {
+        if (e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+        var k = e.key;
+        if (k === "Escape" || k === "Esc") {
+          if (live !== -1 && (inside() || (idle() && over()))) wipe();
+          return;
+        }
+        if (k === "Enter" && e.repeat && inside()) { e.preventDefault(); return; }   // a held key sends once, not again and again
+        if (k !== " " && k !== "Spacebar") return;
+        // Not ours: Shift+Space scrolls up, a focused control uses its own Space, and away from the stage the page scrolls.
+        // Nor after a tap: the last press on the stage was a finger, so there is no mouse resting on it (until a mouse presses it).
+        if (e.shiftKey || ptype === "touch" || !idle() || !over()) return;
+        e.preventDefault();                     // the mouse is on the stage and nothing has focus: the page stays still
+        if (e.repeat) return;
+        go.classList.add("is-down");
+        clearTimeout(downTimer); downTimer = setTimeout(function () { go.classList.remove("is-down"); }, 120);
+        send();
+      });
+
+      render();
+      stage.classList.add("is-ready");
+    })();
+  </script>
+  <script>
+    // Section entrances (styles.css, "motion" block). Below the tour, each piece fades in and rises a little as the reader
+    // scrolls to it, once, and the beam plays its short sequence: the voice, the light, the verse.
+    // This is a finishing touch and must never be why something is missing. So:
+    // - Nothing is prepared until the page has finished loading and the browser has put the reader where they are going
+    //   (a link to #download, the place they were at before Reload). Until then the page is as it is without this script.
+    // - The stylesheet hides nothing until this script has put rv-on on <html>, which is the last thing it does.
+    // - Whatever is on screen at that moment is simply there. So is whatever a jump lands on or passes (a link in the page,
+    //   the End key, the Tab key): entrances play only for scrolling.
+    // - Not under Reduce Motion, and not on paper.
+    (function () {
+      var root = document.documentElement;
+      if (!("IntersectionObserver" in window) || !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      // The pieces, in page order, and how far apart the pieces of one group start when they arrive together (ms).
+      // A third number is how much of the piece must be in view before it arrives (see due); the beam waits for its wave.
+      var groups = [
+        [".beam h2, .beam__lead", 60], [".beam__stage", 0, 0.35],
+        ["#how .section-head", 0], ["#how .step", 60], [".how__next", 0],
+        ["#promise blockquote, .send__lead", 80], [".send__stage", 0], [".send__coda", 0], [".promise__list > li", 60],
+        ["#questions .section-head", 0], [".faq", 0],
+        [".download__head", 0], [".download__phone", 0], [".os-card", 70], [".download__send", 0]
+      ];
+      var waiting = [], io = null, lastY = 0;
+      var hop = 0;   // when the page last jumped (see jumping)
+      function show(it, now, delay) {
+        var i = waiting.indexOf(it), el = it.el;
+        if (i === -1) return;
+        waiting.splice(i, 1);
+        if (io) io.unobserve(el);
+        if (now) el.classList.add("rv-now");
+        else {
+          el.style.setProperty("--rv-d", delay + "ms");
+          // Once it has played, the piece is an ordinary part of the page again, so no later change of layout can replay it.
+          setTimeout(function () { el.classList.add("rv-now"); el.style.removeProperty("--rv-d"); }, 800);
+        }
+        el.classList.add("is-in");
+        if (!waiting.length) window.removeEventListener("scroll", onScroll);
+      }
+      // Pieces that have come into view together: at once (now), or rising in, those of one group a little apart.
+      function arrive(list, now) {
+        var count = {};
+        list.sort(function (a, b) { return a.i - b.i; });
+        list.forEach(function (it) {
+          var k = count[it.g] || 0; count[it.g] = k + 1;
+          show(it, now, Math.min(k * it.gap, 180));
+        });
+      }
+      // A jump: the page moved more than half a window in one frame, or a link in the page was followed, within the last
+      // 400ms (a quick glide to the End of the page slows down before it stops).
+      function jumping() { return Date.now() - hop < 400; }
+      // A piece arrives once enough of it is over a line 12% up from the foot of the window: 15% of its own height (35% for the
+      // beam), but never more than a tenth of the window's height (a fifth for the beam), so that a tall piece in a short
+      // window is not kept waiting. box is the piece's place in the window.
+      function due(it, box, vh) {
+        return vh * 0.88 - box.top >= Math.min(box.height * it.part, vh * (it.part > 0.15 ? 0.2 : 0.1)) - 1;
+      }
+      // Runs before each scrolled frame is drawn, so nothing that should be there is ever missing from a frame.
+      function onScroll() {
+        var y = window.scrollY, vh = window.innerHeight;
+        if (Math.abs(y - lastY) > vh * 0.5) hop = Date.now();
+        var jump = jumping(), end = y + vh >= root.scrollHeight - 2, hits = [];
+        lastY = y;
+        waiting.forEach(function (it) {
+          var box = it.el.getBoundingClientRect();
+          // After a jump, everything on screen or above it is there at once. Otherwise: the pieces that are due, and whatever
+          // is still waiting when the foot of the page is reached.
+          if (jump ? box.top < vh : (end || due(it, box, vh))) hits.push(it);
+        });
+        if (hits.length) arrive(hits, jump);
+      }
+      function arm() {
+        try {
+          groups.forEach(function (group, g) {
+            [].forEach.call(document.querySelectorAll(group[0]), function (el) {
+              el.classList.add(el.classList.contains("beam__stage") ? "rv-beam" : "rv");
+              waiting.push({ el: el, g: g, gap: group[1], part: group[2] || 0.15, i: waiting.length });
+            });
+          });
+          // Anything on screen, or above it, is simply there: no entrance.
+          var vh = window.innerHeight;
+          lastY = window.scrollY;
+          arrive(waiting.filter(function (it) { return it.el.getBoundingClientRect().top < vh; }), true);
+          if (!waiting.length) return;
+          // The observer catches what scrolling does not: a window that grows, an answer that closes and pulls the page up.
+          // Its tall top margin counts everything above the window as seen, and its foot is the same line 12% up.
+          io = new IntersectionObserver(function (entries) {
+            var hits = [], jump = jumping(), vh = window.innerHeight;
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              waiting.forEach(function (it) { if (it.el === e.target && (jump || due(it, e.boundingClientRect, vh))) hits.push(it); });
+            });
+            if (hits.length) arrive(hits, jump);
+          }, { rootMargin: "100000px 0px -12% 0px", threshold: [0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.2, 0.25, 0.3, 0.35] });
+          waiting.forEach(function (it) { io.observe(it.el); });
+          window.addEventListener("scroll", onScroll, { passive: true });
+          // A link inside the page, or Back and Forward between its parts: a jump, however short.
+          document.addEventListener("click", function (e) {
+            if (e.target && e.target.closest && e.target.closest('a[href*="#"]')) hop = Date.now();
+          }, true);
+          window.addEventListener("hashchange", function () { hop = Date.now(); });
+          // The Tab key can land in a piece that is still waiting: show it, so the focus is never on something unseen.
+          document.addEventListener("focusin", function (e) {
+            var hits = [];
+            waiting.forEach(function (it) { if (it.el.contains(e.target)) hits.push(it); });
+            if (hits.length) arrive(hits, true);
+          });
+          window.addEventListener("beforeprint", function () { arrive(waiting.slice(), true); });
+          root.classList.add("rv-on");   // only now may the stylesheet hide what is still waiting
+        } catch (e) {
+          root.classList.remove("rv-on");
+        }
+      }
+      // A moment after the page has loaded: by then the browser has finished moving the reader to where they are going.
+      if (document.readyState === "complete") setTimeout(arm, 200);
+      else window.addEventListener("load", function () { setTimeout(arm, 200); });
     })();
   </script>
 </body>
